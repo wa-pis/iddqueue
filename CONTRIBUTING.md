@@ -12,9 +12,12 @@ are in `examples/` and `docs/quickstart.py`; optional local PostgreSQL starts wi
 `docker compose -f examples/postgres/compose.yml up -d postgres`.
 
 Use uv 0.11.23 (the CI version). Install development tools with `uv sync --locked --extra binary --extra monitoring --group fastapi-example --group docs`.
-Functional tests terminate PostgreSQL connections and crash workers: configure
-PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE for a dedicated instance.
-Prepare a fresh test database:
+Functional tests crash workers and terminate their PostgreSQL sessions. Both
+`pytest tests/func` and `tests/perf.py` **truncate the queue**. Use a dedicated,
+disposable instance. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE`
+for it. Verify the destination before preparing a fresh database. Both commands
+require explicit `PGHOST`, `PGDATABASE`, `IDDQUEUE_TEST_DATABASE=dedicated` and
+the `functest.witness` table created below. Keep this opt-in local to the test shell.
 
 ```sh
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs iddqueue init

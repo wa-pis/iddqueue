@@ -34,6 +34,11 @@ import iddqueue
 from iddqueue.cli import transaction
 from iddqueue.utils import make_pool
 
+if __package__:
+    from .disposable import reset_test_queue
+else:
+    from disposable import reset_test_queue
+
 logger = logging.getLogger(__name__)
 # Empty connstring let's you configure psycopg using PG* env vars.
 pool = make_pool("")
@@ -69,9 +74,7 @@ def main(debug=True):
         # Having 500 message/s would be good.
         mcount = countdown * 500
 
-    with transaction(pool) as curs:
-        logger.info("Truncating message table.")
-        curs.execute("TRUNCATE dramatiq.queue;")
+    reset_test_queue()
 
     logger.info(
         "Launching dramatiq worker with %s processes and %s threads.",

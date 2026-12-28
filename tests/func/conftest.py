@@ -6,9 +6,12 @@ from contextlib import closing, contextmanager
 from shutil import copyfileobj
 from subprocess import Popen, TimeoutExpired
 from time import monotonic, sleep
+from uuid import uuid4
 
 import psycopg
 import pytest
+
+from tests.disposable import reset_test_queue
 
 
 class Listener(object):
@@ -57,11 +60,6 @@ def pgconn_manager():
                 yield curs
 
 
-def truncate(table):
-    with pgconn_manager() as curs:
-        curs.execute(f"TRUNCATE {table};")
-
-
 @pytest.fixture(autouse=True)
 def pgconn():
     return pgconn_manager
@@ -69,14 +67,13 @@ def pgconn():
 
 @pytest.fixture(scope="session", autouse=True)
 def flush_queue():
-    truncate("dramatiq.queue")
-    yield None
+    reset_test_queue()
 
 
 @pytest.fixture()
 def witness():
-    truncate("functest.witness")
-    yield None
+    with pgconn_manager() as curs:
+        curs.execute("TRUNCATE functest.witness")
 
 
 @pytest.fixture()
@@ -142,7 +139,7 @@ class WorkerManager(object):
 
 @pytest.fixture(scope="session")
 def worker():
-    manager = WorkerManager()
+    manager = WorkerManager(env=dict(os.environ, IDDQUEUE_TEST_WORKER_NAME="iddqueue-test-" + uuid4().hex))
     manager.start()
     try:
         yield manager

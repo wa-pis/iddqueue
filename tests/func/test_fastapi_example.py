@@ -18,6 +18,7 @@ from iddqueue import generate_init_sql
 
 @pytest.mark.timeout(35)
 def test_fastapi_worker(monkeypatch, tmp_path):
+    monkeypatch.delenv("IDDQUEUE_DATABASE_URL", raising=False)
     schema = "fastapi_" + uuid4().hex
     monkeypatch.setenv("IDDQUEUE_SCHEMA", schema)
     with psycopg.connect("", autocommit=True) as conn:

@@ -7,7 +7,8 @@ from iddqueue import PostgresBroker
 from tests.func.conftest import WorkerManager
 
 
-def test_domains_separate_spawned_worker():
+def test_domains_separate_spawned_worker(monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     broker = PostgresBroker(url=make_conninfo(application_name="domain-acceptance"))
     billing.register(broker)
     notifications.register(broker)
@@ -32,10 +33,11 @@ def test_domains_separate_spawned_worker():
         broker.close()
 
 
-def test_standard_cli_queue_filter():
+def test_standard_cli_queue_filter(monkeypatch):
     from iddqueue import Domain
     from iddqueue.utils import transaction
 
+    monkeypatch.delenv("DATABASE_URL", raising=False)
     broker = PostgresBroker(url=make_conninfo(application_name="domain-acceptance"))
     first, second = Domain("billing"), Domain("notifications")
     add = first.actor(lambda a, b: a + b, actor_name="add", store_results=True)

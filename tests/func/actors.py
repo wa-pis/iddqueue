@@ -15,8 +15,7 @@ from iddqueue.utils import make_pool
 
 logger = logging.getLogger(__name__)
 # Test actors share the dedicated PostgreSQL configured through PG* variables.
-# Empty connstring let's you configure psycopg using PG* env vars.
-pool = make_pool("application_name=iddqueue")
+pool = make_pool({"application_name": os.getenv("IDDQUEUE_TEST_WORKER_NAME", "iddqueue-test")})
 # PostgresBroker accepts either pool= or url=. URL is a libpq connstring.
 # PostgresBroker creates a ConnectionPool from URL, swallowing minconn
 # and maxconn query argument.

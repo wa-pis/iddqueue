@@ -100,15 +100,23 @@ def test_delay(worker):
 
 
 def test_reconnect(listener, pgconn, worker):
-    # First, kill all other connexions.
-    with pgconn() as curs:
+    # Ensure this worker has opened its sessions even when running this test alone.
+    with listener:
+        warmup = writer.send(message="Before disconnect")
+        listener.wait(timeout=10, message_ids=[warmup.message_id])
+    with pgconn() as unrelated, pgconn() as curs:
         curs.execute(
             """
-        SELECT pg_terminate_backend(pid)
-        FROM pg_stat_activity
-        WHERE datid IS NOT NULL AND pid <> pg_backend_pid();
-        """
+            SELECT pg_terminate_backend(pid)
+            FROM pg_stat_activity
+            WHERE datname = current_database() AND backend_type = 'client backend'
+              AND application_name = %s AND pid <> pg_backend_pid()
+            """,
+            (worker.env["IDDQUEUE_TEST_WORKER_NAME"],),
         )
+        assert any(row[0] for row in curs.fetchall()), "No test worker session was terminated"
+        unrelated.execute("SELECT 1")
+        assert unrelated.fetchone() == (1,)
 
     # Start listening for ack.
     with listener:
