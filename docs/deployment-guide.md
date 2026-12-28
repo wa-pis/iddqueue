@@ -99,4 +99,9 @@ Crash recovery is at least once. Session loss releases locks, restart scans queu
 
 Purge expired coordination rows through PostgresRateLimiterBackend.purge(). Delete deduplication rows only after expires_at \<= clock_timestamp(); they retain the original message payload. History retention uses start time and may remove old incomplete records. Disabled schedules remain stored. Configure autovacuum and monitor bloat; retain terminal rows long enough for Results readers.
 
-`iddqueue flush` deletes queued/consumed tasks, including active work's rows; use only when intentionally discarding tasks. `recover --minage '1 min'` resets old consumed state but cannot interrupt a live actor or bypass its session lock; cancelled rows remain terminal. Pausing stops new actor starts, not running work; cancellation of running work requires actor cooperation. Schedule operations publish without importing actors, so workers must register every scheduled actor.
+`iddqueue recover --minage '1 min'` requeues old consumed tasks and wakes their queues.
+It skips rows locked by another transaction and tasks held by a live consumer.
+Recovery commits up to 100 tasks per batch. If interrupted, rerun it to pick up
+remaining eligible tasks. A manual `retry` can be cancelled before the new attempt starts.
+
+`iddqueue flush` deletes queued/consumed tasks, including active work's rows. Use it only when intentionally discarding tasks. Pausing stops new actor starts. Cancellation of running work requires actor cooperation. Schedule operations publish without importing actors, so workers must register every scheduled actor.

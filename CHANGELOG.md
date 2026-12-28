@@ -5,7 +5,7 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
-No pending release entries.
+- Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
 
 ## 0.13.0 — stable release — 2026-10-07
 

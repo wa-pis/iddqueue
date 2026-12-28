@@ -84,6 +84,22 @@ def test_retry_guards_and_reset():
             conn.execute("DELETE FROM dramatiq.queue WHERE message_id = ANY(%s)", (ids,))
 
 
+@pytest.mark.parametrize("requested", [False, True])
+def test_retry_resets_start_before_cancel(requested):
+    task_id = uuid4()
+    with psycopg.connect("", autocommit=True) as conn:
+        try:
+            rejected(conn, task_id)
+            conn.execute("UPDATE dramatiq.queue SET started = TRUE, cancel_requested = %s WHERE message_id = %s",
+                         (requested, task_id))
+            assert cli("retry", task_id).returncode == 0
+            assert conn.execute("SELECT started, cancel_requested FROM dramatiq.queue WHERE message_id = %s",
+                                (task_id,)).fetchone() == (False, requested)
+            assert json.loads(cli("cancel", task_id).stdout)["status"] == "cancelled"
+        finally:
+            conn.execute("DELETE FROM dramatiq.queue WHERE message_id = %s", (task_id,))
+
+
 @pytest.mark.timeout(20)
 def test_real_failure_and_retry(restart_worker, witness):
     marker = str(uuid4())

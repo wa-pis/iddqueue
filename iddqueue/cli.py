@@ -19,7 +19,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from .broker import QUERIES as BROKER_QUERIES
-from .broker import PostgresBroker, message_lock, purge
+from .broker import PostgresBroker, _message_lock_key, message_lock, purge
 from .cancellation import cancel, cancellation_status
 from .control import is_paused, set_paused
 from .history import list_attempts, purge_attempts
@@ -167,7 +167,7 @@ def make_argument_parser():
         default="1 min",
         help=dedent(
             """\
-        Max age of consumed message to requere. Format is Postgres
+        Minimum age of an unlocked consumed message to requeue. Format is Postgres
         interval. Default is %(default)r.
         """
         ),
@@ -310,8 +310,24 @@ def purge_command(args):
 
 def recover_command(args):
     with transaction(args.pool) as curs:
-        curs.execute(QUERIES.RECOVER, (args.recover_minage,))
-        recovered = curs.rowcount
+        curs.execute("SELECT now() - %s::interval", (args.recover_minage,))
+        cutoff = curs.fetchone()[0]
+    recovered = 0
+    after = None
+    while True:
+        # Bound transaction locks and advance past active tasks even if none change.
+        with transaction(args.pool) as curs:
+            curs.execute(QUERIES.RECOVER_BATCH, (cutoff, after, after))
+            rows = curs.fetchall()
+            if not rows:
+                break
+            after = rows[-1][0]
+            curs.executemany(QUERIES.RECOVER, [
+                (message_id, _message_lock_key(queue, message_id, schema=args.schemaname, prefix=args.prefix),
+                 BROKER_QUERIES.channel(queue, "enqueue"))
+                for message_id, queue in rows
+            ])
+            recovered += curs.rowcount
     logger.info("Recovered %s messages.", recovered)
 
 
@@ -428,7 +444,7 @@ def retry_command(args):
             payload["options"].pop(key, None)
         payload["queue_name"] = q_name(payload["queue_name"])
         curs.execute(sql.SQL(
-            "UPDATE {} SET state = 'queued', message = %s, queue_name = %s, "
+            "UPDATE {} SET state = 'queued', started = FALSE, message = %s, queue_name = %s, "
             "mtime = clock_timestamp(), result = NULL, result_ttl = NULL "
             "WHERE message_id = %s AND state = 'rejected'"
         ).format(_table(args)), (Jsonb(payload), payload["queue_name"], args.message_id))
@@ -440,12 +456,19 @@ def retry_command(args):
 
 QUERIES = QueryManager(
     dict(
+        RECOVER_BATCH="""
+    SELECT message_id, queue_name FROM {schema}.{tablename}
+    WHERE state = 'consumed' AND mtime < %s
+      AND (%s::uuid IS NULL OR message_id > %s)
+    ORDER BY message_id LIMIT 100 FOR UPDATE SKIP LOCKED;
+        """,
         RECOVER=dedent(
             """\
     UPDATE {schema}.{tablename}
     SET state = 'queued', started = FALSE, mtime = clock_timestamp()
-    WHERE state = 'consumed'
-        AND mtime < NOW() - %s::interval;
+    WHERE message_id = %s AND state = 'consumed'
+        AND (SELECT pg_try_advisory_xact_lock(%s))
+    RETURNING pg_notify(%s, jsonb_build_object('message_id', message_id)::text);
     """
         ),
         STATS=dedent(
