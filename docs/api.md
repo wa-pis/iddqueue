@@ -62,6 +62,17 @@ Postgres-backed implementation of result storage for Dramatiq.
 
 pool and url arguments have the same meaning and the same behaviour as for PostgresBroker.
 
+The current checkout uses the canonical lowercase UUID for result notifications
+and for the `message` field and first `args` item of `ResultMissing`,
+`ResultTimeout` and `ResultCancelled`. Keep the original Dramatiq message at the
+call site if you need it after an exception. Stored actor failures can still
+include the actor's own error text.
+
+`get_result(block=True, timeout=...)` uses milliseconds, including zero and
+subsecond values. Connection acquisition and reconnect backoff can extend the
+wall time beyond this value; a reconnect currently restarts the result wait.
+Use an application deadline when the caller needs an overall time limit.
+
 ## Transactional publishing
 
 `broker.enqueue_in_transaction(message, *, connection, delay=None)` requires a synchronous Psycopg 3 connection with an active transaction. It returns the enqueued message, including the delayed queue and eta when `delay` is supplied in milliseconds. An idle connection raises `ValueError`; database errors propagate without automatic retries.

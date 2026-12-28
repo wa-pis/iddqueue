@@ -214,21 +214,77 @@ def test_real_worker_prefetched_cancel_and_cooperative_request(area):
     assert not second_started.is_set()
 
 
-def test_cancellation_wakes_result_waiter(area):
+def test_cancellation_wakes_result_waiter(area, monkeypatch):
+    from iddqueue import results
+
     broker, _, _ = area
     message = broker.enqueue(Message("waiting", "unused", (), {}, {}))
     waiting = threading.Event()
+    wait = results.wait_for_notifies
+
+    def observe(*args, **kwargs):
+        waiting.set()
+        return wait(*args, **kwargs)
+
+    monkeypatch.setattr(results, "wait_for_notifies", observe)
 
     def result():
-        waiting.set()
         with pytest.raises(ResultCancelled):
             broker.backend.get_result(message, block=True, timeout=5000)
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(result)
         assert waiting.wait(2)
-        broker.cancel(message.message_id)
+        broker.cancel(message.message_id.upper())
         future.result(timeout=2)
+
+
+@pytest.mark.parametrize("spelling", ["uppercase", "compact"])
+def test_result_wakes_waiter_with_alternate_uuid(area, monkeypatch, spelling):
+    from iddqueue import results
+
+    broker, _, _ = area
+    message = broker.enqueue(Message("waiting", "unused", (), {}, {}))
+    key = message.message_id.upper() if spelling == "uppercase" else message.message_id.replace("-", "")
+    waiting = threading.Event()
+    wait = results.wait_for_notifies
+
+    def observe(*args, **kwargs):
+        waiting.set()
+        return wait(*args, **kwargs)
+
+    monkeypatch.setattr(results, "wait_for_notifies", observe)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        future = executor.submit(broker.backend.get_result, message.copy(message_id=key), block=True, timeout=5000)
+        assert waiting.wait(2)
+        broker.backend.store_result(message, {"ok": True}, ttl=60000)
+        assert future.result(timeout=2) == {"ok": True}
+
+
+def test_result_waiter_reconnects_and_subscribes_again(area, monkeypatch):
+    from iddqueue import results
+
+    broker, _, _ = area
+    message = broker.enqueue(Message("waiting", "unused", (), {}, {}))
+    listening = [threading.Event(), threading.Event()]
+    pids = []
+    wait = results.wait_for_notifies
+
+    def observe(connection, **kwargs):
+        pids.append(connection.info.backend_pid)
+        listening[min(len(pids) - 1, 1)].set()
+        return wait(connection, **kwargs)
+
+    monkeypatch.setattr(results, "wait_for_notifies", observe)
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        future = executor.submit(broker.backend.get_result, message, block=True, timeout=5000)
+        assert listening[0].wait(2)
+        with psycopg.connect("", autocommit=True) as conn:
+            assert conn.execute("SELECT pg_terminate_backend(%s)", (pids[0],)).fetchone() == (True,)
+        assert listening[1].wait(3)
+        assert pids[1] != pids[0]
+        broker.backend.store_result(message, "after reconnect", ttl=60000)
+        assert future.result(timeout=2) == "after reconnect"
 
 
 def test_cli_cancel_and_status(area):

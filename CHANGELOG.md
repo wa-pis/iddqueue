@@ -6,6 +6,7 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 ## Unreleased
 
 - Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
+- Use one result channel for equivalent UUID spellings. To keep task arguments out of diagnostics, `ResultMissing.message` and `ResultTimeout.message` now contain the UUID string instead of the Dramatiq message. Keep the original message at the call site. `ResultCancelled` also reports only the UUID.
 
 ## 0.13.0 — stable release — 2026-10-07
 

@@ -8,6 +8,7 @@
 import logging
 import time
 from textwrap import dedent
+from uuid import UUID
 
 from dramatiq.results import ResultBackend, ResultMissing, ResultTimeout
 from psycopg.types.json import Jsonb
@@ -43,8 +44,8 @@ class PostgresBackend(ResultBackend):
             self.pool.close()
 
     def build_message_key(self, message):
-        # Just use message_id, it's UNIQUE in table.
-        return str(message.message_id)
+        # Match PostgreSQL's UUID spelling even for alternate input forms.
+        return str(UUID(str(message.message_id)))
 
     @retry_pg
     def get_result(self, message, *, block=False, timeout=None):
@@ -59,13 +60,13 @@ class PostgresBackend(ResultBackend):
                 row = curs.fetchone()
                 if row is not None:
                     if row[1] == "cancelled":
-                        raise ResultCancelled(str(message))
+                        raise ResultCancelled(key)
                     return self.unwrap_result(row[0])
                 if not block:
-                    raise ResultMissing(message)
+                    raise ResultMissing(key)
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    raise ResultTimeout(message)
+                    raise ResultTimeout(key)
                 wait_for_notifies(curs.connection, timeout=remaining)
 
     @retry_pg

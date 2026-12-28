@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from dramatiq.results import ResultFailure
 from psycopg import sql
 
@@ -9,9 +11,10 @@ class ResultCancelled(ResultFailure):
 
 
 def notify_cancelled(cursor, message_id, schema, prefix):
+    key = str(UUID(str(message_id)))
     cursor.execute("SELECT pg_notify(%s, %s)", (
-        notification_channel(str(message_id), "results", schema=schema, prefix=prefix),
-        str(message_id),
+        notification_channel(key, "results", schema=schema, prefix=prefix),
+        key,
     ))
 
 
