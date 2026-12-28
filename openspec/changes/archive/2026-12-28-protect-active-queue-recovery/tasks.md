@@ -8,8 +8,8 @@
 
 - [x] 2.1 Проверить изменённые модули в Ruff и валидировать change в строгом режиме OpenSpec.
 - [x] 2.2 Проверить регрессии и полный набор тестов на выделенном PostgreSQL, зафиксировать фактическое покрытие.
-- [x] 2.3 Проверить общий Ruff, lock, документацию и OpenSpec. Локальные версии и ограничения указаны в [ревью](../refresh-reviewed-dependencies/review.md).
-- [ ] 2.4 Зафиксировать результаты GitHub CI отдельно от локальных проверок.
+- [x] 2.3 Проверить общий Ruff, lock, документацию и OpenSpec. Локальные версии и ограничения указаны в [ревью](../2026-12-28-refresh-reviewed-dependencies/review.md).
+- [x] 2.4 Зафиксировать результаты GitHub CI отдельно от локальных проверок.
 
 ## 3. Подтверждённое покрытие
 
@@ -18,4 +18,14 @@ Python 3.13.14/PostgreSQL 14.20, одноразовый кластер: полн
 задача и последующий ACK, фактическая DQ и ID-only NOTIFY, 101 восстановленная
 задача, 100 активных задач перед оставленной, SKIP LOCKED и повторный recover,
 отмена до старта ручного retry и сохранение cancel_requested. Ruff, docs,
-lock и строгий OpenSpec прошли. Удалённый CI пока не подтверждён.
+lock и строгий OpenSpec прошли. Удалённый CI подтверждён ниже.
+
+
+## Подтверждённый GitHub CI
+
+Коммит b51ff2231420595aea89354ed2fd91a37b7f1e73 отправлен в main обычным push.
+[Tests: все шесть jobs success](https://github.com/wa-pis/iddqueue/actions/runs/52385776833), без повторного запуска.
+[Documentation: build/deploy success](https://github.com/wa-pis/iddqueue/actions/runs/52385776945).
+Полный release gate выполнен в каждой комбинации: 215 тестов на Python 3.10,
+219 на Python 3.13/3.14; build/LICENSE/чистые base/monitoring/sqlalchemy
+установки и quickstart прошли. Публикация и теги не выполнялись.
