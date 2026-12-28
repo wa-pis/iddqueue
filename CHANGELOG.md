@@ -7,6 +7,8 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 - Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
 - Use one result channel for equivalent UUID spellings. To keep task arguments out of diagnostics, `ResultMissing.message` and `ResultTimeout.message` now contain the UUID string instead of the Dramatiq message. Keep the original message at the call site. `ResultCancelled` also reports only the UUID.
+- Update application locks to Psycopg 3.3.11+ and, if used, SQLAlchemy 2.0.59+ or 2.1.10+ on their respective branches. No schema migration is required.
+- Require Python 3.11+ for the FastAPI example and omit potentially sensitive exception details from its publication log. The broker still supports Python 3.10.
 
 ## 0.13.0 — stable release — 2026-10-07
 

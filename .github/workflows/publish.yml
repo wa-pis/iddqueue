@@ -18,16 +18,17 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.23"
+          version: "0.14.0"
+          enable-cache: false
       - name: Download verified release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir artifacts
-          gh release view v0.13.0 --repo wa-pis/iddqueue --json targetCommitish --jq .targetCommitish | \
-            awk '$0 != "09a8393377f5335b3cf0eb85c08845cbb9751f3c" { exit 1 }'
+          candidate=$(gh release view v0.13.0 --repo wa-pis/iddqueue --json targetCommitish --jq .targetCommitish)
+          test "$candidate" = "09a8393377f5335b3cf0eb85c08845cbb9751f3c"
           gh release download v0.13.0 --repo wa-pis/iddqueue --dir artifacts \
             --pattern 'iddqueue-0.13.0-py3-none-any.whl' --pattern 'iddqueue-0.13.0.tar.gz'
           cd artifacts

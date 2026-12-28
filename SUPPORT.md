@@ -4,9 +4,12 @@ IDDQueue is pre-1.0. The tested baseline is Python **3.10, 3.13, 3.14** on
 PostgreSQL **14 and 18** (six CI combinations). Python 3.11/3.12 and other
 PostgreSQL releases are not covered by this matrix; broad dependency ranges
 are installation constraints, not evidence of compatibility with every version.
-Current ranges: Python >=3.10,<4; Dramatiq >=2.2.1,<3; Psycopg >=3.3.6,<4;
+Current checkout: Python >=3.10,<4; Dramatiq >=2.2.1,<3; Psycopg >=3.3.11,<4;
 psycopg-pool >=3.3.3,<4; Tenacity >=9,<10. Use synchronous Psycopg 3 pools.
 Base installs require libpq; binary and monitoring are optional extras.
+For SQLAlchemy use 2.0.59+ on the 2.0 branch or 2.1.10+ on the 2.1 branch.
+The FastAPI example requires Python 3.11+. Python 3.10 and PostgreSQL 14
+remain in compatibility tests. Choose upstream-supported versions for deployment.
 
 Documented supported surfaces: PostgresBroker, PostgresBackend,
 PostgresRateLimiterBackend, ResultCancelled, schema SQL generators exported

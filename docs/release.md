@@ -21,7 +21,7 @@ The command fails on missing DB prerequisites or any check. It runs Ruff,
 unit/functional tests, strict RST/local file links, strict OpenSpec, uv lock/dependency checks,
 build, LICENSE validation, clean base/monitoring wheel installs and the executable
 [quickstart](https://github.com/wa-pis/iddqueue/blob/main/docs/quickstart.py). The gate also installs the optional FastAPI example
-group and checks its lifecycle, event-loop safety and separate worker acceptance. It prints checked commit, working tree and SHA256
+group on Python 3.11+ and checks its lifecycle, event-loop safety and separate worker acceptance. It prints checked commit, working tree and SHA256
 for artifacts. Run from a clean candidate for final evidence; a dirty tree result
 must explicitly name its modifications and does not certify the parent commit.
 

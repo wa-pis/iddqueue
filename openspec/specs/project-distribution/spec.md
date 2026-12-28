@@ -66,3 +66,21 @@ Broker SHALL не создавать и не мигрировать PostgreSQL s
 #### Scenario: Upgrade from RC2 to RC3
 - **WHEN** существующая совместимая установка IDDQueue 0.13.0rc2 обновлена до 0.13.0rc3
 - **THEN** Domain API работает поверх существующей storage schema без дополнительной миграции; требование не распространяется на произвольные будущие версии
+
+### Requirement: Patched installation profiles
+
+Проект SHALL требовать Psycopg от 3.3.11, включая binary, и при выборе
+SQLAlchemy исключать версии до 2.0.59 и ветку 2.1 до 2.1.10.
+Пример FastAPI SHALL использовать исправленные зависимости на Python 3.11+.
+
+#### Scenario: Optional dependencies
+- **WHEN** установлен брокер без дополнительных пакетов
+- **THEN** SQLAlchemy и FastAPI для его работы не требуются
+
+#### Scenario: Legacy interpreter
+- **WHEN** CI выполняется на Python 3.10
+- **THEN** брокер и адаптер SQLAlchemy проходят штатные проверки без HTTP-примера
+
+#### Scenario: Example publication failure
+- **WHEN** при отправке задачи возникла ошибка с параметрами подключения
+- **THEN** HTTP-пример возвращает 503 и не пишет текст ошибки в свой журнал

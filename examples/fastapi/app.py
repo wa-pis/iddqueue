@@ -34,8 +34,8 @@ class Addition(BaseModel):
 async def enqueue(body: Addition, request: Request):
     try:
         message = await asyncio.to_thread(request.app.state.add.send, body.a, body.b)
-    except Exception:
-        logging.getLogger(__name__).exception("Task publication failed")
-        # Do not expose SQL or connection details in the HTTP response.
+    except Exception as exc:
+        # Exception messages and tracebacks may contain SQL or connection details.
+        logging.getLogger(__name__).error("Task publication failed (%s)", type(exc).__name__)
         raise HTTPException(status_code=503, detail="Task publication failed") from None
     return {"message_id": message.message_id}

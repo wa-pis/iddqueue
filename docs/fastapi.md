@@ -8,8 +8,8 @@ The [worker entry point](https://github.com/wa-pis/iddqueue/blob/main/examples/f
 
 ## Run from a checkout
 
-Install the locked example group (FastAPI, HTTPX and Uvicorn are not IDDQueue
-runtime dependencies):
+Use Python 3.11 or newer for the example. Install its locked dependencies
+separately from the broker runtime.
 
 ```sh
 uv sync --locked --extra binary --group fastapi-example
@@ -38,7 +38,8 @@ curl -i http://127.0.0.1:8000/tasks -H 'Content-Type: application/json' -d '{"a"
 
 HTTP 202 returns `message_id` after `.send()` succeeds. It confirms publication,
 not completion; the worker computes and stores `5`. Publication failure returns
-503 without SQL/connection details. The example validates the request body and
+503. The endpoint logs the exception class without its message or traceback.
+The example validates the request body and
 has no result polling or queue administration endpoint.
 
 ## Lifespan and synchronous endpoints
@@ -97,7 +98,7 @@ not make PostgreSQL publication or result retrieval asynchronous.
 The release gate installs the example group and runs lifecycle/error/event-loop
 tests plus HTTP → PostgreSQL → separate worker acceptance. Functional tests
 require a dedicated PostgreSQL instance and create/drop an isolated schema.
-The existing Python/PostgreSQL CI matrix also runs these tests.
+The Python 3.13 and 3.14 jobs run these tests against both PostgreSQL versions.
 
 References: [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/),
 [sync and async endpoints](https://fastapi.tiangolo.com/async/),

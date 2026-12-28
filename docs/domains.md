@@ -72,11 +72,13 @@ on the actual broker. Registration does not add middleware automatically.
 and [notifications](https://github.com/wa-pis/iddqueue/blob/main/examples/domains/notifications.py)
 are separate modules; [worker](https://github.com/wa-pis/iddqueue/blob/main/examples/domains/worker.py)
 is the single entry point. It reads `DATABASE_URL`, falling back to libpq `PG*`
-settings when unset. Initialize storage once with the same DSN:
+settings when unset. Use the same `PGHOST`, `PGDATABASE`, `PGUSER` and
+`PGPASSFILE` for both commands to keep credentials out of command arguments.
+Initialize fresh storage once.
 
 ```sh
-export DATABASE_URL='postgresql://USER:PASSWORD@HOST/DATABASE'
-uv run --no-sync iddqueue --dsn "$DATABASE_URL" init
+unset DATABASE_URL
+uv run --no-sync iddqueue init
 uv run --no-sync dramatiq examples.domains.worker --use-spawn --processes 2 --threads 4
 ```
 

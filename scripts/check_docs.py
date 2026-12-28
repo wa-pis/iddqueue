@@ -21,7 +21,12 @@ def check_link(document, target):
 def check_document(path):
     source = path.read_text()
     if path.suffix == ".rst":
-        document = publish_doctree(source, source_path=str(path), settings_overrides={"halt_level": 2})
+        document = publish_doctree(source, source_path=str(path), settings_overrides={
+            "halt_level": 2,
+            "_disable_config": True,
+            "file_insertion_enabled": False,
+            "raw_enabled": False,
+        })
         for node in document.findall(nodes.reference):
             if "refuri" in node:
                 check_link(path, node["refuri"])

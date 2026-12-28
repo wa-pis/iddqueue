@@ -10,7 +10,7 @@ requires-python = ">=3.10,<4"
 keywords = ["postgres", "task queue", "dramatiq"]
 dependencies = [
     "dramatiq>=2.2.1,<3",
-    "psycopg>=3.3.6,<4",
+    "psycopg>=3.3.11,<4",
     "psycopg-pool>=3.3.3,<4",
     "tenacity>=9,<10",
 ]
@@ -20,8 +20,11 @@ Repository = "https://github.com/wa-pis/iddqueue"
 Issues = "https://github.com/wa-pis/iddqueue/issues"
 
 [project.optional-dependencies]
-binary = ["psycopg[binary]>=3.3.6,<4"]
-sqlalchemy = ["sqlalchemy>=2.0,<3"]
+binary = ["psycopg[binary]>=3.3.11,<4"]
+# GHSA-r8f3-r58r-x62g was fixed separately on the 2.0 and 2.1 branches.
+sqlalchemy = [
+    "sqlalchemy>=2.0.59,!=2.1.0.*,!=2.1.1.*,!=2.1.2.*,!=2.1.3.*,!=2.1.4.*,!=2.1.5.*,!=2.1.6.*,!=2.1.7.*,!=2.1.8.*,!=2.1.9.*,<3",
+]
 monitoring = ["dramatiq[prometheus]>=2.2.1,<3"]
 
 [project.scripts]
@@ -29,17 +32,25 @@ iddqueue = "iddqueue.cli:entrypoint"
 
 [dependency-groups]
 dev = [
-    "pytest>=8", "pytest-timeout>=2", "pytest-mock>=3",
-    "psycopg[binary]>=3.3.6,<4",
-    "sqlalchemy[asyncio]>=2.0,<3", "docutils>=0.21", "pygments>=2.20", "ruff>=0.9",
+    "pytest>=9.0.3", "pytest-timeout>=2", "pytest-mock>=3",
+    "psycopg[binary]>=3.3.11,<4",
+    "sqlalchemy[asyncio]>=2.0.59,<2.1; python_version < '3.11'",
+    "sqlalchemy[asyncio]>=2.1.10,<3; python_version >= '3.11'",
+    "docutils>=0.23.2", "pygments>=2.20", "ruff>=0.9",
 ]
 
-fastapi-example = ["fastapi>=0.115,<1", "httpx>=0.28,<1", "uvicorn>=0.34,<1"]
+fastapi-example = [
+    "fastapi>=0.163.2,<1; python_version >= '3.11'",
+    "pydantic>=2.14.2,<3; python_version >= '3.11'",
+    "starlette>=1.11.2,<2; python_version >= '3.11'",
+    "httpx>=0.28,<1; python_version >= '3.11'",
+    "uvicorn>=0.34,<1; python_version >= '3.11'",
+]
 
 docs = ["mkdocs>=1.6.1,<2"]
 
 [build-system]
-requires = ["uv_build>=0.11.23,<0.12"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

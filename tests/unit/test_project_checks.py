@@ -30,3 +30,12 @@ def test_docs_checks(tmp_path):
     document.write_text("[Missing](missing.md)\n")
     with pytest.raises(ValueError, match="missing local target"):
         checker.check_document(document)
+
+
+@pytest.mark.parametrize("directive", [".. include:: target.rst", ".. raw:: html\n\n   <b>text</b>"])
+def test_docs_reject_file_inclusion_and_raw_markup(tmp_path, directive):
+    (tmp_path / "target.rst").write_text("Local document\n")
+    document = tmp_path / "source.rst"
+    document.write_text(directive + "\n")
+    with pytest.raises(SystemMessage, match="disabled"):
+        checker.check_document(document)

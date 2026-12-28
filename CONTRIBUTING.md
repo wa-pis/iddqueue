@@ -11,7 +11,10 @@ Functional worker actors live in `tests/func/actors.py`. User-facing examples
 are in `examples/` and `docs/quickstart.py`; optional local PostgreSQL starts with
 `docker compose -f examples/postgres/compose.yml up -d postgres`.
 
-Use uv 0.11.23 (the CI version). Install development tools with `uv sync --locked --extra binary --extra monitoring --group fastapi-example --group docs`.
+Use uv 0.14.0 (the CI version). Install development tools with `uv sync --locked --extra binary --extra monitoring --group fastapi-example --group docs`.
+Use Python 3.11+ to include the FastAPI example. Python 3.10 runs the broker
+and adapter tests without the two FastAPI test modules. After dependency
+changes, check `uv lock --check` and run `uv audit --locked` with network access.
 Functional tests crash workers and terminate their PostgreSQL sessions. Both
 `pytest tests/func` and `tests/perf.py` **truncate the queue**. Use a dedicated,
 disposable instance. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE`

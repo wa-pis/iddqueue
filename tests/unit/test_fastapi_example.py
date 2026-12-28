@@ -12,7 +12,7 @@ from examples.fastapi import app as example
 
 
 @pytest.mark.timeout(10)
-def test_lifespan_and_publication(monkeypatch):
+def test_lifespan_and_publication(monkeypatch, caplog):
     brokers = [Mock(), Mock()]
     monkeypatch.setattr(example, "make_broker", Mock(side_effect=brokers))
     entered, release = Event(), Event()
@@ -42,6 +42,8 @@ def test_lifespan_and_publication(monkeypatch):
                 response = await client.post("/tasks", json={"a": 2, "b": 3})
                 assert response.status_code == 503
                 assert "secret" not in response.text
+                assert "Task publication failed" in caplog.text
+                assert "secret DSN" not in caplog.text
         brokers[0].close.assert_called_once()
         assert not hasattr(example.app.state, "add")
         async with example.app.router.lifespan_context(example.app):

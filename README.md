@@ -29,7 +29,8 @@ SQL rows with session advisory locks. See [behavior and limits](docs/user-guide.
 
 ## Install
 
-Requires Python 3.10+, Dramatiq 2.2.1+ and Psycopg 3.3.6+.
+Use Python 3.10+, Dramatiq 2.2.1+ and Psycopg 3.3.11+.
+The optional FastAPI example in this checkout requires Python 3.11+.
 CI tests Python **3.10 / 3.13 / 3.14** with PostgreSQL **14 / 18**.
 See [compatibility and API stability](SUPPORT.md).
 

@@ -4,6 +4,9 @@ This optional adapter is included in 0.13.0. Install it with
 `uv pip install "iddqueue[binary,sqlalchemy]==0.13.0"`. SQLAlchemy remains optional for
 producers; the broker and workers still use synchronous Psycopg 3.
 
+Use SQLAlchemy 2.0.59 or newer in the 2.0 series, or 2.1.10 or newer
+in the 2.1 series. Update existing application locks as well.
+
 ```python
 from sqlalchemy import create_engine, text
 from iddqueue.sqlalchemy import enqueue_sqlalchemy

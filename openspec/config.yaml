@@ -6,7 +6,7 @@ context: |
   Project: IDDQueue (distribution/import/CLI/repository: iddqueue), самостоятельный GitHub-проект пользователя на основе dalibo/dramatiq-pg.
   Upstream: https://gitlab.com/dalibo/dramatiq-pg, commit 80b1a490d0a494925a9f8be399a11b38cee5480a.
   Scope: синхронный PostgreSQL broker и Results backend для Dramatiq; без ORM.
-  Stack: Python >=3.10,<4; Dramatiq >=2.2.1,<3; Psycopg >=3.3.6,<4;
+  Stack: Python >=3.10,<4; Dramatiq >=2.2.1,<3; Psycopg >=3.3.11,<4;
     psycopg-pool >=3.3.3,<4; Tenacity >=9,<10; uv.
   Storage: JSONB, LISTEN/NOTIFY, session advisory locks, таблица очереди и отдельная таблица координации.
   Delivery: at-least-once; задачи должны быть идемпотентными.
