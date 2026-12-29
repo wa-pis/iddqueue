@@ -7,6 +7,6 @@
 ## 2. Приёмка и слияние
 
 - [x] 2.1 Выполнить locked Ruff/pytest и полный gate на новых venv 3.15/3.10 и отдельном PG; проверить build/LICENSE/wheel/docs/OpenSpec.
-- [ ] 2.2 Отправить follow-up в PR без force, обновить описание; дождаться Tests 9/9, Docs/audit на точном head.
-- [ ] 2.3 Слить проверенный head в main вручную, дождаться main CI; записать SHA/результаты.
-- [ ] 2.4 Архивировать change и проверить финальный main; release/tag/PyPI не создавать.
+- [x] 2.2 Отправить follow-up в PR без force, обновить описание; дождаться Tests 9/9, Docs/audit на точном head.
+- [x] 2.3 Слить проверенный head в main вручную, дождаться main CI; записать SHA/результаты.
+- [x] 2.4 Архивировать change после PR/main CI; проверить archive/docs/OpenSpec; release/tag/PyPI не создавать.

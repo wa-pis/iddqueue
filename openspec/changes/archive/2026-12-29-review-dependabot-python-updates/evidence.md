@@ -78,6 +78,53 @@ Retry warnings сохранены. Одноразовые scripts/JSON report л
 
 ## Remote CI и слияние
 
-Отправка проверенного follow-up, PR CI и ручное слияние ещё не выполнены.
-Здесь будут записаны фактические SHA, run IDs, девять jobs и итог main.
+Обычный push обновил bot branch `271adb9..e0d66c4`, без force.
+Follow-up `e0d66c44f9f68ed2e6cf6a6d9a5b75ce3e79e03e` содержит merge main
+и независимое ревью. Описание PR обновлено, auto_merge=null.
+
+PR CI проверял synthetic merge `4b9cf2d41f67065227d242f1b69e2d01821b7a02`,
+parents main@36e72d1 и head@e0d66c4. Его tree побайтово равен candidate tree
+`5d5f50ce267ea45a2973650b9ede365b96813cf0`. Во всех девяти логах проверены
+Checked commit и оба build hashes: совпадают с локальными.
+
+| PR workflow | Результат |
+| --- | --- |
+| [Tests 52587480678](https://github.com/wa-pis/iddqueue/actions/runs/52587480678) | success, 9/9, первый attempt |
+| [Documentation 52587480796](https://github.com/wa-pis/iddqueue/actions/runs/52587480796) | success |
+| [Dependency audit 52587480592](https://github.com/wa-pis/iddqueue/actions/runs/52587480592) | success |
+
+| Python | PostgreSQL | Тесты |
+| --- | --- | --- |
+| 3.10.22 | 14.25 | 256 passed |
+| 3.10.22 | 18.7 | 256 passed |
+| 3.10.22 | 19.0 | 256 passed |
+| 3.13.18 | 14.25 | 260 passed |
+| 3.13.18 | 18.7 | 260 passed |
+| 3.14.11 | 14.25 | 260 passed |
+| 3.14.11 | 18.7 | 260 passed |
+| 3.15.3 | 14.25 | 260 passed |
+| 3.15.3 | 19.0 | 260 passed |
+
+Нового Tests push run на bot head нет, PR matrix единственная. Before merge
+повторно проверены точные base/head, mergeable=true, отсутствие auto-merge.
+Ручной squash merge через API с expected SHA e0d66c4 создал
+[`d0d578e56ece90dc048d4979287e491d3a0da8ad`](https://github.com/wa-pis/iddqueue/commit/d0d578e56ece90dc048d4979287e491d3a0da8ad).
+Main имеет то же дерево, что проверенный PR synthetic merge. На точном
+`d0d578e` успешно завершились, без rerun:
+
+- [Tests 52588198425](https://github.com/wa-pis/iddqueue/actions/runs/52588198425): все 9/9 jobs;
+- [Documentation 52588198336](https://github.com/wa-pis/iddqueue/actions/runs/52588198336): success;
+- [Dependency audit 52588198305](https://github.com/wa-pis/iddqueue/actions/runs/52588198305): success.
+
+Main specs не требуют sync: skip_specs=true, публичные контракты неизменны.
+После переноса в архив повторно прошли lock --check, документация с новыми
+archive links, MkDocs strict, git diff --check и OpenSpec strict (19 specs,
+0 failures). Последний task отмечен после этих проверок.
+Завершающий archive commit меняет только документацию/OpenSpec; его фактические
+CI results размещаются в описании [PR #7](https://github.com/wa-pis/iddqueue/pull/7)
+после завершения, без повторного коммита ради собственной CI-ссылки.
+
+Disposable PostgreSQL остановлен своим pg_ctl -m fast после проверки
+data_directory, port 55445, роли, witness и 0 других client connections.
+Только собственный PGDATA удалён; сервер/socket/lock отсутствуют.
 Release/tag/PyPI не выполнялись и не авторизованы.

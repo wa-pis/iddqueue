@@ -2,13 +2,19 @@
 
 ## Ревью Dependabot PR #7 — 2026-12-29
 
-[review-dependabot-python-updates](changes/review-dependabot-python-updates/tasks.md):
+[review-dependabot-python-updates](changes/archive/2026-12-29-review-dependabot-python-updates/tasks.md):
 main влит без конфликтов; проверены все 19 обновлений, 808 PyPI artifacts,
 fresh resolver и audit 54 lock + 2 tools. Локальные полные gates на Python
 3.15/PG19 (260 tests) и 3.10/PG19 (256 tests) прошли. Сохраняются minimums,
-markers, API и девять CI сочетаний. [Review](changes/review-dependabot-python-updates/review.md)
+markers, API и девять CI сочетаний. [Review](changes/archive/2026-12-29-review-dependabot-python-updates/review.md)
 фиксирует остаточные AnyIO/HTTPX/Platformdirs reports и неприменимость текущих
-путей. Remote CI и ручное слияние ещё предстоят; публикации нет.
+путей. PR [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52587480678),
+Docs/audit прошли; ручной squash merge d0d578e проверен в main:
+[Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52588198425),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52588198336),
+[audit](https://github.com/wa-pis/iddqueue/actions/runs/52588198305) success.
+Change архивирован с [evidence](changes/archive/2026-12-29-review-dependabot-python-updates/evidence.md),
+main specs не меняются. Публикации нет.
 
 ## События Tests без повторов Dependabot — 2026-12-29
 
@@ -35,7 +41,7 @@ a3d4522: [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52476809509
 [push audit](https://github.com/wa-pis/iddqueue/actions/runs/52476809456) и
 [manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52477205755)
 успешны; managed uv/Actions runs также success. [Grouped PR #7](https://github.com/wa-pis/iddqueue/pull/7)
-оставлен открытым для отдельного ревью, без auto-merge. Main spec синхронизирован,
+был оставлен для отдельного ревью; позднее слит в review-dependabot-python-updates, без auto-merge. Main spec синхронизирован,
 change архивирован с [evidence](changes/archive/2026-12-29-automate-dependency-maintenance/evidence.md).
 Будущие cron/security PR не выдаются за уже выполненные. Публикации нет.
 
