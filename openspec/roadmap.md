@@ -1,5 +1,15 @@
 # План развития PostgreSQL-проекта
 
+## Ревью Dependabot PR #7 — 2026-12-29
+
+[review-dependabot-python-updates](changes/review-dependabot-python-updates/tasks.md):
+main влит без конфликтов; проверены все 19 обновлений, 808 PyPI artifacts,
+fresh resolver и audit 54 lock + 2 tools. Локальные полные gates на Python
+3.15/PG19 (260 tests) и 3.10/PG19 (256 tests) прошли. Сохраняются minimums,
+markers, API и девять CI сочетаний. [Review](changes/review-dependabot-python-updates/review.md)
+фиксирует остаточные AnyIO/HTTPX/Platformdirs reports и неприменимость текущих
+путей. Remote CI и ручное слияние ещё предстоят; публикации нет.
+
 ## События Tests без повторов Dependabot — 2026-12-29
 
 [deduplicate-dependabot-tests](changes/archive/2026-12-29-deduplicate-dependabot-tests/tasks.md):

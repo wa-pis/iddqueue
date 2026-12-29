@@ -57,6 +57,13 @@ branch namespace to avoid a duplicate matrix. Ordinary branch/tag pushes and
 manual runs remain enabled. Existing branches need the updated workflow from
 main to use this rule; their older commits retain their original triggers.
 
+The [independent review of grouped PR #7](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/review-dependabot-python-updates/review.md)
+records all 19 version decisions, Python minimums and advisory applicability.
+AnyIO, HTTPX and Platformdirs have remaining upstream reports; the affected
+usage paths were not found in this project. A clean OSV audit alone does not
+resolve them. Reassess before using subprocess helpers, external HTTP responses,
+or additional directory APIs. Dependency bounds and public APIs are unchanged.
+
 ## Returning after inactivity
 
 GitHub may disable scheduled workflows in a public repository after 60 days
