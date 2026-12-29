@@ -61,12 +61,42 @@ uv lock --check успешны; pytest tests/unit tests/func — 260 passed in 6
 pip check, расширенный Ruff, async example, docs/MkDocs/OpenSpec, build/LICENSE,
 три чистые установки wheel вне checkout (base/monitoring/sqlalchemy) и quickstart.
 Это рабочее дерево с новым filter поверх 4dcff19, не проверка исходного baseline.
-После gate других client connections нет.
+После gate других client connections нет. Свой кластер штатно остановлен
+после проверки PID 52435, точного пути/порта/PG_VERSION=19; после удаления
+postmaster.pid удалён только свой pgdata19. Другие кластеры не затронуты.
 
 - wheel SHA256: 49bcdb51717eae337e4a5b5e6e9be987d3a4d8b6278b9da442a53cf903550e9e
 - sdist SHA256: d4f5dbc2bdb6819268cd710b3a918b857199405f6dec05e80dabebec8663c8ad
 
 ## GitHub CI
 
-Feature commit и фактические новые CI runs пока ожидаются. Публикация, новые
-версии, release/tag и автослияние не входят в изменение.
+[Feature 8e7bea4](https://github.com/wa-pis/iddqueue/commit/8e7bea448144bee98bc12a01961968b9bdb4eb42)
+отправлен обычным push в main. На точном SHA с первой попытки прошли
+[Tests 52573282127](https://github.com/wa-pis/iddqueue/actions/runs/52573282127),
+[Documentation 52573282192](https://github.com/wa-pis/iddqueue/actions/runs/52573282192)
+с build/deploy и [Dependency audit 52573282145](https://github.com/wa-pis/iddqueue/actions/runs/52573282145).
+Audit проверил 54 lock records и два tools, ноль vulnerabilities/adverse statuses,
+предупреждения не скрывались.
+
+| Python | PostgreSQL | pytest | Release gate |
+| --- | --- | --- | --- |
+| 3.10.22 | 14.25 | 256 passed in 64.35s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670714749) |
+| 3.10.22 | 18.7 | 256 passed in 72.54s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715306) |
+| 3.10.22 | 19.0 | 256 passed in 64.27s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715241) |
+| 3.13.18 | 14.25 | 260 passed in 79.97s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715173) |
+| 3.13.18 | 18.7 | 260 passed in 69.69s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715426) |
+| 3.14.11 | 14.25 | 260 passed in 81.85s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715134) |
+| 3.14.11 | 18.7 | 260 passed in 70.89s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715331) |
+| 3.15.3 | 14.25 | 260 passed in 69.71s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715085) |
+| 3.15.3 | 19.0 | 260 passed in 83.82s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52573282127/job/162670715246) |
+
+Каждый job подтвердил реальные runtime версии, Checked commit=feature SHA,
+tree=clean, полный release gate и три чистые wheel profiles с quickstart.
+Оба artifact SHA256 совпали с локальными выше. Python 3.10 сохраняет прежний
+marker четырёх FastAPI cases; остальные 256 выполняются. Исключений тестов,
+rerun или ослабления gate не понадобилось.
+
+Main spec точно синхронизирован с пятью сценариями delta; change архивирован
+после этих проверок. Последующий коммит закрытия меняет только OpenSpec,
+проверяется отдельно после push; эта таблица относится к feature SHA.
+Публикация, новые версии, release/tag и автослияние не выполнялись.

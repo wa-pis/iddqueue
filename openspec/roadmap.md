@@ -2,11 +2,16 @@
 
 ## События Tests без повторов Dependabot — 2026-12-29
 
-[deduplicate-dependabot-tests](changes/deduplicate-dependabot-tests/tasks.md):
+[deduplicate-dependabot-tests](changes/archive/2026-12-29-deduplicate-dependabot-tests/tasks.md):
 узкий filter только для push веток dependabot/, со всеми tag pushes, PR и
 manual dispatch. Матрица из девяти сочетаний и весь gate сохраняются.
-Локально 260 tests и полный gate прошли, новый GitHub CI пока ожидается;
-старые ветки получают правило после обновления workflow из main.
+Локально 260 tests и полный gate прошли. Feature 8e7bea4:
+[Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52573282127),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52573282192) и
+[audit](https://github.com/wa-pis/iddqueue/actions/runs/52573282145) success.
+Main spec синхронизирован, change архивирован с
+[evidence](changes/archive/2026-12-29-deduplicate-dependabot-tests/evidence.md).
+Старые ветки получают правило после обновления workflow из main. Публикации нет.
 
 ## Автоматизация зависимостей — 2026-12-29
 
