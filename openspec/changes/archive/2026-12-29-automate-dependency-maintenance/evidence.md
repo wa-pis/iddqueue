@@ -98,6 +98,59 @@ docs/dependencies.md. Локальные ссылки и git diff --check про
 
 ## GitHub CI
 
-Feature commit и его реальные Tests/Documentation/Dependency audit, ручной
-audit и доступная managed Dependabot validation пока ожидаются. Будущие
-weekly/monthly запуски не считаются выполненными на основании конфигурации.
+[Feature a3d4522](https://github.com/wa-pis/iddqueue/commit/a3d4522b171dc5fc36ed4a36ec9c7ce0dd478b96)
+отправлен обычным push в main. Автоматический [Dependency audit 52476809456](https://github.com/wa-pis/iddqueue/actions/runs/52476809456)
+успешен на точном SHA; Linux/Python 3.15.3 проверил 54 lock records и два tools,
+ноль findings/adverse statuses, preview warnings видимы. [Documentation 52476809579](https://github.com/wa-pis/iddqueue/actions/runs/52476809579)
+полностью успешен, включая build/deploy. Отдельный [ручной audit 52477205755](https://github.com/wa-pis/iddqueue/actions/runs/52477205755)
+через workflow_dispatch также success на том же SHA с проверкой 54+2 records.
+
+[Tests 52476809509](https://github.com/wa-pis/iddqueue/actions/runs/52476809509)
+прошёл с первой попытки, все девять jobs на точном feature SHA:
+
+| Python | PostgreSQL | pytest | Release gate |
+| --- | --- | --- | --- |
+| 3.10.22 | 14.25 | 256 passed in 67.03s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439675) |
+| 3.10.22 | 18.7 | 256 passed in 66.39s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439558) |
+| 3.10.22 | 19.0 | 256 passed in 62.76s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439498) |
+| 3.13.18 | 14.25 | 260 passed in 79.86s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439511) |
+| 3.13.18 | 18.7 | 260 passed in 78.38s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439182) |
+| 3.14.11 | 14.25 | 260 passed in 79.02s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439581) |
+| 3.14.11 | 18.7 | 260 passed in 69.38s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439629) |
+| 3.15.3 | 14.25 | 260 passed in 69.26s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439441) |
+| 3.15.3 | 19.0 | 260 passed in 69.92s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52476809509/job/162341439610) |
+
+Каждый job выполнил полный release gate, LICENSE и три clean wheel profiles
+с quickstart; Checked commit=feature SHA, tree=clean, оба artifact SHA256
+совпали с локальными. Четыре FastAPI cases на Python 3.10 не собираются по
+прежнему marker, все 22 новые регрессии выполняются. Проверки не ослаблялись,
+rerun/исключения не понадобились. Собственный PGDATA19 после проверки PID,
+пути/порта/версии штатно остановлен и удалён; другие кластеры не затронуты.
+
+Managed Dependabot действительно принял конфигурацию обоих ecosystem:
+
+| Запуск | Фактический результат |
+| --- | --- |
+| [Actions 52476815273](https://github.com/wa-pis/iddqueue/actions/runs/52476815273) | success; all + patch/minor и version group приняты, шесть pinned Actions актуальны, нового PR нет |
+| [uv 52476815124](https://github.com/wa-pis/iddqueue/actions/runs/52476815124) | success; updater uv 0.13.7 Linux, all + patch/minor и version group приняты; создан grouped PR #7 |
+
+[PR #7](https://github.com/wa-pis/iddqueue/pull/7) предлагает 19 direct/transitive
+обновлений и меняет только uv.lock. Он OPEN, mergedAt=null,
+autoMergeRequest=null; его изменения в main не принимались. Его PR audit,
+Tests и Documentation запустились, но пока не считаются пройденными. Старые
+Dependabot PR #4/#5 предшествуют этому change и не изменялись нами. В managed
+логах есть service notices пустого registries proxy и CA rehash; они не скрыты
+и не привели к failure. Это реальные version-update runs, а не утверждение о
+выполненном security-update PR или будущем weekly/monthly cron.
+
+PR #7 также подтвердил существующий двойной Tests trigger: push bot branch и
+pull_request создают по девять jobs с разными concurrency refs. Это расход
+CI, а не пропуск gate; прежний workflow сохранён. Небольшая оптимизация
+записана в roadmap отдельно с условием сохранения обычных branch/tag pushes,
+manual dispatch и полной PR матрицы.
+
+Main spec синхронизирован со всеми требованиями delta; change архивирован
+после успешных проверок. Последующий коммит закрытия меняет только OpenSpec
+evidence/tasks, roadmap/config и путь архива. Его Tests/Documentation и ручной
+audit проверяются отдельно после push; таблица выше не приписывает ему
+результаты feature SHA. Публикация, версия пакета, release и tag не менялись.

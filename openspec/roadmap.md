@@ -1,13 +1,43 @@
 # План развития PostgreSQL-проекта
 
+## Ревью Dependabot PR #7 — 2026-12-29
+
+[review-dependabot-python-updates](changes/review-dependabot-python-updates/tasks.md):
+main влит без конфликтов; проверены все 19 обновлений, 808 PyPI artifacts,
+fresh resolver и audit 54 lock + 2 tools. Локальные полные gates на Python
+3.15/PG19 (260 tests) и 3.10/PG19 (256 tests) прошли. Сохраняются minimums,
+markers, API и девять CI сочетаний. [Review](changes/review-dependabot-python-updates/review.md)
+фиксирует остаточные AnyIO/HTTPX/Platformdirs reports и неприменимость текущих
+путей. Remote CI и ручное слияние ещё предстоят; публикации нет.
+
+## События Tests без повторов Dependabot — 2026-12-29
+
+[deduplicate-dependabot-tests](changes/archive/2026-12-29-deduplicate-dependabot-tests/tasks.md):
+узкий filter только для push веток dependabot/, со всеми tag pushes, PR и
+manual dispatch. Матрица из девяти сочетаний и весь gate сохраняются.
+Локально 260 tests и полный gate прошли. Feature 8e7bea4:
+[Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52573282127),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52573282192) и
+[audit](https://github.com/wa-pis/iddqueue/actions/runs/52573282145) success.
+Main spec синхронизирован, change архивирован с
+[evidence](changes/archive/2026-12-29-deduplicate-dependabot-tests/evidence.md).
+Старые ветки получают правило после обновления workflow из main. Публикации нет.
+
 ## Автоматизация зависимостей — 2026-12-29
 
-[automate-dependency-maintenance](changes/automate-dependency-maintenance/tasks.md):
+[automate-dependency-maintenance](changes/archive/2026-12-29-automate-dependency-maintenance/tasks.md):
 один weekly audit universal lock и uv/build tools, monthly grouped updates uv
 и Actions и отдельные security groups. Без auto-merge, изменения runtime/API
 или снятия девяти CI сочетаний. Локально прошли 260 tests и полный release
-gate; audit проверил 54 lock records и два build tools без findings. GitHub CI
-пока ожидается; расписание не является evidence уже выполненного cron.
+gate; audit проверил 54 lock records и два build tools без findings. Feature
+a3d4522: [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52476809509),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52476809579),
+[push audit](https://github.com/wa-pis/iddqueue/actions/runs/52476809456) и
+[manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52477205755)
+успешны; managed uv/Actions runs также success. [Grouped PR #7](https://github.com/wa-pis/iddqueue/pull/7)
+оставлен открытым для отдельного ревью, без auto-merge. Main spec синхронизирован,
+change архивирован с [evidence](changes/archive/2026-12-29-automate-dependency-maintenance/evidence.md).
+Будущие cron/security PR не выдаются за уже выполненные. Публикации нет.
 
 ## Python 3.15 и PostgreSQL 19 — 2026-12-29
 

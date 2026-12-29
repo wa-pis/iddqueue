@@ -52,6 +52,17 @@ the independent universal audit and Python 3.10 CI remain necessary.
 Run the audit and full release gate on a disposable database, then require all
 nine compatibility jobs, Documentation and Dependency audit before manual merge.
 An automated update PR is a proposal, not publication or evidence of acceptance.
+The Tests workflow runs on every PR; its push trigger excludes the reserved `dependabot/`
+branch namespace to avoid a duplicate matrix. Ordinary branch/tag pushes and
+manual runs remain enabled. Existing branches need the updated workflow from
+main to use this rule; their older commits retain their original triggers.
+
+The [independent review of grouped PR #7](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/review-dependabot-python-updates/review.md)
+records all 19 version decisions, Python minimums and advisory applicability.
+AnyIO, HTTPX and Platformdirs have remaining upstream reports; the affected
+usage paths were not found in this project. A clean OSV audit alone does not
+resolve them. Reassess before using subprocess helpers, external HTTP responses,
+or additional directory APIs. Dependency bounds and public APIs are unchanged.
 
 ## Returning after inactivity
 

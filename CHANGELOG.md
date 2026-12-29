@@ -5,6 +5,7 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
+- Refresh reviewed lock versions for retries (Tenacity 9.2.1), optional monitoring (Prometheus Client 0.27.0), examples and development tools. Dependency bounds, Python minimum, API and schema remain unchanged.
 - Add Python 3.15 and PostgreSQL 19 compatibility checks while retaining every existing Python/PostgreSQL CI combination. Update the docs-only PyYAML dependency to 6.0.5+ for Python 3.15 wheels and its parser security fix. No API or schema migration is required.
 - Apply one Results deadline to blocking pool acquisition, reconnect backoff and notification waits. Blocking `timeout <= 0` now raises `ResultTimeout` immediately, including for stored results; use `block=False` for snapshot reads.
 - Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
