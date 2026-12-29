@@ -2,12 +2,19 @@
 
 ## Автоматизация зависимостей — 2026-12-29
 
-[automate-dependency-maintenance](changes/automate-dependency-maintenance/tasks.md):
+[automate-dependency-maintenance](changes/archive/2026-12-29-automate-dependency-maintenance/tasks.md):
 один weekly audit universal lock и uv/build tools, monthly grouped updates uv
 и Actions и отдельные security groups. Без auto-merge, изменения runtime/API
 или снятия девяти CI сочетаний. Локально прошли 260 tests и полный release
-gate; audit проверил 54 lock records и два build tools без findings. GitHub CI
-пока ожидается; расписание не является evidence уже выполненного cron.
+gate; audit проверил 54 lock records и два build tools без findings. Feature
+a3d4522: [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52476809509),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52476809579),
+[push audit](https://github.com/wa-pis/iddqueue/actions/runs/52476809456) и
+[manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52477205755)
+успешны; managed uv/Actions runs также success. [Grouped PR #7](https://github.com/wa-pis/iddqueue/pull/7)
+оставлен открытым для отдельного ревью, без auto-merge. Main spec синхронизирован,
+change архивирован с [evidence](changes/archive/2026-12-29-automate-dependency-maintenance/evidence.md).
+Будущие cron/security PR не выдаются за уже выполненные. Публикации нет.
 
 ## Python 3.15 и PostgreSQL 19 — 2026-12-29
 
@@ -60,6 +67,7 @@ Documentation success. Все четыре изменения синхрониз
 | P2 | Пересмотреть срок сохранения Python 3.10/PostgreSQL 14: их upstream-поддержка закончилась [1 октября](https://devguide.python.org/versions/) и [12 ноября 2026](https://www.postgresql.org/support/versioning/). Текущее расширение CI их не снимает. | Отдельное решение с migration guidance и обоснованием по использованию; до него сохранять все прежние проверки. | Низкая: одна политика поддержки, без автоматического исключения версий. |
 | P2 | Измерить память и время до первого задания при старте с большой очередью; сравнить полные сообщения с выборкой UUID. | Воспроизводимый размер очереди, RSS/latency/throughput до и после, crash/retry/notification regressions. Менять запрос только при измеримой пользе. | Средняя для измерения; низкая для одного локального SQL-упрощения. |
 | P2 | Сверить операции retention/backup/restore и короткий runbook восстановления. Переиспользовать существующие CLI и PostgreSQL, не добавлять автоматическое удаление данных. | Проверка восстановления копии и перечень сохраняемых Results/history/dedup данных. | Низкая: документация и небольшой smoke check. |
+| P3 | Убрать повторные Tests на push ветки Dependabot и её PR: при первой grouped заявке оба события создали по девять jobs. | Оставить полный PR gate; сохранить обычные branch/tag pushes, manual dispatch и всю матрицу. Возможный узкий фильтр bot branches должен явно сохранять tag events. | Низкая: изменение trigger и проверка событий; текущие проверки не ослабляются. |
 
 ### Что сохранять простым
 

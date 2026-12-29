@@ -8,5 +8,9 @@
 
 - [x] 2.1 Выполнить штатные locked Ruff/unit+func, lock check, полный release gate на новой одноразовой БД и реальный audit lock/tools; записать counts и хеши.
 - [x] 2.2 Независимо проверить diff/permissions/no-auto-merge, сохранение девяти CI сочетаний, runtime/pyproject/lock и доказательства updater; устранить замечания.
-- [ ] 2.3 Отправить отдельный feature-коммит в main, дождаться девяти Tests jobs, Documentation и audit; отдельно подтвердить ручной audit и доступную managed Dependabot validation, не приписывая будущим cron/PR уже выполненный запуск.
-- [ ] 2.4 Записать фактическое CI evidence, синхронизировать и архивировать change после проверок; финальный main проверить отдельно, release/tag/PyPI не публиковать.
+- [x] 2.3 Отправить отдельный feature-коммит в main, дождаться девяти Tests jobs, Documentation и audit; отдельно подтвердить ручной audit и доступную managed Dependabot validation, не приписывая будущим cron/PR уже выполненный запуск.
+- [x] 2.4 Записать фактическое CI evidence, синхронизировать и архивировать change после проверок; release/tag/PyPI не публиковать.
+
+Точные проверенные SHA и фактические результаты: [evidence.md](evidence.md).
+Отправка коммита закрытия и проверка его Tests/Documentation и ручного audit
+выполняются отдельно; таблица evidence относится к feature, а не будущему SHA.
