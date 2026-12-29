@@ -52,6 +52,10 @@ the independent universal audit and Python 3.10 CI remain necessary.
 Run the audit and full release gate on a disposable database, then require all
 nine compatibility jobs, Documentation and Dependency audit before manual merge.
 An automated update PR is a proposal, not publication or evidence of acceptance.
+The Tests workflow runs on every PR; its push trigger excludes the reserved `dependabot/`
+branch namespace to avoid a duplicate matrix. Ordinary branch/tag pushes and
+manual runs remain enabled. Existing branches need the updated workflow from
+main to use this rule; their older commits retain their original triggers.
 
 ## Returning after inactivity
 
