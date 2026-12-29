@@ -1,5 +1,14 @@
 # План развития PostgreSQL-проекта
 
+## Ревью устаревшего OpenTelemetry PR #5 — 2026-12-29
+
+[review-superseded-opentelemetry-update](changes/review-superseded-opentelemetry-update/tasks.md):
+сохранить 1.46.2 и весь lock main@4d120f1 после PR #4. Исходное предложение
+1.45.2 поглощено новой версией; отдельный review проверяет parsing advisories,
+Logs API и native FastAPI telemetry. Локальные gates 3.15/3.10 на PG19,
+PyPI808/fresh resolver/audit54+2 и OTel smoke прошли; remote CI ещё предстоит;
+нового runtime/API/SQL и публикации нет.
+
 ## Ревью устаревшего Certifi PR #4 — 2026-12-29
 
 [review-superseded-certifi-update](changes/review-superseded-certifi-update/tasks.md):
@@ -7,7 +16,10 @@
 2026.10.18 поглощено main; новый dependency bump не нужен. Независимый разбор
 CA/security/minimums записан в review. Локальные full gates 3.15/PG19 (260 tests)
 и 3.10/PG19 (256 tests), PyPI808/audit54+2/SSLContext прошли.
-Remote CI и ручное слияние ещё предстоят.
+PR #4 вручную слит как 4d120f1; main [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52614063320),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52614063252) и
+[manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52614149185) success.
+Архив/evidence будут закрыты после приёмки обоих оставшихся PR.
 
 ## Ревью Dependabot PR #7 — 2026-12-29
 
