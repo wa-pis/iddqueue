@@ -41,8 +41,9 @@ PGHOST=127.0.0.1, PGPORT=55441, PGDATABASE=postgres, PGUSER=agrudin.
 - Полный scripts/check_release.sh с теми же extras/groups на одноразовой БД: exit 0. Включает повторный полный pytest (238 passed in 58.58s), расширенный Ruff, pip check, quickstart и async transactional example, docs/OpenSpec, uv build, LICENSE и три чистые установки wheel вне checkout (base/monitoring/sqlalchemy).
 
 Первый локальный gate выполнен на рабочем дереве с этим change поверх 58042f1;
-он не сертифицирует исходный 58042f1. Точный feature-коммит и реальный CI будут
-записаны после отправки. Локальные wheel/sdist не опубликованы:
+он не сертифицирует исходный 58042f1. CI ниже проверил точный feature-коммит
+1ebdca95de766caf8d559f87f73b1e202304e0dc с чистым рабочим деревом.
+Локальные wheel/sdist не опубликованы:
 
 - wheel SHA256: 8de76a6dd16e433f0804156a34f87f8fffbe83ddab1ac0155171c54d3b7bdc84
 - sdist SHA256: 226b287c6fc03c39b57b951b40789c9ceed837649ae0eea4331a869d122a30f6
@@ -56,5 +57,30 @@ Deadline охватывает управляемые ожидания пула, 
 
 ## GitHub CI
 
-Ожидает feature-коммита и фактического завершения шести jobs. Публикация,
-версия пакета, release и tag в scope не входят.
+[Feature-коммит 1ebdca9](https://github.com/wa-pis/iddqueue/commit/1ebdca95de766caf8d559f87f73b1e202304e0dc)
+отправлен в main обычным push. [Tests 52465980119](https://github.com/wa-pis/iddqueue/actions/runs/52465980119)
+и [Documentation 52465980065](https://github.com/wa-pis/iddqueue/actions/runs/52465980065)
+завершились success с первой попытки на этом SHA.
+
+| Python | PostgreSQL | pytest | Release gate |
+| --- | --- | --- | --- |
+| 3.10 | 14 | 234 passed in 71.35s | success |
+| 3.10 | 18 | 234 passed in 64.58s | success |
+| 3.13 | 14 | 238 passed in 81.39s | success |
+| 3.13 | 18 | 238 passed in 68.24s | success |
+| 3.14 | 14 | 238 passed in 81.31s | success |
+| 3.14 | 18 | 238 passed in 70.23s | success |
+
+На Python 3.10 четыре теста FastAPI example не собираются: эта dependency group
+явно ограничена Python >=3.11. Все 19 новых deadline-регрессий проходят во всех
+шести сочетаниях. Каждый job выполнил штатный check_release.sh, включая сборку,
+LICENSE и чистые установки base/monitoring/sqlalchemy. Wheel/sdist SHA256 во всех
+шести jobs совпали с локальными значениями выше; рабочее дерево было чистым.
+
+Независимое повторное ревью кода и контракта после успешного CI не обнаружило
+существенных дефектов. Main spec синхронизирован с единственным MODIFIED
+requirement, включая все прежние и новые сценарии. Change архивирован после
+проверок; финальный commit закрытия меняет только evidence/tasks/roadmap и путь
+архива. Его Tests/Documentation проверяются отдельно после push; приведённая
+таблица относится именно к feature-коммиту, а не к будущему SHA закрытия.
+Публикация, версия пакета, release и tag в scope не входят.

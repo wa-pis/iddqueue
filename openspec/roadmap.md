@@ -2,10 +2,12 @@
 
 ## Общий deadline Results — 2026-12-29
 
-[fix-results-overall-deadline](changes/fix-results-overall-deadline/tasks.md):
-единый бюджет получения соединения, переподключений и уведомлений. Реализация
-и регрессии проверены: 238 tests и полный release gate прошли локально.
-Удалённый CI пока не подтверждён.
+[fix-results-overall-deadline](changes/archive/2026-12-29-fix-results-overall-deadline/tasks.md):
+единый бюджет получения соединения, переподключений и уведомлений реализован.
+238 tests и полный release gate прошли локально. Feature-коммит 1ebdca9
+проверен в [Tests: 6/6 success](https://github.com/wa-pis/iddqueue/actions/runs/52465980119)
+и [Documentation: success](https://github.com/wa-pis/iddqueue/actions/runs/52465980065).
+Main spec синхронизирован, change архивирован с [evidence](changes/archive/2026-12-29-fix-results-overall-deadline/evidence.md).
 Без DDL и зависимостей. Нулевой blocking timeout сразу даёт ResultTimeout;
 для snapshot сохраняется block=false. Крупные новые возможности не входят
 в изменение, публикация не авторизована.
