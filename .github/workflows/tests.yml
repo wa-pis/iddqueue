@@ -17,6 +17,14 @@ jobs:
       matrix:
         python: ['3.10', '3.13', '3.14']
         postgres: ['14', '18']
+        # Keep the existing six jobs and check both compatibility boundaries.
+        include:
+          - python: '3.15'
+            postgres: '14'
+          - python: '3.10'
+            postgres: '19'
+          - python: '3.15'
+            postgres: '19'
     services:
       postgres:
         image: postgres:${{ matrix.postgres }}
@@ -51,6 +59,24 @@ jobs:
           version: "0.14.0"
       - run: uv python find "${{ matrix.python }}"
       - run: uv sync --locked --python "${{ matrix.python }}" --extra binary --extra monitoring --group fastapi-example --group docs
+      - name: Verify selected runtime versions
+        env:
+          EXPECTED_PYTHON: ${{ matrix.python }}
+          EXPECTED_POSTGRES: ${{ matrix.postgres }}
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os
+          import sys
+
+          import psycopg
+
+          expected = tuple(map(int, os.environ["EXPECTED_PYTHON"].split(".")))
+          assert sys.version_info[:2] == expected, sys.version
+          with psycopg.connect("") as conn:
+              assert conn.info.server_version // 10000 == int(os.environ["EXPECTED_POSTGRES"]), conn.info.server_version
+              print("Python:", sys.version)
+              print("PostgreSQL:", conn.execute("SELECT version()").fetchone()[0])
+          PY
       - run: uv run --no-sync iddqueue init
       - run: uv run --no-sync python tests/pypsql < tests/func/schema.sql
       - run: uv run --no-sync sh scripts/check_release.sh

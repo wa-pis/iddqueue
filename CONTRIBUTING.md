@@ -44,5 +44,6 @@ A PR should explain the problem/result, list actual checks, note compatibility
 or migration effects, and link its OpenSpec change. A bug report needs a minimal
 sanitized reproduction, expected/actual behavior and versions; a feature request
 needs a concrete use case and limits.
-Commit completed features separately; verify the six CI jobs before completion.
+Commit completed features separately; verify every configured compatibility job
+and Documentation before completion. See the exact matrix in [SUPPORT](SUPPORT.md).
 Package upload and release tags require a separate explicit request.

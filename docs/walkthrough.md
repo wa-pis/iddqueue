@@ -36,7 +36,8 @@ rather than pointing destructive functional tests at an application database.
 
 ### Manually
 
-1. Choose Python 3.10 or newer; the tested matrix is 3.10, 3.13 and 3.14.
+1. Choose Python 3.10 or newer; CI includes 3.10, 3.13, 3.14 and 3.15.
+   See the exact Python/PostgreSQL combinations in the [support policy](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md).
 2. Create a virtual environment in your application directory.
 3. Install the published release with the `binary` extra.
 4. Verify that the CLI reports `0.13.0`.

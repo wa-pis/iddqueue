@@ -5,6 +5,7 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
+- Add Python 3.15 and PostgreSQL 19 compatibility checks while retaining every existing Python/PostgreSQL CI combination. Update the docs-only PyYAML dependency to 6.0.5+ for Python 3.15 wheels and its parser security fix. No API or schema migration is required.
 - Apply one Results deadline to blocking pool acquisition, reconnect backoff and notification waits. Blocking `timeout <= 0` now raises `ResultTimeout` immediately, including for stored results; use `block=False` for snapshot reads.
 - Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
 - Use one result channel for equivalent UUID spellings. To keep task arguments out of diagnostics, `ResultMissing.message` and `ResultTimeout.message` now contain the UUID string instead of the Dramatiq message. Keep the original message at the call site. `ResultCancelled` also reports only the UUID.

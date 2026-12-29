@@ -32,7 +32,8 @@ Functional tests terminate sessions/crash workers; never point at a shared DB.
 The quickstart uses an isolated random schema and cleans it up separately.
 
 4. Push the verified candidate and inspect actual CI for that exact head SHA;
-   all six Python/PostgreSQL jobs must succeed. Manual validation is available:
+   every configured Python/PostgreSQL job and Documentation must succeed.
+   See the exact matrix in the support policy. Manual validation is available:
 
 ```sh
 gh workflow run tests.yml --repo wa-pis/iddqueue --ref main
@@ -51,7 +52,7 @@ Evidence format:
 Candidate commit: full SHA; clean/dirty tree and exact modifications
 Environment: Python/PostgreSQL and tool versions, dedicated DB identifier
 Checks: exact commands, exit status, test counts; omitted checks and reason
-CI: run URL/head SHA and each of six job URLs/results
+CI: run URL/head SHA and every configured job URL/result
 Artifacts: wheel/sdist filenames and SHA256 from that build
 Migration: upgrade steps and limitations
 Publication: not performed / separately authorized action and result

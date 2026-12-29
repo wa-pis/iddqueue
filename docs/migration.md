@@ -14,7 +14,9 @@ and result retention. The default storage stays `dramatiq.queue`; a prefix
 Arbitrary table names must be mapped explicitly to `<prefix>queue`; do not
 assume the CLI can select any table independently of the prefix.
 
-Use Python 3.10+ and a supported PostgreSQL version (CI checks 14 and 18).
+Use Python 3.10+ and a supported PostgreSQL version. CI retains PostgreSQL 14/18
+and adds PostgreSQL 19 at the compatibility boundaries; see the exact
+[support matrix](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md).
 Create a separate environment for IDDQueue; Dramatiq changes from the upstream
 1.x dependency range to 2.x. Review your actors/middleware and Dramatiq's own
 upgrade requirements. The legacy [django-dramatiq-pg](https://github.com/uptick/django-dramatiq-pg/)

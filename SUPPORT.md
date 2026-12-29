@@ -1,15 +1,30 @@
 # Compatibility and support
 
-IDDQueue is pre-1.0. The tested baseline is Python **3.10, 3.13, 3.14** on
-PostgreSQL **14 and 18** (six CI combinations). Python 3.11/3.12 and other
-PostgreSQL releases are not covered by this matrix; broad dependency ranges
-are installation constraints, not evidence of compatibility with every version.
+IDDQueue is pre-1.0. This checkout keeps all six original CI combinations and
+adds three compatibility boundaries, for nine mandatory full release gates:
+
+| Python | PostgreSQL 14 | PostgreSQL 18 | PostgreSQL 19 |
+| --- | --- | --- | --- |
+| 3.10 | Yes | Yes | Yes |
+| 3.13 | Yes | Yes | — |
+| 3.14 | Yes | Yes | — |
+| 3.15 | Yes | — | Yes |
+
+Only cells marked Yes are covered. Python 3.11/3.12, other PostgreSQL
+releases, free-threaded Python and other platforms are outside this Linux CI
+matrix. Broad dependency ranges are installation constraints, not evidence of
+compatibility with every version. CI checks the actual interpreter/server
+versions before the same tests, docs, build, license and installed-wheel gate.
+Published-release evidence remains separate from this checkout's matrix.
 Current checkout: Python >=3.10,<4; Dramatiq >=2.2.1,<3; Psycopg >=3.3.11,<4;
 psycopg-pool >=3.3.3,<4; Tenacity >=9,<10. Use synchronous Psycopg 3 pools.
 Base installs require libpq; binary and monitoring are optional extras.
 For SQLAlchemy use 2.0.59+ on the 2.0 branch or 2.1.10+ on the 2.1 branch.
 The FastAPI example requires Python 3.11+. Python 3.10 and PostgreSQL 14
 remain in compatibility tests. Choose upstream-supported versions for deployment.
+The docs group requires PyYAML 6.0.5+ for Python 3.15 wheels and its parser fix;
+PyYAML is not a broker runtime dependency. No API or schema migration is needed
+for this compatibility expansion.
 
 Documented supported surfaces: PostgresBroker, PostgresBackend,
 PostgresRateLimiterBackend, ResultCancelled, schema SQL generators exported

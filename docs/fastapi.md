@@ -98,7 +98,9 @@ not make PostgreSQL publication or result retrieval asynchronous.
 The release gate installs the example group and runs lifecycle/error/event-loop
 tests plus HTTP → PostgreSQL → separate worker acceptance. Functional tests
 require a dedicated PostgreSQL instance and create/drop an isolated schema.
-The Python 3.13 and 3.14 jobs run these tests against both PostgreSQL versions.
+The Python 3.13 and 3.14 jobs run these tests against PostgreSQL 14/18;
+Python 3.15 runs them against PostgreSQL 14/19. See the exact
+[support matrix](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md).
 
 References: [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/),
 [sync and async endpoints](https://fastapi.tiangolo.com/async/),
