@@ -2,12 +2,15 @@
 
 ## Python 3.15 и PostgreSQL 19 — 2026-12-29
 
-[support-python315-postgres19](changes/support-python315-postgres19/tasks.md):
-сохранить прежние шесть сочетаний и проверить границы 3.15/14, 3.10/19,
-3.15/19 тем же полным gate. Обновлён только PyYAML 6.0.3 → 6.0.5
+[support-python315-postgres19](changes/archive/2026-12-29-support-python315-postgres19/tasks.md):
+прежние шесть сочетаний сохранены, границы 3.15/14, 3.10/19 и 3.15/19
+проверены тем же полным gate. Обновлён только PyYAML 6.0.3 → 6.0.5
 для docs/Python 3.15 и исправления YAML parser. Локальные полные gates прошли:
 238 tests на 3.15/19 и 234 tests на 3.10/19; аудит и чистые wheel installs
-прошли. Удалённые девять jobs пока не подтверждены.
+прошли. Feature-коммит 28b2548: [Tests 9/9 success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700),
+[Documentation success](https://github.com/wa-pis/iddqueue/actions/runs/52469347559),
+Dependency Graph success. Main spec синхронизирован; change архивирован с
+[evidence](changes/archive/2026-12-29-support-python315-postgres19/evidence.md).
 Совместимость Python 3.10/PostgreSQL 14 сохраняется; публикации нет.
 
 ## Общий deadline Results — 2026-12-29

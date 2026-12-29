@@ -82,5 +82,35 @@ statuses; предупреждение об experimental audit не подавл
 
 ## GitHub CI
 
-Ещё не запускался для feature-коммита. Подготовленный workflow не является
-evidence успешного исполнения. Публикация не выполняется.
+[Feature 28b2548](https://github.com/wa-pis/iddqueue/commit/28b2548f3b12970336b1b89b118f791be70de5d0)
+отправлен в main обычным push. [Tests 52469347700](https://github.com/wa-pis/iddqueue/actions/runs/52469347700),
+[Documentation 52469347559](https://github.com/wa-pis/iddqueue/actions/runs/52469347559)
+и автоматический [Dependency Graph 52469350804](https://github.com/wa-pis/iddqueue/actions/runs/52469350804)
+завершились success с первой попытки на точном SHA
+28b2548f3b12970336b1b89b118f791be70de5d0.
+
+Фактические версии из Verify selected runtime versions, результаты pytest и
+полного release gate на Linux x64:
+
+| Python | PostgreSQL | pytest | Release gate |
+| --- | --- | --- | --- |
+| 3.10.22 | 14.25 | 234 passed in 64.44s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316978934) |
+| 3.10.22 | 18.7 | 234 passed in 64.27s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316979041) |
+| 3.10.22 | 19.0 | 234 passed in 75.85s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316978988) |
+| 3.13.18 | 14.25 | 238 passed in 80.43s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316978899) |
+| 3.13.18 | 18.7 | 238 passed in 79.85s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316979038) |
+| 3.14.11 | 14.25 | 238 passed in 78.01s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316979007) |
+| 3.14.11 | 18.7 | 238 passed in 72.14s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316978634) |
+| 3.15.3 | 14.25 | 238 passed in 70.25s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316979035) |
+| 3.15.3 | 19.0 | 238 passed in 72.05s | [success](https://github.com/wa-pis/iddqueue/actions/runs/52469347700/job/162316978886) |
+
+Каждый job проверил фактические версии, полный gate, LICENSE и три чистые
+установки wheel. Во всех девяти логах Checked commit совпал с feature SHA,
+рабочее дерево чистое, SHA256 wheel/sdist совпали с локальными выше.
+Обходных путей, исключений тестов и повторного запуска CI не понадобилось.
+
+Main spec синхронизирован со всеми сценариями delta; change архивирован после
+успешных проверок. Последующий commit закрытия меняет только OpenSpec evidence,
+tasks, roadmap/config и путь архива. Его Tests/Documentation проверяются
+отдельно после push; таблица выше не приписывает ему результаты feature SHA.
+Публикация, версия пакета, release и tag не менялись.

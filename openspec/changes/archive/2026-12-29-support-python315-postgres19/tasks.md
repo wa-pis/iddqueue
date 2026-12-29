@@ -8,5 +8,9 @@
 
 - [x] 2.1 Выполнить locked lock/Ruff/unit+func и полный release gate на новой одноразовой PostgreSQL 19 с Python 3.15; подтвердить base/monitoring/SQLAlchemy wheel и сохранить результаты.
 - [x] 2.2 Выполнить полный gate с Python 3.10/PostgreSQL 19, uv audit --locked и независимое ревью; не ослаблять проверки.
-- [ ] 2.3 Отправить отдельный feature-коммит в main без force; дождаться девяти успешных jobs и Documentation на точном SHA.
-- [ ] 2.4 Записать реальный CI, синхронизировать и архивировать change после проверок; проверить отправленный финальный main без release/tag/PyPI.
+- [x] 2.3 Отправить отдельный feature-коммит в main без force; дождаться девяти успешных jobs и Documentation на точном SHA.
+- [x] 2.4 Записать реальный CI, синхронизировать и архивировать change после проверок; не создавать release/tag и не публиковать PyPI.
+
+Точные проверенные SHA и фактические результаты: [evidence.md](evidence.md).
+Отправка commit закрытия и проверка его Tests/Documentation выполняются
+отдельно; таблица evidence относится к feature-коммиту, а не к будущему SHA.
