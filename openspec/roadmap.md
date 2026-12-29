@@ -1,5 +1,14 @@
 # План развития PostgreSQL-проекта
 
+## Автоматизация зависимостей — 2026-12-29
+
+[automate-dependency-maintenance](changes/automate-dependency-maintenance/tasks.md):
+один weekly audit universal lock и uv/build tools, monthly grouped updates uv
+и Actions и отдельные security groups. Без auto-merge, изменения runtime/API
+или снятия девяти CI сочетаний. Локально прошли 260 tests и полный release
+gate; audit проверил 54 lock records и два build tools без findings. GitHub CI
+пока ожидается; расписание не является evidence уже выполненного cron.
+
 ## Python 3.15 и PostgreSQL 19 — 2026-12-29
 
 [support-python315-postgres19](changes/archive/2026-12-29-support-python315-postgres19/tasks.md):
@@ -49,7 +58,6 @@ Documentation success. Все четыре изменения синхрониз
 | Приоритет | Работа и причина | Проверка пользы | Стоимость сопровождения |
 | --- | --- | --- | --- |
 | P2 | Пересмотреть срок сохранения Python 3.10/PostgreSQL 14: их upstream-поддержка закончилась [1 октября](https://devguide.python.org/versions/) и [12 ноября 2026](https://www.postgresql.org/support/versioning/). Текущее расширение CI их не снимает. | Отдельное решение с migration guidance и обоснованием по использованию; до него сохранять все прежние проверки. | Низкая: одна политика поддержки, без автоматического исключения версий. |
-| P1 | Настроить один периодический аудит зависимостей и grouped updates для Python/Actions; сейчас Dependabot-конфигурации нет. Отдельно проверять неприменимость HTTPX/AnyIO advisories. | Аудит всех extras/groups и build tools, одна проверяемая заявка обновлений, полный gate перед слиянием. | Низкая: ежемесячный просмотр вместо потока обновлений; без автоматического merge. |
 | P2 | Измерить память и время до первого задания при старте с большой очередью; сравнить полные сообщения с выборкой UUID. | Воспроизводимый размер очереди, RSS/latency/throughput до и после, crash/retry/notification regressions. Менять запрос только при измеримой пользе. | Средняя для измерения; низкая для одного локального SQL-упрощения. |
 | P2 | Сверить операции retention/backup/restore и короткий runbook восстановления. Переиспользовать существующие CLI и PostgreSQL, не добавлять автоматическое удаление данных. | Проверка восстановления копии и перечень сохраняемых Results/history/dedup данных. | Низкая: документация и небольшой smoke check. |
 

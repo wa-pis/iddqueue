@@ -14,7 +14,8 @@ are in `examples/` and `docs/quickstart.py`; optional local PostgreSQL starts wi
 Use uv 0.14.0 (the CI version). Install development tools with `uv sync --locked --extra binary --extra monitoring --group fastapi-example --group docs`.
 Use Python 3.11+ to include the FastAPI example. Python 3.10 runs the broker
 and adapter tests without the two FastAPI test modules. After dependency
-changes, check `uv lock --check` and run `uv audit --locked` with network access.
+changes, check `uv lock --check` and run the [dependency audit](docs/dependencies.md)
+with network access. It covers the universal lock and the selected build tools.
 Functional tests crash workers and terminate their PostgreSQL sessions. Both
 `pytest tests/func` and `tests/perf.py` **truncate the queue**. Use a dedicated,
 disposable instance. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` and `PGDATABASE`
@@ -45,5 +46,7 @@ or migration effects, and link its OpenSpec change. A bug report needs a minimal
 sanitized reproduction, expected/actual behavior and versions; a feature request
 needs a concrete use case and limits.
 Commit completed features separately; verify every configured compatibility job
-and Documentation before completion. See the exact matrix in [SUPPORT](SUPPORT.md).
+and Documentation before completion; dependency PRs also require Dependency audit.
+See the exact matrix in [SUPPORT](SUPPORT.md). Dependabot proposes grouped updates;
+maintainers review and merge them manually, with no auto-merge workflow.
 Package upload and release tags require a separate explicit request.

@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+      time: '07:23'
+      timezone: Etc/UTC
+    open-pull-requests-limit: 1
+    versioning-strategy: increase-if-necessary
+    allow:
+      - dependency-type: all
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+    groups:
+      python-version-updates:
+        applies-to: version-updates
+        patterns: ['*']
+      python-security-updates:
+        applies-to: security-updates
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: '07:23'
+      timezone: Etc/UTC
+    open-pull-requests-limit: 1
+    allow:
+      - dependency-type: all
+        update-types:
+          - version-update:semver-patch
+          - version-update:semver-minor
+    groups:
+      actions-version-updates:
+        applies-to: version-updates
+        patterns: ['*']
+      actions-security-updates:
+        applies-to: security-updates
+        patterns: ['*']

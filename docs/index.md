@@ -23,6 +23,7 @@ Maintainers can [edit and deploy this site](docs-site.md) or follow the [PyPI pu
 - [Contributing](https://github.com/wa-pis/iddqueue/blob/main/CONTRIBUTING.md)
 - [0.13.0 release notes](release-0.13.0.md)
 - [Release checks](release.md)
+- [Dependency maintenance](dependencies.md)
 - [IDDQueue changelog](https://github.com/wa-pis/iddqueue/blob/main/CHANGELOG.md)
 - [Historical upstream changelog](https://github.com/wa-pis/iddqueue/blob/main/docs/changelog.rst)
 - [Why PostgreSQL](why.md)

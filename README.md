@@ -153,6 +153,8 @@ Functional tests require a dedicated PostgreSQL instance: they terminate session
 and crash/restart workers. Project planning and evidence live in
 [OpenSpec](openspec/roadmap.md). Report reproducible issues on
 [GitHub](https://github.com/wa-pis/iddqueue/issues).
+See [dependency maintenance](docs/dependencies.md) for scheduled audits and
+grouped Dependabot updates with manual review and merge.
 
 ## License and credits
 

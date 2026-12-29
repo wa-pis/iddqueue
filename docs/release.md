@@ -42,6 +42,10 @@ gh run view RUN_ID --repo wa-pis/iddqueue
 gh run watch RUN_ID --repo wa-pis/iddqueue --exit-status
 ```
 
+For dependency changes, also run the [dependency audit](dependencies.md) and
+check its actual result. It covers all lock profiles and selected build tools;
+Dependabot PRs follow the same manual review and merge process.
+
 Record results in the selected OpenSpec change's evidence, without claiming a
 planned workflow or queued run passed. CI failure is evidence to investigate,
 not a reason to silently skip checks. Preserve user-facing changelog separately.

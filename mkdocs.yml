@@ -50,6 +50,7 @@ nav:
       - 0.13.0rc2 release notes: rc-0.13.0rc2.md
       - 0.13.0rc1 release notes: rc-0.13.0rc1.md
   - Maintenance:
+      - Dependency maintenance: dependencies.md
       - Release checks: release.md
       - PyPI publishing — manual and commands: publishing.md
       - Documentation — manual and commands: docs-site.md
