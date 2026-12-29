@@ -68,10 +68,19 @@ and for the `message` field and first `args` item of `ResultMissing`,
 call site if you need it after an exception. Stored actor failures can still
 include the actor's own error text.
 
-`get_result(block=True, timeout=...)` uses milliseconds, including zero and
-subsecond values. Connection acquisition and reconnect backoff can extend the
-wall time beyond this value; a reconnect currently restarts the result wait.
-Use an application deadline when the caller needs an overall time limit.
+`get_result(block=True, timeout=...)` uses one monotonic deadline in milliseconds
+for pool acquisition, reconnect backoff and result notifications. A reconnect
+uses the remaining budget. The default remains 300,000 ms; an exhausted pool
+raises `ResultTimeout` within this budget rather than waiting its full pool timeout.
+The existing limit of ten connection attempts still applies. Current synchronous
+SQL, pool check callbacks and session cleanup can add execution overhead; this
+is not forced cancellation of arbitrary callbacks or stalled network I/O.
+
+A blocking `timeout <= 0` now raises `ResultTimeout` immediately without acquiring
+a connection, even if a result is already stored. Use `block=False` for the
+previous snapshot behavior; its connection retry policy and `ResultMissing` /
+`ResultCancelled` behavior are unchanged. Connections and LISTEN subscriptions
+are released after timeout and reconnect.
 
 ## Transactional publishing
 

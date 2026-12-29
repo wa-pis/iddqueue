@@ -5,6 +5,7 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
+- Apply one Results deadline to blocking pool acquisition, reconnect backoff and notification waits. Blocking `timeout <= 0` now raises `ResultTimeout` immediately, including for stored results; use `block=False` for snapshot reads.
 - Skip active tasks during `recover` and wake queues for recovered tasks. Allow cancellation before a manual retry starts.
 - Use one result channel for equivalent UUID spellings. To keep task arguments out of diagnostics, `ResultMissing.message` and `ResultTimeout.message` now contain the UUID string instead of the Dramatiq message. Keep the original message at the call site. `ResultCancelled` also reports only the UUID.
 - Update application locks to Psycopg 3.3.11+ and, if used, SQLAlchemy 2.0.59+ or 2.1.10+ on their respective branches. No schema migration is required.

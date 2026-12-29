@@ -12,6 +12,7 @@ from uuid import UUID
 
 from dramatiq.results import ResultBackend, ResultMissing, ResultTimeout
 from psycopg.types.json import Jsonb
+from psycopg_pool import PoolTimeout
 
 from .cancellation import ResultCancelled
 from .utils import (
@@ -47,27 +48,64 @@ class PostgresBackend(ResultBackend):
         # Match PostgreSQL's UUID spelling even for alternate input forms.
         return str(UUID(str(message.message_id)))
 
-    @retry_pg
     def get_result(self, message, *, block=False, timeout=None):
         key = self.build_message_key(message)
+        if not block:
+            return self._get_result(key)
 
         timeout = 300_000 if timeout is None else timeout
         deadline = time.monotonic() + timeout / 1000
+
+        def remaining():
+            budget = deadline - time.monotonic()
+            if budget <= 0:
+                raise ResultTimeout(key) from None
+            return budget
+
+        policy = self._get_result.retry
+        retries = policy.copy(
+            wait=lambda state: min(policy.wait(state), remaining()),
+            sleep=lambda delay: time.sleep(min(delay, remaining())),
+        )
+        channel = self.queries.channel(key, "results")
+        for attempt in retries:
+            with attempt:
+                remaining()
+                if self.pool.closed:
+                    self.pool.open()
+                try:
+                    # Avoid transaction(pool)'s independent acquisition/retry budget.
+                    conn = self.pool.getconn(timeout=remaining())
+                except PoolTimeout:
+                    raise ResultTimeout(key) from None
+                try:
+                    remaining()
+                    with transaction(conn, listen=channel) as curs:
+                        while True:
+                            remaining()
+                            curs.execute(self.queries.GET, (key,))
+                            row = curs.fetchone()
+                            remaining()
+                            if row is not None:
+                                return self._unwrap_result(row, key)
+                            wait_for_notifies(conn, timeout=remaining())
+                finally:
+                    self.pool.putconn(conn)
+
+    @retry_pg
+    def _get_result(self, key):
         channel = self.queries.channel(key, "results")
         with transaction(self.pool, listen=channel) as curs:
-            while True:
-                curs.execute(self.queries.GET, (key,))
-                row = curs.fetchone()
-                if row is not None:
-                    if row[1] == "cancelled":
-                        raise ResultCancelled(key)
-                    return self.unwrap_result(row[0])
-                if not block:
-                    raise ResultMissing(key)
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    raise ResultTimeout(key)
-                wait_for_notifies(curs.connection, timeout=remaining)
+            curs.execute(self.queries.GET, (key,))
+            row = curs.fetchone()
+            if row is None:
+                raise ResultMissing(key)
+            return self._unwrap_result(row, key)
+
+    def _unwrap_result(self, row, key):
+        if row[1] == "cancelled":
+            raise ResultCancelled(key)
+        return self.unwrap_result(row[0])
 
     @retry_pg
     def _store(self, key, result, ttl):
