@@ -32,7 +32,7 @@ uv run --locked --extra binary --extra monitoring \
 
 ## 3. PR, main и завершение
 
-- [ ] 3.1 Отправить отдельный review commit в исходную bot branch обычным push; обновить описание PR и проверить актуальный head/base без auto-merge.
-- [ ] 3.2 Дождаться PR Tests 9/9 и Documentation; запустить manual audit bot head, проверить точный checked SHA и оба audit scope, сохранить run IDs. Проверить candidate/CI merge tree и отсутствие дублирующего push Tests.
-- [ ] 3.3 Вручную слить только проверенный head с expected SHA; дождаться main Tests 9/9/Docs и audit точного main SHA (manual, если paths-filter не создал run), записать фактические результаты.
-- [ ] 3.4 После приёмки архивировать OpenSpec, проверить archive links/docs/strict validation, корректно остановить и убрать только собственный PGDATA. Release/tag/PyPI не создавать.
+- [x] 3.1 Отправить отдельный review commit в исходную bot branch обычным push; обновить описание PR и проверить актуальный head/base без auto-merge.
+- [x] 3.2 Дождаться PR Tests 9/9 и Documentation; запустить manual audit bot head, проверить точный checked SHA и оба audit scope, сохранить run IDs. Проверить candidate/CI merge tree и отсутствие дублирующего push Tests.
+- [x] 3.3 Вручную слить только проверенный head с expected SHA; дождаться main Tests 9/9/Docs и audit точного main SHA (manual, если paths-filter не создал run), записать фактические результаты.
+- [x] 3.4 После приёмки архивировать OpenSpec, проверить archive links/docs/strict validation, корректно остановить и убрать только собственный PGDATA. Release/tag/PyPI не создавать.

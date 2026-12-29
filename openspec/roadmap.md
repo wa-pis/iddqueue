@@ -2,16 +2,22 @@
 
 ## Ревью устаревшего OpenTelemetry PR #5 — 2026-12-29
 
-[review-superseded-opentelemetry-update](changes/review-superseded-opentelemetry-update/tasks.md):
+[review-superseded-opentelemetry-update](changes/archive/2026-12-30-review-superseded-opentelemetry-update/tasks.md):
 сохранить 1.46.2 и весь lock main@4d120f1 после PR #4. Исходное предложение
 1.45.2 поглощено новой версией; отдельный review проверяет parsing advisories,
 Logs API и native FastAPI telemetry. Локальные gates 3.15/3.10 на PG19,
-PyPI808/fresh resolver/audit54+2 и OTel smoke прошли; remote CI ещё предстоит;
-нового runtime/API/SQL и публикации нет.
+PyPI808/fresh resolver/audit54+2 и OTel smoke прошли.
+PR #5 вручную слит как [21496f8](https://github.com/wa-pis/iddqueue/commit/21496f8225dbbed2472c0f1fcaa3943b4b91ef3e);
+main [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52616970420),
+[Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52616970268) и
+[manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52617040440) success.
+Change архивирован; [evidence](changes/archive/2026-12-30-review-superseded-opentelemetry-update/evidence.md)
+содержит точные head/base, counts/hashes и обе CI-приёмки. Нового runtime/API/SQL
+и публикации нет.
 
 ## Ревью устаревшего Certifi PR #4 — 2026-12-29
 
-[review-superseded-certifi-update](changes/review-superseded-certifi-update/tasks.md):
+[review-superseded-certifi-update](changes/archive/2026-12-30-review-superseded-certifi-update/tasks.md):
 сохранить Certifi 2026.11.20 и весь актуальный lock. Старое предложение
 2026.10.18 поглощено main; новый dependency bump не нужен. Независимый разбор
 CA/security/minimums записан в review. Локальные full gates 3.15/PG19 (260 tests)
@@ -19,7 +25,8 @@ CA/security/minimums записан в review. Локальные full gates 3.1
 PR #4 вручную слит как 4d120f1; main [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52614063320),
 [Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52614063252) и
 [manual audit](https://github.com/wa-pis/iddqueue/actions/runs/52614149185) success.
-Архив/evidence будут закрыты после приёмки обоих оставшихся PR.
+Change архивирован с [evidence](changes/archive/2026-12-30-review-superseded-certifi-update/evidence.md);
+нового runtime/API/SQL и публикации нет.
 
 ## Ревью Dependabot PR #7 — 2026-12-29
 

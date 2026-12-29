@@ -5,7 +5,9 @@ OpenTelemetry API 1.45.0 → 1.45.2 и старое переформатиров
 При исследовании main@6d9f2da уже содержит 1.46.2. После успешного слияния
 и main CI PR #4 кандидат сформирован на main@4d120f1 с merge исходного PR.
 Конфликт uv.lock разрешён сохранением main; весь lock/manifest/runtime/tests/
-workflows совпадает с этим base. Фактический head будет записан после commit.
+workflows совпадает с этим base. Фактический head —
+`cdeec34ee50ff1b45bb44573349d55591994a4be`; принят ручным squash
+`21496f8225dbbed2472c0f1fcaa3943b4b91ef3e` после успешного PR CI (см. evidence).
 
 В core IDDQueue/Dramatiq нет OpenTelemetry imports/dependency edge. Пакет
 приходит через FastAPI 0.168.1 в группе fastapi-example на Python >=3.11.

@@ -65,12 +65,12 @@ resolve them. Reassess before using subprocess helpers, external HTTP responses,
 or additional directory APIs. Dependency bounds and public APIs are unchanged.
 
 PR #4 originally proposed Certifi 2026.10.18; main already retains the newer
-2026.11.20 bundle. Its [independent review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/review-superseded-certifi-update/review.md)
+2026.11.20 bundle. Its [independent review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/archive/2026-12-30-review-superseded-certifi-update/review.md)
 records the superseded update, CA changes and security applicability. Updating
 an old bot branch must preserve current lock versions and markers.
 
 PR #5 proposed OpenTelemetry API 1.45.2; main already retains 1.46.2.
-Its [review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/review-superseded-opentelemetry-update/review.md)
+Its [review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/archive/2026-12-30-review-superseded-opentelemetry-update/review.md)
 checks parsing fixes and Logs compatibility. This dependency comes through
 optional FastAPI, whose native telemetry may activate with configured providers.
 Adding providers, SDKs or exporters requires a separate configuration review.

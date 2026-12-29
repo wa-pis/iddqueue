@@ -7,9 +7,9 @@
 ## 2. Приёмка
 
 - [x] 2.1 Выполнить exact locked Ruff/pytest и полный release gate Python 3.15/3.10 на отдельном PG19; записать build/LICENSE/wheel/docs/OpenSpec результаты.
-- [ ] 2.2 Отправить review commit обычным push, обновить PR; подтвердить Tests 9/9, Docs и manual audit точного head.
-- [ ] 2.3 Вручную слить проверенный SHA, дождаться main CI и записать результаты.
+- [x] 2.2 Отправить review commit обычным push, обновить PR; подтвердить Tests 9/9, Docs и manual audit точного head.
+- [x] 2.3 Вручную слить проверенный SHA, дождаться main CI и записать результаты.
 
 ## 3. Завершение
 
-- [ ] 3.1 После приёмки архивировать OpenSpec и проверить archive/docs/strict validation; публикацию не выполнять.
+- [x] 3.1 После приёмки архивировать OpenSpec и проверить archive/docs/strict validation; публикацию не выполнять.
