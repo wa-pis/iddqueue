@@ -1,5 +1,14 @@
 # План развития PostgreSQL-проекта
 
+## Ревью устаревшего Certifi PR #4 — 2026-12-29
+
+[review-superseded-certifi-update](changes/review-superseded-certifi-update/tasks.md):
+сохранить Certifi 2026.11.20 и весь актуальный lock. Старое предложение
+2026.10.18 поглощено main; новый dependency bump не нужен. Независимый разбор
+CA/security/minimums записан в review. Локальные full gates 3.15/PG19 (260 tests)
+и 3.10/PG19 (256 tests), PyPI808/audit54+2/SSLContext прошли.
+Remote CI и ручное слияние ещё предстоят.
+
 ## Ревью Dependabot PR #7 — 2026-12-29
 
 [review-dependabot-python-updates](changes/archive/2026-12-29-review-dependabot-python-updates/tasks.md):

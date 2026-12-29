@@ -64,6 +64,11 @@ usage paths were not found in this project. A clean OSV audit alone does not
 resolve them. Reassess before using subprocess helpers, external HTTP responses,
 or additional directory APIs. Dependency bounds and public APIs are unchanged.
 
+PR #4 originally proposed Certifi 2026.10.18; main already retains the newer
+2026.11.20 bundle. Its [independent review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/review-superseded-certifi-update/review.md)
+records the superseded update, CA changes and security applicability. Updating
+an old bot branch must preserve current lock versions and markers.
+
 ## Returning after inactivity
 
 GitHub may disable scheduled workflows in a public repository after 60 days
