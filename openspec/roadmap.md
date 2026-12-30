@@ -2,14 +2,18 @@
 
 ## Подготовка 0.14.0 — 2026-12-30
 
-[prepare-next-release](changes/prepare-next-release/tasks.md): исходники и
-local lock получают 0.14.0; minor отмечает уже реализованные изменения Results
-(`exception.message` — UUID string, blocking timeout <= 0 — ResultTimeout).
-CHANGELOG и [release notes](../docs/release-0.14.0.md) содержат migration guidance.
-Новых runtime/DDL/dependency upgrades нет; опубликованная версия остаётся 0.13.0.
-Новые local gates Python 3.15/PG19 (260 tests) и 3.10/PG19 (256 tests),
-6 clean wheel installs и audit54+2 прошли; [evidence](changes/prepare-next-release/evidence.md)
-содержит фактические hashes/counts. Remote CI этого кандидата ещё не запускался. Tag/GitHub Release/PyPI не авторизованы.
+[prepare-next-release](changes/archive/2026-12-30-prepare-next-release/tasks.md):
+подготовлена source version 0.14.0, [CHANGELOG/release notes](../docs/release-0.14.0.md)
+с Results migration (message/args[0] — UUID, blocking timeout <= 0 — ResultTimeout).
+Опубликованная версия остаётся 0.13.0; нового runtime/DDL/dependency upgrade нет.
+Feature [0e01b53](https://github.com/wa-pis/iddqueue/commit/0e01b536be9bdee793d47ac8e046361f2a15254a):
+[Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52732524837),
+[Documentation build/deploy](https://github.com/wa-pis/iddqueue/actions/runs/52732524714),
+[audit54+2](https://github.com/wa-pis/iddqueue/actions/runs/52732524927) success.
+Новые local gates 3.15/PG19 (260 tests), 3.10/PG19 (256 tests), 6 clean wheel
+profiles и quickstart прошли; hashes идентичны всем 9 CI jobs.
+Change архивирован с [evidence](changes/archive/2026-12-30-prepare-next-release/evidence.md);
+собственный PostgreSQL удалён с fresh guard. Tag/GitHub Release/PyPI не выполнялись.
 
 ## Ревью устаревшего OpenTelemetry PR #5 — 2026-12-29
 

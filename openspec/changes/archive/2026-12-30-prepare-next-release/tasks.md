@@ -14,10 +14,10 @@
 
 ## 3. Main и завершение
 
-- [ ] 3.1 Отправить подготовку 0.14.0 отдельным feature commit в актуальный main обычным push; сохранить фактический SHA без tag/release/publish операций.
-- [ ] 3.2 Дождаться Tests 9/9, Documentation build/deploy и audit именно feature SHA; проверить checked SHA и build hashes во всех jobs, записать фактические run IDs/status.
-- [ ] 3.3 После успешной приёмки сохранить remote evidence и архивировать OpenSpec; проверить archive links/docs/MkDocs/strict validation, не меняя main specs без delta.
-- [ ] 3.4 Повторно проверить собственный PGDATA/port/role/marker/0 других clients, остановить и удалить только свой PostgreSQL; записать фактическую очистку.
+- [x] 3.1 Отправить подготовку 0.14.0 отдельным feature commit в актуальный main обычным push; сохранить фактический SHA без tag/release/publish операций.
+- [x] 3.2 Дождаться Tests 9/9, Documentation build/deploy и audit именно feature SHA; проверить checked SHA и build hashes во всех jobs, записать фактические run IDs/status.
+- [x] 3.3 После успешной приёмки сохранить remote evidence и архивировать OpenSpec; проверить archive links/docs/MkDocs/strict validation, не меняя main specs без delta.
+- [x] 3.4 Повторно проверить собственный PGDATA/port/role/marker/0 других clients, остановить и удалить только свой PostgreSQL; записать фактическую очистку.
 
 Для 2.2 на каждом подготовленном venv с его UV_PROJECT_ENVIRONMENT и PG*
 выполняются команды:

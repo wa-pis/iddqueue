@@ -88,7 +88,53 @@ manual-only publisher/лицензии. Дополнительно уточнё�
 все artifacts/roadmap), MkDocs strict, OpenSpec strict (20/0) и diff check.
 Независимая финальная сверка raw logs и пересчёт artifact/lock hashes совпали.
 
-Push, actual feature SHA и remote Tests 9/9/Documentation/audit ещё предстоят.
-Никакой запланированный или queued run не считается успешным. PostgreSQL
-сохранён до завершения приёмки; cleanup будет записан по факту.
+Подготовка отправлена обычным fast-forward push в main отдельным commit
+[`0e01b536be9bdee793d47ac8e046361f2a15254a`](https://github.com/wa-pis/iddqueue/commit/0e01b536be9bdee793d47ac8e046361f2a15254a).
+Перед commit fetch main подтвердил base 222fb23; после push checkout был чистым.
+
+- [Tests 52732524837](https://github.com/wa-pis/iddqueue/actions/runs/52732524837): success, 9/9 jobs;
+- [Documentation 52732524714](https://github.com/wa-pis/iddqueue/actions/runs/52732524714): success, build и deploy;
+- [Dependency audit 52732524927](https://github.com/wa-pis/iddqueue/actions/runs/52732524927): success, точный checkout SHA, Verified54 + Verified2, vulnerabilities=0/adverse=0 в обоих scope.
+
+Во всех девяти test logs Checked commit совпал с feature SHA; metadata/CLI
+0.14.0 подтверждены для base/monitoring/sqlalchemy profiles, counts 256 на
+Python 3.10 и 260 на остальных. Оба SHA256 совпали с локальными artifacts.
+Docs deploy подтвердил тот же pages_build_version и Reported success.
+Ни queued runs, ни родительский commit за эту приёмку не выдавались.
 Tag/GitHub Release/PyPI и publisher dispatch не выполнялись.
+
+
+## Матрица feature CI
+
+| Job | Tests | Результат |
+| --- | --- | --- |
+| [test (3.14, 18)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359259) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.13, 14)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359578) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.14, 14)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359614) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.15, 14)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359650) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.15, 19)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359682) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.13, 18)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359696) | 260 | success; SHA/version/profiles/hashes verified |
+| [test (3.10, 18)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359736) | 256 | success; SHA/version/profiles/hashes verified |
+| [test (3.10, 14)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359795) | 256 | success; SHA/version/profiles/hashes verified |
+| [test (3.10, 19)](https://github.com/wa-pis/iddqueue/actions/runs/52732524837/job/163205359858) | 256 | success; SHA/version/profiles/hashes verified |
+
+## Очистка и архив
+
+После приёмки feature CI fresh guard подтвердил собственный PGDATA
+`/private/tmp/iddqueue-release-next.f4hsv_aj/pgdata19`, 127.0.0.1:55447,
+роль agrudin, owned-task token/marker, queue/witness и 0 других clients.
+`pg_ctl -m fast -w stop` прошёл успешно; TCP-порт закрыт, только собственные
+PGDATA/socket/socket lock удалены. Логи и оба venv сохранены; чужие БД,
+source/git не менялись cleanup-операцией. Protocol: taskroot/cleanup.log и
+cleanup-report.json; очистка выполнена, а не только запланирована.
+
+Change архивирован по локальной дате 2026-12-30, skip_specs=true.
+Delta specs нет; main specs не требуют sync. Эта evidence подтверждает
+подготовку 0.14.0 на feature commit; результаты последующих коммитов
+документации доступны в Actions и итоговом отчёте. Версия/artifacts/README/runtime
+закрывающим commit не меняются. Tag/GitHub Release/PyPI не создавались.
+
+После перемещения прошли uv lock --check, штатный docs checker и отдельная
+проверка всех archive Markdown/roadmap, MkDocs strict,
+openspec validate --all --strict (19 specs passed, 0 failed), git diff --check.
+Последняя archive-задача отмечена только после фактических checks и cleanup.

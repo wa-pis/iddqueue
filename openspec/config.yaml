@@ -22,7 +22,7 @@ context: |
   GitHub: https://github.com/wa-pis/iddqueue, public, main; 0.13.0 опубликован на GitHub/PyPI через Trusted Publishing, будущая публикация требует отдельного запроса.
   Preserve PostgreSQL license and original contributor credits.
   Feature roadmap: openspec/roadmap.md; previous six features and baseline archived; extend-postgres-capabilities все семь этапов выполнены, main specs синхронизированы; change архивирован 2026-10-03.
-  Текущая работа prepare-next-release: подготовка source0.14.0 с явными Results migration notes; только root version/документация/OpenSpec, без новых runtime/DDL/dependency upgrades. Published0.13.0 остаётся прежней. Новый local gate/CI кандидата отмечать по фактическому выполнению; tag/GitHub Release/PyPI не авторизованы.
+  Подготовлен source0.14.0: feature0e01b53, локально315/PG19 260tests и310/PG19 256tests/fullgates/6wheelprofiles; main Tests52732524837 9/9, Docs52732524714 build/deploy и audit52732524927 54+2 success. ВсеCI artifact hashes равныlocal, metadata/CLI0.14.0 проверены. prepare-next-release архивирован2026-12-30, skip_specs=true; собственныйPG удалён с guard. Published0.13.0 сохранён; новыйtag/GitHub Release/PyPI не авторизованы и не создавались.
   Project maintenance practices completed, project-maintenance main spec synced; change archived 2026-10-04. uv migration completed; uv.lock, native uv_build and locked CI/release gate; change archived 2026-10-04.
   User authorized recording all discussed features in OpenSpec on 2026-10-02.
 rules:
