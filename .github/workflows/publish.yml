@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: publish-0.13.0
+  group: publish-0.14.0
   cancel-in-progress: false
 jobs:
   publish:
@@ -27,13 +27,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir artifacts
-          candidate=$(gh release view v0.13.0 --repo wa-pis/iddqueue --json targetCommitish --jq .targetCommitish)
-          test "$candidate" = "09a8393377f5335b3cf0eb85c08845cbb9751f3c"
-          gh release download v0.13.0 --repo wa-pis/iddqueue --dir artifacts \
-            --pattern 'iddqueue-0.13.0-py3-none-any.whl' --pattern 'iddqueue-0.13.0.tar.gz'
+          candidate=$(gh release view v0.14.0 --repo wa-pis/iddqueue --json targetCommitish --jq .targetCommitish)
+          test "$candidate" = "ab5ed155d861f258390f5d63b4cda07cdbac25dd"
+          gh release download v0.14.0 --repo wa-pis/iddqueue --dir artifacts \
+            --pattern 'iddqueue-0.14.0-py3-none-any.whl' --pattern 'iddqueue-0.14.0.tar.gz'
           cd artifacts
           printf '%s\n' \
-            'eaa5e6c855485249908c67eaab24ddfd71b762f2030cefe7cba31f5ec68c1826  iddqueue-0.13.0-py3-none-any.whl' \
-            '8531940c89b29e88161e547f1d441b13f52f3c01a8330de315a91862356b4ddb  iddqueue-0.13.0.tar.gz' | sha256sum --check --strict
+            'e65822b654d4c51843c2182bb83a98a48845abce1581b776beece50b205279e0  iddqueue-0.14.0-py3-none-any.whl' \
+            '4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb  iddqueue-0.14.0.tar.gz' | sha256sum --check --strict
       - name: Publish exact candidate with OIDC
-        run: uv publish --trusted-publishing always artifacts/iddqueue-0.13.0-py3-none-any.whl artifacts/iddqueue-0.13.0.tar.gz
+        run: uv publish --trusted-publishing always artifacts/iddqueue-0.14.0-py3-none-any.whl artifacts/iddqueue-0.14.0.tar.gz

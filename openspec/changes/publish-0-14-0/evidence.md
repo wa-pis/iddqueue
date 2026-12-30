@@ -81,3 +81,33 @@ review не нашло blockers. Clean committed candidate проверяетс�
 Оба Python собрали одинаковые files. Новые hashes отличаются от подготовки
 0e01b53 из-за release-facing README в metadata. Root lock SHA256 остался
 `ed672200e57ea950c5f79e0abed115a1c13cf0257cb15f37daf27750998c5ce5`.
+
+## Candidate CI и GitHub Release
+
+Signed candidate `ab5ed155d861f258390f5d63b4cda07cdbac25dd` отправлен normal
+push в main. [Tests52791869836](https://github.com/wa-pis/iddqueue/actions/runs/52791869836)
+completed/success 9/9 и [Docs52791869777](https://github.com/wa-pis/iddqueue/actions/runs/52791869777)
+build/deploy success. Независимо скачаны полные логи всех девяти jobs:
+exact Checked commit, clean tree, selected actual Python/PostgreSQL, 256 tests
+на310/260 на остальных, 3 metadata/CLI0.14.0 profiles, оба hashes равны local.
+Docs deploy pages SHA совпадает. `candidate-ci-report.json` сохраняет job URLs
+и все подтверждения; source candidate CI не относится к старому 8d3f63e.
+
+После fresh PyPI404/отсутствия remote tag создан и локально проверен signed
+tag v0.14.0, normal push. Remote peeled tag SHA подтверждён git ls-remote:
+`ab5ed155d861f258390f5d63b4cda07cdbac25dd`.
+GitHub Release сначала создан draft с тремя assets, затем authenticated download
+в новый github-readback подтвердил bytes/hashes wheel/sdist и SHA256SUMS,
+exact targetCommitish и отсутствие prerelease. После этого stable
+[GitHub Release](https://github.com/wa-pis/iddqueue/releases/tag/v0.14.0)
+опубликован **2026-12-30T16:33:57Z**. [Tag Tests52792703860](https://github.com/wa-pis/iddqueue/actions/runs/52792703860)
+completed/success 9/9. Независимая сверка всех девяти полных логов подтвердила
+branch v0.14.0, exact candidate SHA, clean tree, runtime/counts/profiles и оба
+hashes; `tag-ci-report.json` сохраняет proof/job URLs. PyPI workflow ещё не запускался.
+
+Publisher изменяет только фиксированные version/concurrency/candidate/hash
+значения; manual-only/main-only, pypi environment, read-only contents,
+job-only OIDC и exact download/upload без rebuild сохранены.
+
+Независимый review publisher diff подтвердил точные ab5/e658/4a196 pins и
+неизменность процесса/permissions; docs честно показывают PyPI pending.
