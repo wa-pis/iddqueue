@@ -1,11 +1,35 @@
 # План развития PostgreSQL-проекта
 
+## Публикация 0.14.0 — 2026-12-30
+
+[publish-0-14-0](changes/archive/2026-12-30-publish-0-14-0/tasks.md):
+версия 0.14.0 опубликована на
+[GitHub](https://github.com/wa-pis/iddqueue/releases/tag/v0.14.0) и
+[PyPI](https://pypi.org/project/iddqueue/0.14.0/).
+Подписанный кандидат ab5ed15 и tag v0.14.0 указывают на один commit;
+publisher dfa1500 загружает его проверенные wheel/sdist без пересборки.
+Матрицы кандидата, тега и publisher прошли по 9/9 jobs; документация и аудит
+54 зависимостей + 2 инструментов успешны.
+[OIDC workflow](https://github.com/wa-pis/iddqueue/actions/runs/52794692183)
+завершился успешно, файлы и SHA256 совпали локально, на GitHub и в PyPI.
+
+Новые полные локальные проверки на Python 3.15/3.10 и собственном PostgreSQL 19
+прошли 260/256 тестов, шесть установок wheel и примеры обработки задач.
+Отдельно проверены шесть чистых установок опубликованной версии из настоящего
+индекса: CLI, metadata, SQL, лицензия, quickstart и async-рецепт.
+Собственный PostgreSQL удалён после проверки принадлежности и клиентов.
+Публикация не добавляет изменений runtime, API, DDL или зависимостей.
+Переход Results описан в [release notes](../docs/release-0.14.0.md),
+а [evidence](changes/archive/2026-12-30-publish-0-14-0/evidence.md) сохраняет SHA, хеши, числа
+тестов, ссылки на все CI jobs и успешный повтор внешне прерванного gate.
+Следующая публикация требует нового запроса.
+
 ## Подготовка 0.14.0 — 2026-12-30
 
 [prepare-next-release](changes/archive/2026-12-30-prepare-next-release/tasks.md):
 подготовлена source version 0.14.0, [CHANGELOG/release notes](../docs/release-0.14.0.md)
 с Results migration (message/args[0] — UUID, blocking timeout <= 0 — ResultTimeout).
-Опубликованная версия остаётся 0.13.0; нового runtime/DDL/dependency upgrade нет.
+На этапе подготовки опубликованной оставалась 0.13.0; нового runtime/DDL/dependency upgrade нет.
 Feature [0e01b53](https://github.com/wa-pis/iddqueue/commit/0e01b536be9bdee793d47ac8e046361f2a15254a):
 [Tests 9/9](https://github.com/wa-pis/iddqueue/actions/runs/52732524837),
 [Documentation build/deploy](https://github.com/wa-pis/iddqueue/actions/runs/52732524714),

@@ -1,17 +1,19 @@
 # IDDQueue 0.14.0
 
-Release notes for the reviewed 0.14.0 candidate. Install this version with:
+0.14.0 was published on 2026-12-30 on
+[GitHub](https://github.com/wa-pis/iddqueue/releases/tag/v0.14.0) and
+[PyPI](https://pypi.org/project/iddqueue/0.14.0/). Install this version with:
 
 ```sh
 uv venv
 uv pip install "iddqueue[binary]==0.14.0"
-iddqueue --version
+.venv/bin/iddqueue --version
 ```
 
 0.14.0 collects delivery/recovery fixes, safer Results diagnostics, reviewed
 dependency fixes and modern Python/PostgreSQL compatibility. The minor version
 marks the Results behavior changes below. Publication itself adds no runtime
-feature or storage migration to the prepared candidate.
+feature or storage migration to the reviewed source.
 
 ## Upgrade from 0.13.0
 
@@ -65,7 +67,34 @@ it does not perform another dependency upgrade. The
 records remaining AnyIO/HTTPX/Platformdirs reports and their applicability.
 A successful audit does not replace that review; no ignores are added.
 
-## Validate the source candidate
+## Verification
+
+Local release gates passed on Python 3.15/PostgreSQL 19 with **260 tests** and
+Python 3.10/PostgreSQL 19 with **256 tests**, including strict documentation,
+license, build and clean wheel acceptance. All nine matrix jobs passed for
+the [release commit](https://github.com/wa-pis/iddqueue/actions/runs/52791869836),
+[signed tag](https://github.com/wa-pis/iddqueue/actions/runs/52792703860) and
+[publisher commit](https://github.com/wa-pis/iddqueue/actions/runs/52794043183).
+The publisher's [Documentation](https://github.com/wa-pis/iddqueue/actions/runs/52794043333)
+and [audit](https://github.com/wa-pis/iddqueue/actions/runs/52794043253) also passed;
+the audit checked 54 lock records and two build tools with no findings.
+
+The [OIDC upload](https://github.com/wa-pis/iddqueue/actions/runs/52794692183)
+succeeded without rebuilding the verified files. Both downloaded PyPI artifacts
+match the local and GitHub release hashes:
+
+| File | SHA256 |
+| --- | --- |
+| iddqueue-0.14.0-py3-none-any.whl | `e65822b654d4c51843c2182bb83a98a48845abce1581b776beece50b205279e0` |
+| iddqueue-0.14.0.tar.gz | `4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb` |
+
+Six fresh installations from the real PyPI index passed outside checkout on
+Python 3.10/3.15 across base, monitoring and SQLAlchemy profiles. Each checked
+metadata/CLI 0.14.0, license, SQL resources and dependency compatibility.
+Installed quickstart and async transaction recipes passed on both Python
+versions. The dedicated test PostgreSQL was then stopped and removed.
+
+## Reproduce the source checks
 
 Use a dedicated PostgreSQL instance: functional tests crash workers and terminate
 their own sessions. Follow [release checks](release.md) to prepare the database
@@ -74,13 +103,13 @@ and run the full locked gate. Source artifacts are named
 `dist/0.14.0/iddqueue-0.14.0.tar.gz`; clean wheel acceptance checks metadata/CLI
 version, SQL resources, license and optional profiles.
 
-The selected OpenSpec change records actual local and CI results with commit
-and artifact hashes. Queued runs are not acceptance evidence. The manual
+The OpenSpec release evidence records actual local, CI and publication results
+with commit and artifact hashes. The manual
 [publishing workflow](publishing.md) downloads the exact verified wheel and
 sdist from the matching GitHub Release, checks the candidate SHA and fixed
 SHA256 hashes, then uploads those files through PyPI Trusted Publishing without
-rebuilding them. Publication is verified separately through registry hashes
-and a clean installation from PyPI; successful checks alone do not publish.
+rebuilding them. Future releases require their own authorization, complete
+checks and registry verification.
 
 The original PostgreSQL [license](https://github.com/wa-pis/iddqueue/blob/main/LICENSE)
 and DALIBO/upstream attribution are preserved.
