@@ -6,7 +6,10 @@ One queue table stores messages and results; coordination, deduplication, queue 
 
 ## Start here
 
-Follow the [step-by-step walkthrough](walkthrough.md) to install the published RC, prepare PostgreSQL, start a worker and retrieve your first result. Each stage includes manual steps and commands.
+Follow the [step-by-step walkthrough](walkthrough.md) to install the published 0.13.0 release, prepare PostgreSQL, start a worker and retrieve your first result. Each stage includes manual steps and commands.
+
+The next source release, **0.14.0**, is prepared but not published. See its
+[release notes and Results migration steps](release-0.14.0.md).
 
 Maintainers can [edit and deploy this site](docs-site.md) or follow the [PyPI publishing guide](publishing.md).
 
@@ -22,6 +25,7 @@ Maintainers can [edit and deploy this site](docs-site.md) or follow the [PyPI pu
 - [Compatibility and support](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md)
 - [Contributing](https://github.com/wa-pis/iddqueue/blob/main/CONTRIBUTING.md)
 - [0.13.0 release notes](release-0.13.0.md)
+- [Prepared 0.14.0 release notes](release-0.14.0.md)
 - [Release checks](release.md)
 - [Dependency maintenance](dependencies.md)
 - [IDDQueue changelog](https://github.com/wa-pis/iddqueue/blob/main/CHANGELOG.md)

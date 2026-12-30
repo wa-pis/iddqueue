@@ -4,6 +4,10 @@ Build and checks do not create tags or publish a package. The repository is publ
 0.13.0 is published on GitHub and PyPI. Future publication requires a separate
 explicit request. See [Trusted Publishing](publishing.md).
 
+The current source checkout prepares **0.14.0**, with
+[release notes and Results migration steps](release-0.14.0.md).
+Its version and artifacts do not imply a tag, GitHub Release or PyPI upload.
+
 1. Select the candidate commit; check `git status --short` and `git rev-parse HEAD`.
    Review user changes/migrations in [CHANGELOG](https://github.com/wa-pis/iddqueue/blob/main/CHANGELOG.md) and
    [support policy](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md). Preserve license and credits.

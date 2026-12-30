@@ -10,6 +10,9 @@ no Redis or ORM is required by IDDQueue.
 the first stable IDDQueue release. [GitHub assets](https://github.com/wa-pis/iddqueue/releases/tag/v0.13.0)
 include the wheel, sdist and SHA256 checksums.
 
+**Next release prepared from source: 0.14.0, not published.** See its
+[release notes and Results migration steps](docs/release-0.14.0.md).
+
 IDDQueue is a fork of [DALIBO's dramatiq-pg](https://gitlab.com/dalibo/dramatiq-pg)
 ([original package](https://pypi.org/project/dramatiq-pg/)). It preserves the
 PostgreSQL license and original contributor credits.
@@ -106,7 +109,7 @@ Close broker-owned pools on shutdown; callers close pools they supply.
 - [Detailed recipes](docs/recipes.md): transactions, middleware, controls, metrics and schedules.
 - [FastAPI](docs/fastapi.md): lifespan, async endpoint thread offload and separate worker.
 - [Deployment and retention](docs/deployment-guide.md), [why PostgreSQL](docs/why.md).
-- [Release notes](docs/release-0.13.0.md), [changelog](CHANGELOG.md), [release checks](docs/release.md).
+- [Published 0.13.0 notes](docs/release-0.13.0.md), [prepared 0.14.0 notes](docs/release-0.14.0.md), [changelog](CHANGELOG.md), [release checks](docs/release.md).
 
 Ordinary broker publication, consumers and result APIs are synchronous. Async actors use Dramatiq's AsyncIO
 middleware; FastAPI async endpoints offload publication to a thread.

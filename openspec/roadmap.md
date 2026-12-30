@@ -1,5 +1,16 @@
 # План развития PostgreSQL-проекта
 
+## Подготовка 0.14.0 — 2026-12-30
+
+[prepare-next-release](changes/prepare-next-release/tasks.md): исходники и
+local lock получают 0.14.0; minor отмечает уже реализованные изменения Results
+(`exception.message` — UUID string, blocking timeout <= 0 — ResultTimeout).
+CHANGELOG и [release notes](../docs/release-0.14.0.md) содержат migration guidance.
+Новых runtime/DDL/dependency upgrades нет; опубликованная версия остаётся 0.13.0.
+Новые local gates Python 3.15/PG19 (260 tests) и 3.10/PG19 (256 tests),
+6 clean wheel installs и audit54+2 прошли; [evidence](changes/prepare-next-release/evidence.md)
+содержит фактические hashes/counts. Remote CI этого кандидата ещё не запускался. Tag/GitHub Release/PyPI не авторизованы.
+
 ## Ревью устаревшего OpenTelemetry PR #5 — 2026-12-29
 
 [review-superseded-opentelemetry-update](changes/archive/2026-12-30-review-superseded-opentelemetry-update/tasks.md):
