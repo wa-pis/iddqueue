@@ -50,7 +50,7 @@ participants for SQL or namespace migrations, back up data and upgrade every
 producer/worker/result reader/scheduler together. Code rollback does not undo
 DDL; use a compatible backup or a planned reverse migration.
 
-The prepared, unpublished [0.14.0 release](docs/release-0.14.0.md) documents
+The [0.14.0 release notes](docs/release-0.14.0.md) document
 the Results transition from 0.13.0: exception `.message` and `args[0]` contain a UUID string,
 and blocking reads with `timeout <= 0` immediately raise `ResultTimeout`.
 For snapshot reads use `block=False`. This transition requires no DDL change.

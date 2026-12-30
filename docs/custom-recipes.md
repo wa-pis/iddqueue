@@ -2,9 +2,9 @@
 
 A recipe is a small, reproducible application example: one task, its bootstrap,
 commands to run it, and an expected result. Start with existing [recipes](recipes.md)
-and extend the closest one. Domain actors below are available in published
-**0.13.0**. Optional [SQLAlchemy publication](sqlalchemy.md) and domain monitoring are
-also included in 0.13.0.
+and extend the closest one. The examples below target **0.14.0**. Domain actors,
+optional [SQLAlchemy publication](sqlalchemy.md) and domain monitoring have been
+included since 0.13.0.
 
 ## 1. Define the contract
 
@@ -98,7 +98,7 @@ alone does not send a message.
 
 ## 3. Run manually or with commands
 
-Manually: create a virtual environment, install the published binary extra,
+Manually: create a virtual environment, install the 0.14.0 binary extra,
 configure a dedicated test database, initialize its storage, start a worker in
 one terminal, and run the producer in another. Expect `5`. Stop the worker with
 Ctrl+C after the producer finishes.
@@ -107,7 +107,7 @@ Equivalent commands, run from the directory containing `myrecipe/`:
 
 ```sh
 uv venv
-uv pip install 'iddqueue[binary]==0.13.0'
+uv pip install 'iddqueue[binary]==0.14.0'
 export DATABASE_URL='postgresql://localhost/recipe_test'
 # CLI uses PostgreSQL's standard environment variables.
 export PGHOST=localhost PGDATABASE=recipe_test

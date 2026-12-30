@@ -6,12 +6,11 @@ A PostgreSQL broker and Results backend for [Dramatiq](https://dramatiq.io/),
 built on synchronous Psycopg 3. Tasks, results and coordination live in PostgreSQL;
 no Redis or ORM is required by IDDQueue.
 
-**Current release: [0.13.0](https://pypi.org/project/iddqueue/0.13.0/)** —
-the first stable IDDQueue release. [GitHub assets](https://github.com/wa-pis/iddqueue/releases/tag/v0.13.0)
+**IDDQueue [0.14.0](https://pypi.org/project/iddqueue/0.14.0/)** brings delivery
+and Results fixes, reviewed dependencies and Python 3.15/PostgreSQL 19 support.
+Read the [release notes and Results migration steps](docs/release-0.14.0.md)
+before upgrading from 0.13.0. [GitHub assets](https://github.com/wa-pis/iddqueue/releases/tag/v0.14.0)
 include the wheel, sdist and SHA256 checksums.
-
-**Next release prepared from source: 0.14.0, not published.** See its
-[release notes and Results migration steps](docs/release-0.14.0.md).
 
 IDDQueue is a fork of [DALIBO's dramatiq-pg](https://gitlab.com/dalibo/dramatiq-pg)
 ([original package](https://pypi.org/project/dramatiq-pg/)). It preserves the
@@ -40,7 +39,7 @@ See [compatibility and API stability](SUPPORT.md).
 
 ```sh
 uv venv
-uv pip install "iddqueue[binary]==0.13.0"
+uv pip install "iddqueue[binary]==0.14.0"
 ```
 
 The `binary` extra supplies libpq. Base installs require system libpq;
@@ -109,7 +108,7 @@ Close broker-owned pools on shutdown; callers close pools they supply.
 - [Detailed recipes](docs/recipes.md): transactions, middleware, controls, metrics and schedules.
 - [FastAPI](docs/fastapi.md): lifespan, async endpoint thread offload and separate worker.
 - [Deployment and retention](docs/deployment-guide.md), [why PostgreSQL](docs/why.md).
-- [Published 0.13.0 notes](docs/release-0.13.0.md), [prepared 0.14.0 notes](docs/release-0.14.0.md), [changelog](CHANGELOG.md), [release checks](docs/release.md).
+- [0.14.0 release notes](docs/release-0.14.0.md), [0.13.0 history](docs/release-0.13.0.md), [changelog](CHANGELOG.md), [release checks](docs/release.md).
 
 Ordinary broker publication, consumers and result APIs are synchronous. Async actors use Dramatiq's AsyncIO
 middleware; FastAPI async endpoints offload publication to a thread.
@@ -125,10 +124,10 @@ is unverified. No tested Django integration is currently provided.
 ## Compared with dramatiq-pg
 
 Baseline: [dramatiq-pg 0.12.0](https://pypi.org/project/dramatiq-pg/0.12.0/),
-compared with the published IDDQueue 0.13.0 release. This describes the published version, not every
+compared with IDDQueue 0.14.0. This describes this release, not every
 future upstream revision. Both projects provide a PostgreSQL Dramatiq broker.
 
-| Area | dramatiq-pg 0.12.0 | IDDQueue 0.13.0 / practical benefit |
+| Area | dramatiq-pg 0.12.0 | IDDQueue 0.14.0 / practical benefit |
 | --- | --- | --- |
 | Core storage and delivery | JSONB tasks/results, delayed tasks, LISTEN/NOTIFY, advisory locks, recovery and maintenance CLI | Preserved; at-least-once delivery still requires idempotent actors |
 | Actor initialization | Broker configured before actor imports | Opt-in Domain declarations import before DSN; explicit startup registration and domain queues |
@@ -142,11 +141,11 @@ future upstream revision. Both projects provide a PostgreSQL Dramatiq broker.
 | Observability | Basic CLI statistics | Queue/domain backlog and age, native error/retry counters, optional Prometheus collector and Grafana kit |
 | Storage namespaces | Configurable schema/table prefix; shared channel/lock domains | Instance-specific queries and schema/prefix-specific channels/locks; storage separation is not access control |
 | Dramatiq integration | Broker/results implementation | Verified pipelines, groups, AsyncIO and standard middleware; these are Dramatiq features, not a replacement orchestration engine |
-| Compatibility evidence | Historical upstream tests | CI on Python 3.10/3.13/3.14 × PostgreSQL 14/18, functional tests and installed-wheel checks |
+| Compatibility evidence | Historical upstream tests | Nine documented Python/PostgreSQL combinations, including 3.15 and 19; functional tests and installed-wheel checks |
 
 See [migration from dramatiq-pg](docs/migration.md) for dependency, pool,
 import, CLI and database changes, including backup and rollback. No throughput
-advantage is claimed here. The 0.13.0 release is available on PyPI; the legacy Django
+advantage is claimed here. Install IDDQueue 0.14.0 from PyPI; the legacy Django
 integration is archived and has not been verified with IDDQueue.
 
 ## Development and support

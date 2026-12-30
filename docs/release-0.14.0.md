@@ -1,14 +1,17 @@
-# IDDQueue 0.14.0 — prepared, not published
+# IDDQueue 0.14.0
 
-Prepared on **2026-12-30** from the reviewed main branch. This date records
-preparation, not publication. The published release remains
-[0.13.0](https://pypi.org/project/iddqueue/0.13.0/); no 0.14.0 tag, GitHub Release
-or PyPI package is created by these checks.
+Release notes for the reviewed 0.14.0 candidate. Install this version with:
+
+```sh
+uv venv
+uv pip install "iddqueue[binary]==0.14.0"
+iddqueue --version
+```
 
 0.14.0 collects delivery/recovery fixes, safer Results diagnostics, reviewed
 dependency fixes and modern Python/PostgreSQL compatibility. The minor version
-marks the Results behavior changes below. This preparation adds no runtime
-feature or storage migration.
+marks the Results behavior changes below. Publication itself adds no runtime
+feature or storage migration to the prepared candidate.
 
 ## Upgrade from 0.13.0
 
@@ -56,7 +59,7 @@ idempotent. Existing cancellation, deduplication and scheduling limits remain.
   [support matrix](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md).
 - The docs group uses PyYAML 6.0.5+ for its parser fix and Python 3.15 wheels.
 
-The preparation preserves the reviewed dependency versions and security fixes;
+Publication preserves the reviewed dependency versions and security fixes;
 it does not perform another dependency upgrade. The
 [dependency review](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/archive/2026-12-29-review-dependabot-python-updates/review.md)
 records remaining AnyIO/HTTPX/Platformdirs reports and their applicability.
@@ -72,9 +75,12 @@ and run the full locked gate. Source artifacts are named
 version, SQL resources, license and optional profiles.
 
 The selected OpenSpec change records actual local and CI results with commit
-and artifact hashes. Queued runs are not acceptance evidence. Tagging, GitHub
-Release and uploading exact verified artifacts to PyPI require a separate
-explicit request. The historical publisher remains pinned to 0.13.0 assets.
+and artifact hashes. Queued runs are not acceptance evidence. The manual
+[publishing workflow](publishing.md) downloads the exact verified wheel and
+sdist from the matching GitHub Release, checks the candidate SHA and fixed
+SHA256 hashes, then uploads those files through PyPI Trusted Publishing without
+rebuilding them. Publication is verified separately through registry hashes
+and a clean installation from PyPI; successful checks alone do not publish.
 
 The original PostgreSQL [license](https://github.com/wa-pis/iddqueue/blob/main/LICENSE)
 and DALIBO/upstream attribution are preserved.

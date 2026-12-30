@@ -66,7 +66,7 @@ The SQLAlchemy adapter still accepts synchronous Connection/Session only.
 
 The [runnable isolated example](async-transaction.py) creates and removes its own
 schema and verifies an actor result. Run against a dedicated local PostgreSQL
-with PGHOST/PGPORT/PGUSER/PGDATABASE configured, from a checkout matching the installed 0.13.0:
+with PGHOST/PGPORT/PGUSER/PGDATABASE configured, from a checkout matching the installed 0.14.0:
 
 ```bash
 IDDQUEUE_TEST_DATABASE=dedicated uv run --locked --extra binary python docs/async-transaction.py

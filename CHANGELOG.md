@@ -7,10 +7,9 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 No unreleased changes.
 
-## 0.14.0 — prepared, not published — 2026-12-30
+## 0.14.0 — stable release — 2026-12-30
 
-This date records preparation. Tags, GitHub Release and PyPI publication require
-separate authorization. See [release notes](docs/release-0.14.0.md).
+See [release notes and upgrade guidance](docs/release-0.14.0.md).
 
 ### Fixed
 

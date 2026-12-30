@@ -1,10 +1,9 @@
 # Release readiness
 
 Build and checks do not create tags or publish a package. The repository is public;
-0.13.0 is published on GitHub and PyPI. Future publication requires a separate
-explicit request. See [Trusted Publishing](publishing.md).
+publication requires a separate explicit request. See [Trusted Publishing](publishing.md).
 
-The current source checkout prepares **0.14.0**, with
+The current source checkout is **0.14.0**, with
 [release notes and Results migration steps](release-0.14.0.md).
 Its version and artifacts do not imply a tag, GitHub Release or PyPI upload.
 
@@ -70,4 +69,5 @@ Hashes identify a build, not an assurance that an arbitrary later build is equal
 The readiness procedure stops here. Version changes, release tags, package upload
 and repository settings are separate actions, never implied by passing checks.
 
-Stable release: [0.13.0 notes](release-0.13.0.md).
+Current release notes: [0.14.0](release-0.14.0.md). Previous stable release:
+[0.13.0](release-0.13.0.md).

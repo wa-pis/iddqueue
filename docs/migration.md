@@ -1,9 +1,14 @@
 # Migrating from dramatiq-pg
 
 This guide covers [dramatiq-pg 0.12.0](https://pypi.org/project/dramatiq-pg/0.12.0/)
-to the published IDDQueue 0.13.0 release. See the [comparison](https://github.com/wa-pis/iddqueue/blob/main/README.md#compared-with-dramatiq-pg).
+to IDDQueue 0.14.0. See the [comparison](https://github.com/wa-pis/iddqueue/blob/main/README.md#compared-with-dramatiq-pg).
 The original [DALIBO project](https://gitlab.com/dalibo/dramatiq-pg), credits and
 [PostgreSQL license](https://github.com/wa-pis/iddqueue/blob/main/LICENSE) remain acknowledged.
+
+For an existing IDDQueue 0.13.0 installation, follow the separate
+[0.14.0 Results migration steps](release-0.14.0.md#upgrade-from-0130).
+That transition needs no DDL change. The storage upgrade procedure below is for
+the older upstream storage, not an additional migration from IDDQueue 0.13.0.
 
 ## Prepare and rehearse
 
@@ -43,11 +48,11 @@ on PostgreSQL 14/18, remove that obsolete clause from the upstream DDL only.
 
 ## Change the application environment
 
-Install the published release in a fresh environment:
+Install IDDQueue 0.14.0 in a fresh environment:
 
 ```console
 uv venv
-uv pip install "iddqueue[binary]==0.13.0"
+uv pip install "iddqueue[binary]==0.14.0"
 iddqueue --version
 ```
 

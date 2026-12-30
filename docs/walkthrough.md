@@ -1,6 +1,6 @@
 # Step by step: your first queue
 
-This guide uses the published `0.13.0` release. Tasks and results
+This guide uses IDDQueue `0.14.0`. Tasks and results
 are stored in PostgreSQL; a Dramatiq worker runs separately from the producer.
 
 ## 1. Prepare PostgreSQL
@@ -39,14 +39,14 @@ rather than pointing destructive functional tests at an application database.
 1. Choose Python 3.10 or newer; CI includes 3.10, 3.13, 3.14 and 3.15.
    See the exact Python/PostgreSQL combinations in the [support policy](https://github.com/wa-pis/iddqueue/blob/main/SUPPORT.md).
 2. Create a virtual environment in your application directory.
-3. Install the published release with the `binary` extra.
-4. Verify that the CLI reports `0.13.0`.
+3. Install IDDQueue 0.14.0 with the `binary` extra.
+4. Verify that the CLI reports `0.14.0`.
 
 ### Through commands
 
 ```sh
 uv venv
-uv pip install "iddqueue[binary]==0.13.0"
+uv pip install "iddqueue[binary]==0.14.0"
 uv run --no-sync iddqueue --version
 ```
 
