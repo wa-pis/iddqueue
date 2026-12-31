@@ -41,6 +41,40 @@ def task(queue="jobs"):
     return Message(queue, "unused", (), {"value": "old"}, {})
 
 
+@pytest.mark.parametrize("queue", ["jobs", "jobs.DQ"])
+def test_listener_reconnect_scans_gap_and_preserves_active_lock(area, queue, monkeypatch):
+    broker, consumer = area
+    monkeypatch.setattr("iddqueue.broker.randint", lambda *args: 1)
+    c = consumer(queue)
+    active = task(queue)
+    broker.enqueue(active)
+    c.notifies = [hint(active, full=False)]
+    assert next(c).message_id == active.message_id
+    consume_conn = c._consume_conn
+    consume_pid = consume_conn.info.backend_pid
+    listener = c._listen_conn
+
+    with psycopg.connect("", autocommit=True) as controller:
+        assert controller.execute("SELECT pg_terminate_backend(%s)",
+                                  (listener.info.backend_pid,)).fetchone() == (True,)
+    # Confirm the listener has died before enqueueing into the notification gap.
+    with pytest.raises(psycopg.OperationalError):
+        listener.execute("SELECT 1")
+    gap = task(queue)
+    broker.enqueue(gap)
+
+    got = next(c)
+
+    assert got is not None, "Listener recovery missed the message published during the outage"
+    assert got.message_id == gap.message_id and got.queue_name == queue
+    assert c._listen_conn is not listener
+    assert c._consume_conn is consume_conn and consume_conn.info.backend_pid == consume_pid
+    assert c.in_processing == {active.message_id, gap.message_id}
+    with psycopg.connect("", autocommit=True) as observer:
+        assert not observer.execute("SELECT pg_try_advisory_lock(%s)",
+                                    (message_lock(active, schema=broker.queries.schema),)).fetchone()[0]
+
+
 def test_stale_payload(area):
     broker, consumer = area
     c = consumer()

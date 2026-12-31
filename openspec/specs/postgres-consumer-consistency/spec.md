@@ -75,3 +75,27 @@ Consumer SHALL пропускать недействительные JSON/object
 #### Scenario: Legacy and scan control
 - **WHEN** consumer получает valid UUID legacy hint либо boolean true scan marker
 - **THEN** выполняется обычный durable claim либо queue scan, без доверия к sender actor/args
+
+### Requirement: Listener recovery catch-up
+
+После восстановления подписки уведомлений consumer SHALL проверить сохранённые
+сообщения своей очереди до ожидания новых уведомлений. Сообщения, опубликованные
+во время разрыва, SHALL становиться доступными для обычного claim без следующего
+NOTIFY или случайного recovery scan. Независимая живая сессия обработки и её
+блокировки MUST сохраняться; at-least-once и authoritative claim не меняются.
+
+#### Scenario: Message published during listener outage
+- **WHEN** завершена только слушающая сессия, до переподключения отправлено сообщение и следующих уведомлений нет
+- **THEN** после восстановления подписки consumer проверяет очередь и получает сообщение без случайного scan
+
+#### Scenario: Active work during listener recovery
+- **WHEN** другая задача этого consumer удерживается живой сессией обработки во время восстановления listener
+- **THEN** восстановление не закрывает эту сессию, не освобождает её lock и не повторяет активную задачу
+
+#### Scenario: Empty recovered queue
+- **WHEN** проверка очереди после восстановления не нашла доступных сообщений
+- **THEN** consumer продолжает обычное ожидание новых уведомлений без busy loop
+
+#### Scenario: Queue isolation
+- **WHEN** listener восстанавливается для normal или delayed очереди в отдельной области хранения
+- **THEN** проверка и claim относятся только к выбранной очереди и области

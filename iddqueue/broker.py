@@ -602,7 +602,17 @@ class PostgresConsumer(Consumer):
 
     @raise_connection_error
     def poll_for_notify(self):
-        self.notifies += wait_for_notifies(self.get_listen_conn(), self.timeout)
+        previous = self._listen_conn
+        conn = self.get_listen_conn()
+        if conn is not previous:
+            # Subscribe before scanning: messages published during the outage
+            # must not depend on a later NOTIFY or random recovery scan.
+            self.notifies += self.fetch_pending_notifies()
+            if self.notifies:
+                return
+            # The scan may itself have needed another listener connection.
+            conn = self._listen_conn
+        self.notifies += wait_for_notifies(conn, self.timeout)
 
     @raise_connection_error
     def purge_locks(self):

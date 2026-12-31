@@ -89,6 +89,15 @@ Monitor ready/scheduled counts, oldest_ready_seconds, rejected/cancelled rows, D
 
 Crash recovery is at least once. Session loss releases locks, restart scans queued/abandoned messages, and idle consumers occasionally scan storage. The idle recovery scan is probabilistic, not a five-minute SLA. Notifications may be stale or absent; claims read authoritative rows and enforce consumer queue. Make actor side effects idempotent and choose a service manager restart policy.
 
+In **Unreleased main after 0.14.0**, restoring an enqueue listener first
+resubscribes, then checks the durable queue before waiting for new hints.
+Messages published during the gap do not need another notification or a random
+scan to become available. If only the listener was lost, the separate live
+processing session and its locks stay intact. This is not a fixed recovery
+deadline during continued database outages. Published 0.14.0 does not include
+this catch-up fix; consult the [changelog](https://github.com/wa-pis/iddqueue/blob/main/CHANGELOG.md)
+before choosing a version.
+
 ## Retention and maintenance
 
 `iddqueue purge --maxage '30 days'` removes old terminal queue rows, including Results and cancellation markers. Consumers occasionally purge with a 30-day policy when idle; there is no deterministic daily cleanup guarantee. Queue purge does not remove live dedup keys, schedules or attempt history. Schedule explicit maintenance for predictable retention:

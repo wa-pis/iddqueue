@@ -5,7 +5,9 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
-No unreleased changes.
+### Fixed
+
+- Scan the durable queue after reconnecting an enqueue listener, so messages published during the disconnect can be claimed without another notification or a random recovery scan. Preserve the separate active processing session and its locks.
 
 ## 0.14.0 — stable release — 2026-12-30
 
