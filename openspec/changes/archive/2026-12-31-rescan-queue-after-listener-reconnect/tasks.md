@@ -15,8 +15,8 @@
 
 ## 4. Main и завершение
 
-- [ ] 4.1 Отправить исправление отдельным signed feature commit в main обычным push; дождаться exact SHA Tests9/9 и Docs success, сверить metadata/CLI, runtime/counts/hashes всех CI jobs.
-- [ ] 4.2 Записать actual CI evidence, после fresh owned-PG guard выполнить cleanup; подготовить все artifacts к архивированию и проверить docs/OpenSpec/неизменность published version/assets. Новая публикация не выполняется.
+- [x] 4.1 Отправить исправление отдельным signed feature commit в main обычным push; дождаться exact SHA Tests9/9 и Docs success, сверить metadata/CLI, runtime/counts/hashes всех CI jobs.
+- [x] 4.2 Записать actual CI evidence, после fresh owned-PG guard выполнить cleanup; подготовить все artifacts к архивированию и проверить docs/OpenSpec/неизменность published version/assets. Новая публикация не выполняется.
 
 После выполненных задач change архивируется отдельным docs closeout commit.
 Его фактический CI проверяется после push и включается в итоговый отчёт;

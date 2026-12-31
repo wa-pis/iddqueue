@@ -94,7 +94,9 @@ artifacts сохранены в taskroot. Initial/final snapshots полных �
 подтверждают неизменность tracked runtime/tests и lock во время приёмки.
 Это проверка изменённого дерева на base735c8cd; чистый feature SHA отдельно
 проверяется remote CI. Итоговый guard после всех DB-проверок прошёл: чужих
-клиентов 0. PostgreSQL пока оставлен для контролируемого cleanup.
+клиентов 0. После отдельного fresh guard собственный PostgreSQL остановлен;
+PID/TCP/Unix socket/lock отсутствуют, удалён только task-owned PGDATA.
+Logs, venvs и artifacts сохранены; `cleanup-report.json` фиксирует проверки.
 
 Оба Python собрали побайтово одинаковые **Unreleased source artifacts**:
 
@@ -110,6 +112,37 @@ published wheel/sdist hashes e65822b6…/4a196508… сохранены, yanked=
 
 ## Remote CI и завершение
 
-Exact-SHA remote CI ещё не выполнен. Его actual результаты будут записаны
-после push; queued runs не считаются success. Новые tag/GitHub Release/PyPI
-upload не выполняются.
+Signed feature [`a20f765`](https://github.com/wa-pis/iddqueue/commit/a20f765f6575a8dda1f1ef66ca4643d6233675cd)
+отправлен обычным push в main. Фактические completed/success runs:
+
+- [Tests52911763451](https://github.com/wa-pis/iddqueue/actions/runs/52911763451): все 9 jobs.
+- [Documentation52911763500](https://github.com/wa-pis/iddqueue/actions/runs/52911763500): build и deploy.
+- [Audit52911817845](https://github.com/wa-pis/iddqueue/actions/runs/52911817845): один manual dispatch, 54+2, vulnerabilities/adverse statuses 0/0.
+
+Независимо скачаны и разобраны полные логи всех jobs: exact feature SHA,
+main/clean tree, actual runtime versions, counts ниже, три installed wheel
+profiles metadata/CLI0.14.0 и оба новых source hashes совпадают с local.
+Docs pages deploy соответствует тому же SHA. `feature-ci-report.json`
+сохраняет полные machine-readable проверки в taskroot.
+
+| Python | PostgreSQL | Tests | Job |
+| --- | --- | --- | --- |
+| 3.10 | 14 | 262 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654542) |
+| 3.10 | 18 | 262 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654090) |
+| 3.10 | 19 | 262 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654289) |
+| 3.13 | 14 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654450) |
+| 3.13 | 18 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654346) |
+| 3.14 | 14 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654426) |
+| 3.14 | 18 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654331) |
+| 3.15 | 14 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654365) |
+| 3.15 | 19 | 266 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/52911763451/job/163810654256) |
+
+API, SQL, dependency bounds/lock, версия, лицензия и matrix сохранены;
+второй read-only review не нашёл blockers. Никаких новых tag, GitHub Release,
+PyPI upload или запуска publisher не было. Собственный PGDATA удалён после
+fresh guard; остальные базы не затронуты. Delta полностью синхронизирована
+до архива: одно новое требование, четыре сценария; старые требования целы.
+
+Архивный docs closeout сохраняет actual результаты feature CI. Его собственный
+CI проверяется после push и сообщается в итоговом ответе; в этом документе
+будущий run не объявляется успешным.
