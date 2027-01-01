@@ -30,6 +30,11 @@ context: |
   Native worker lifecycle: feature b4c07e5; local Python3.15/PG19 268 tests и3.10/PG19 264 tests, оба full gates/6 wheel profiles и audit54+2 passed. Шесть targeted repeats green; negative control ResultMissing выявлен.
   Tests53113963310 9/9, Docs53113963320 build/deploy и audit53113998317 success; оба TERM/HUP tests без skips во всех jobs, exact SHA/clean/runtime/counts/metadataCLI/source hashes проверены. Change guard-native-worker-lifecycle архивирован2027-01-01, skip_specs=true, main specs/runtime/API/SQL/lock/matrix сохранены; main-spec deltas отсутствуют.
   Own PG удалён с fresh guard, orphan workers нет. Publisher и published0.14.0/tag/assets неизменны; нового релиза нет.
+  Backup/restore rehearsal: feature 6a0d27f; локально Python3.15/PG19 269 tests и Python3.10/PG19 265 tests, оба full gates/6 wheel profiles и audit54+2 passed.
+  Настоящий full-database custom dump/restore проверил шесть таблиц, enum, Results/cancellation, optional storage, queued/abandoned задачи и decoy namespace. Шесть repeats и negative control с потерей restored row проверены.
+  Tests53119410502 9/9, Docs53119410449 build/deploy и automatic audit53119410462 success; все девять полных логов подтвердили exact SHA/main/clean, matching container pg_dump/restore14/18/19 и smoke без skips.
+  Короткий runbook и границы retention добавлены; change verify-current-schema-backup-restore архивирован2027-01-01, skip_specs=true. Main specs/runtime/API/DDL/lock/matrix/version/LICENSE/publisher сохранены.
+  Собственный PG удалён с fresh guard: 0 clients и 0 backup БД; нового release/tag/upload нет.
   Project maintenance practices completed, project-maintenance main spec synced; change archived 2026-10-04. uv migration completed; uv.lock, native uv_build and locked CI/release gate; change archived 2026-10-04.
   User authorized recording all discussed features in OpenSpec on 2026-10-02.
 rules:

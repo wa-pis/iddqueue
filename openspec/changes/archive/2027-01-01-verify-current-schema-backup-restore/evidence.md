@@ -33,7 +33,8 @@ single-transaction restore сравниваются до target mutations: ст�
 всех шести таблиц и enum. Далее проверяются live/expired Results, cancellation,
 coordination/dedup, pause, completed/incomplete history, enabled/disabled
 schedules; реальный Worker обрабатывает queued и abandoned consumed до done/ACK.
-Decoy данные остаются прежними. TTL не продлеваются, scheduler не запускается.
+Decoy данные остаются прежними. TTL не продлеваются; процесс scheduler не
+запускается, ручной tick не публикует будущие fixtures.
 
 Первый targeted run обнаружил DataError при чтении допустимого `-infinity`
 из coordination. Snapshot исправлен через server-side to_jsonb и UTC: значения
@@ -98,5 +99,41 @@ Pure tests/docs bookkeeping не добавляется в пользовате�
 
 ## Remote CI
 
-Feature commit/push и фактический remote CI ещё предстоят. Matching container
-execution не выдаётся за проверенное на основании локального native smoke.
+Signed feature [`6a0d27f`](https://github.com/wa-pis/iddqueue/commit/6a0d27f15f36f959d620e47fd7fe62646da05858)
+отправлен обычным push в main. Фактические completed/success runs:
+
+- [Tests53119410502](https://github.com/wa-pis/iddqueue/actions/runs/53119410502): 9/9 jobs.
+- [Documentation53119410449](https://github.com/wa-pis/iddqueue/actions/runs/53119410449): build/deploy.
+- [Audit53119410462](https://github.com/wa-pis/iddqueue/actions/runs/53119410462): automatic push audit, 54+2, vulnerabilities/adverse statuses 0/0.
+
+Независимо проверены полные логи всех девяти jobs: exact feature SHA/main/clean,
+actual runtime versions, counts ниже, три installed profiles с metadata/CLI0.14.0
+и source hashes совпадают с local. Каждый job действительно выполнил один smoke
+без skips, `mode=container`, шесть таблиц и matching server/pg_dump/pg_restore major
+14/18/19. Docs deploy соответствует exact SHA. Machine-readable evidence и
+полные логи сохранены в taskroot (`feature-ci-report.json`).
+
+| Python | PostgreSQL | Tests | Job |
+| --- | --- | --- | --- |
+| 3.10 | 14 | 265 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056209) |
+| 3.10 | 18 | 265 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056035) |
+| 3.10 | 19 | 265 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056487) |
+| 3.13 | 14 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056215) |
+| 3.13 | 18 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056386) |
+| 3.14 | 14 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056286) |
+| 3.14 | 18 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056296) |
+| 3.15 | 14 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056433) |
+| 3.15 | 19 | 269 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53119410502/job/164491056222) |
+
+## Завершение
+
+После fresh guard: 0 других клиентов и 0 UUID backup БД — собственный PostgreSQL
+остановлен. PID/TCP/Unix socket/lock отсутствуют; удалён только own PGDATA.
+Отдельная проверка не нашла PostgreSQL/worker orphan processes этого taskroot.
+Logs/venvs/artifacts сохранены. Чужие БД/процессы и пользовательские изменения
+не затрагивались. Runtime/API/SQL/lock/version/LICENSE/publisher сохранены;
+main specs без изменений, deltas нет. Новый release/tag/upload не создавался.
+
+Эти CI ссылки относятся к feature SHA. Документационный closeout фиксирует
+actual evidence и архив; его CI проверяется отдельно по exact HEAD, без
+предварительной записи success в этот evidence.

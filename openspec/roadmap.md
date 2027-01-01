@@ -7,14 +7,15 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущее изменение — backup/restore текущей схемы
+### Завершённый шаг — backup/restore текущей схемы
 
-**P2:** [verify-current-schema-backup-restore](changes/verify-current-schema-backup-restore/proposal.md).
+**P2:** [verify-current-schema-backup-restore](changes/archive/2027-01-01-verify-current-schema-backup-restore/proposal.md).
 Добавлен небольшой full-database logical rehearsal и
 [runbook](../docs/backup-restore.md) на существующих PostgreSQL tools.
 Это проверка прежних контрактов хранения и доставки, а не новый backup API
-или подтверждённый runtime-дефект; `skip_specs: true`. Локальные проверки
-завершены; фактический remote CI ещё предстоит.
+или подтверждённый runtime-дефект; `skip_specs: true`. Feature `6a0d27f`:
+Tests [53119410502](https://github.com/wa-pis/iddqueue/actions/runs/53119410502)
+9/9, Documentation53119410449 и audit53119410462 — success.
 
 Критерий пользы: две новые UUID БД из template0 на dedicated instance,
 настоящие custom dump/restore без `--create`/`--clean`, точное восстановление
@@ -28,9 +29,10 @@ tablespaces/extensions, external side effects или большой БД.
 Стоимость сопровождения низкая–средняя: один guarded smoke с matching client
 tools и CREATEDB, короткий runbook; CI использует tools уже существующего
 PostgreSQL service. Локально Python3.15/PG19:269 tests, Python3.10/PG19:265 tests,
-оба full gates/6 wheel profiles и audit54+2 passed. Фактический smoke во всех
-девяти CI jobs ещё предстоит. Runtime, публичный API, DDL, зависимости, версия и лицензия
-сохраняются; новая публикация не выполняется.
+оба full gates/6 wheel profiles и audit54+2 passed. Полные логи всех девяти jobs
+подтвердили smoke без skips и matching container tools14/18/19. Собственный PG
+удалён с fresh guard; runtime, публичный API, DDL, зависимости, версия и лицензия
+сохранены. Main specs не менялись, change архивирован; новой публикации нет.
 
 ### Завершённый шаг — native worker lifecycle
 
