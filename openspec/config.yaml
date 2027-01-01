@@ -35,6 +35,10 @@ context: |
   Tests53119410502 9/9, Docs53119410449 build/deploy и automatic audit53119410462 success; все девять полных логов подтвердили exact SHA/main/clean, matching container pg_dump/restore14/18/19 и smoke без skips.
   Короткий runbook и границы retention добавлены; change verify-current-schema-backup-restore архивирован2027-01-01, skip_specs=true. Main specs/runtime/API/DDL/lock/matrix/version/LICENSE/publisher сохранены.
   Собственный PG удалён с fresh guard: 0 clients и 0 backup БД; нового release/tag/upload нет.
+  Large queue startup: feature aac305e9, два полных warm-cache A/B по4cases/5pairs подтвердили first-claim RSS466→49MiB и latency234→20ms/229→18ms; subsequent499claimACK median ниже11.16%/5.04%, outliers и границы сохранены в docs/performance.md/raw JSON.
+  Изменена только FETCH_PENDING projection на UUID hints; public full MessageProxy/authoritative claim/LISTEN/session locks прежние. Targeted oldSQL2failed/3passed, newSQL5passed и32consumer cases на315/310; local exact/fullgates274/270tests,6wheelprofiles, audit54+2 passed.
+  Tests53125469843 9/9, Docs53125469937 build/deploy и manualaudit53125482492 success; все полные9logs/counts/runtime/exactSHA/clean/32consumer/nonskips/sourcehashes проверены. Own PG удалён с fresh guard0clients/0backupDB/0startup schemas/0orphans.
+  Change measure-large-queue-startup архивирован2027-01-01, skip_specs=true; main specs/DDL/deps/version/matrix/LICENSE/publisher неизменны. Улучшение Unreleased, published0.14.0/tag/assets/PyPI hashes прежние; нового релиза нет.
   Project maintenance practices completed, project-maintenance main spec synced; change archived 2026-10-04. uv migration completed; uv.lock, native uv_build and locked CI/release gate; change archived 2026-10-04.
   User authorized recording all discussed features in OpenSpec on 2026-10-02.
 rules:

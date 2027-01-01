@@ -7,9 +7,9 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### В работе — измерение startup scan большой очереди
+### Завершённый шаг — измерение startup scan большой очереди
 
-**P2:** [measure-large-queue-startup](changes/measure-large-queue-startup/proposal.md).
+**P2:** [measure-large-queue-startup](changes/archive/2027-01-01-measure-large-queue-startup/proposal.md).
 Добавлен отдельный opt-in A/B benchmark полной выборки сообщений и JSON hints
 только с UUID, с теми же consumer, authoritative claim и ACK. Это измерение
 существующего внутреннего пути, а не подтверждённый дефект или новый performance
@@ -21,7 +21,13 @@ consumer claim от старта actor и throughput всего worker. Два �
 Принята замена одной SQL projection на UUID hints. Локально Python3.15/PG19:
 274tests, Python3.10/PG19:270tests, оба полных gates/шесть wheel profiles и
 audit54+2 passed; targeted oldSQL2failed/3passed, newSQL5passed и32consumer cases
-на обоих Python. Remote CI ещё не завершён.
+на обоих Python. Feature
+[aac305e9](https://github.com/wa-pis/iddqueue/commit/aac305e9d94b288eb50b48fff4804d2149257c4e):
+[Tests53125469843](https://github.com/wa-pis/iddqueue/actions/runs/53125469843)9/9,
+[Docs53125469937](https://github.com/wa-pis/iddqueue/actions/runs/53125469937)build/deploy
+и [audit53125482492](https://github.com/wa-pis/iddqueue/actions/runs/53125482492)54+2 success.
+Полные CI logs/SHA/clean/runtime/counts/source hashes проверены; собственный PG
+удалён с fresh guard0clients/0backupDB/0startup schemas/0orphans.
 
 Критерий пользы задан до измерения: для 10000 строк × 16384-byte body — снижение
 median peak RSS после первого claim не менее 50% и median first-claim latency
@@ -124,8 +130,8 @@ scan. Живая consume-сессия и её active lock сохраняются
 
 ### Следующие небольшие работы
 
-Другие небольшие работы пока не выбраны. Следующий change выбирать после
-результатов текущего измерения; отсутствие выбранной задачи не означает наличие
+Другие небольшие работы пока не выбраны. Следующий change выбирать по
+конкретному operational case и новым измерениям; отсутствие выбранной задачи не означает наличие
 нового дефекта или необходимость расширять API.
 
 ### Границы и отложенные решения

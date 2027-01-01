@@ -144,5 +144,49 @@ Original raw SHA256: primary
 confirmation `14e09cfea43e6343965310e5feea177da855d484e6ceb081803c5e29aefc013c`.
 Публичные копии побайтово совпадают с private originals.
 
-Feature commit/push, remote CI, final cleanup и published unchanged check
-пока pending; эти этапы не считаются выполненными по local gate.
+## Feature commit и remote CI
+
+Подписанный feature
+[`aac305e9d94b288eb50b48fff4804d2149257c4e`](https://github.com/wa-pis/iddqueue/commit/aac305e9d94b288eb50b48fff4804d2149257c4e)
+отправлен обычным push в main после local checks; force push не использован.
+
+| Actual run exact aac305e9/main | Результат |
+| --- | --- |
+| [Tests53125469843](https://github.com/wa-pis/iddqueue/actions/runs/53125469843) |completed/success9/9|
+| [Documentation53125469937](https://github.com/wa-pis/iddqueue/actions/runs/53125469937) |build/deploy success|
+| [Manual audit53125482492](https://github.com/wa-pis/iddqueue/actions/runs/53125482492) |54locked+2tools,0/0 findings|
+
+Независимый verifier прочёл все полные logs девяти jobs: точный SHA/main,
+чистый checkout, реальные Python/PostgreSQL versions,270tests для трёх jobs
+Python3.10 и274для остальных шести,32consumer cases и native TERM/HUP без
+skips. Matching container pg_dump/restore14/18/19 и шеститабличный backup smoke
+также подтверждены в каждом job. Все27 clean wheel profiles проверили
+metadata/CLI0.14.0; wheel/sdist hashes во всех девяти совпали с local выше.
+Docs build/deploy относятся к тому же SHA; audit действительно выполнил54+2
+с0vulnerabilities/0adverse statuses. Перезапуски CI не потребовались.
+
+## Cleanup и опубликованная версия
+
+После CI fresh guard подтвердил точные собственные marker/role/PGDATA/port,
+0clients,0backup databases и0startup schemas. Остановлен только собственный
+PGDATA19 (fast shutdown); проверены исчезновение postmaster/descendant PID,
+отсутствие своих orphan commands, TCP bindability55452, Unix socket/lock/PID
+files. Удалён только свой PGDATA; private logs/venvs/benchmark originals и
+source artifacts сохранены. Рабочие БД не подключались и не затрагивались.
+
+Read-only GitHub/PyPI check подтвердил latest0.14.0, прежний peeled tag/candidate
+`ab5ed155d861f258390f5d63b4cda07cdbac25dd` и published hashes:
+wheel `e65822b654d4c51843c2182bb83a98a48845abce1581b776beece50b205279e0`,
+sdist `4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb`.
+Новый release/tag/upload не создавался; publisher workflow не запускался.
+
+Все восемь tasks выполнены фактически. `skip_specs: true`, delta specs нет,
+main specs/runtime кроме одной projection, DDL, manifest/lock, версия,
+публичный API, матрица CI, LICENSE/credits и publisher сохранены.
+Archive/docs closeout не меняет source/tests/scripts/performance docs; его
+финальный CI проверяется после push отдельно и не объявляется заранее успешным.
+
+`openspec archive measure-large-queue-startup --yes` выполнен штатно:
+Task status Complete, archive2027-01-01, delta specs отсутствуют. После переноса
+strict validation19/0, docs links/MkDocs strict и diff check exit0. Closeout
+содержит только openspec/ artifacts, actual evidence/config/roadmap.
