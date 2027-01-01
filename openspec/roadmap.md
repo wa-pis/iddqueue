@@ -7,6 +7,31 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
+### В работе — контроль снижения claim/ACK
+
+**P2, контроль выполнен; remote CI — следующий gate:**
+[isolate-claim-ack-throughput](changes/isolate-claim-ack-throughput/proposal.md).
+Отдельный opt-in контроль сохраняет исходные A/B: четыре factorial условия
+разделяют dirty seed, завершённый CHECKPOINT и равный прогрев целевых payload.
+Непрерывная acceptance серия отделена от phase diagnostics. Измеряются реальные
+claim/ACK, первое окно499 и следующий блок500, порядок UUID, phase timestamps
+и I/O/WAL/checkpoint counters. Выполнены200измерительных процессов с excluded
+warmups, двумя counterbalanced основными/idle сериями, старым протоколом и
+отдельным timing profile. Полные raw и выводы — в [performance docs](../docs/performance.md#claim-and-ack-controls).
+
+Критерий подтверждения runtime regression: >=5% median paired slowdown в двух
+независимых повторениях после выравнивания checkpoint/target cache и конкретная
+разница выполняемого пути. Критерий не выполнен: settled paired499 −8.27%/+2.04%.
+Подтверждён перенос relation I/O между фазами; малая прямая write latency не
+объясняет исторические5–11%, точная количественная причина не установлена.
+Сохранены оба estimands и все outliers; runtime/deps/DDL/API не менялись.
+29unit regressions закрепляют guards, paired расчёт и границы фаз.
+Local315/310 exact/full gates303/299tests,6wheel profiles и audit54+2 passed.
+Фактический CI отдельно проверяется после feature push. Стоимость сопровождения средняя для разового
+diagnostic script/детерминированных unit tests; performance CI gate и production
+tuning не вводятся. Дальнейшие исследования latency требуют нового узкого
+измерительного вопроса; отрицательный результат не основание расширять архитектуру.
+
 ### Завершённый шаг — измерение startup scan большой очереди
 
 **P2:** [measure-large-queue-startup](changes/archive/2027-01-01-measure-large-queue-startup/proposal.md).

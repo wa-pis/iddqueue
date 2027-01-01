@@ -35,6 +35,10 @@ marked schema and requires schema creation privileges, Linux or macOS, Python's
 `resource` module and `ps` on `PATH`. Run it separately from tests/release checks;
 its measurements and timing thresholds are not CI requirements.
 
+The separate [claim and ACK controls](docs/performance.md#claim-and-ack-controls)
+require PostgreSQL 19 statistics privileges and can issue instance-wide
+CHECKPOINT. Use a wholly disposable instance with no other clients.
+
 ```sh
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs iddqueue init
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs python tests/pypsql < tests/func/schema.sql

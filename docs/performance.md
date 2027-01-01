@@ -171,3 +171,259 @@ Frequent WAL checkpoints were observed during both runs on this instance with
 `max_wal_size=1GB`. Background work is a limitation of the experiment, not an
 established cause of the rate differences or outliers. The raw reports have no
 per-sample wall-clock timestamps to align those samples with server log events.
+
+## Claim and ACK controls
+
+The separate [control tool](https://github.com/wa-pis/iddqueue/blob/main/scripts/benchmark_claim_ack.py)
+investigates the subsequent-rate difference without replacing the startup
+benchmark or its recorded results. The main controls, time-only follow-up,
+original-protocol repeat and separate diagnostics below are complete.
+
+### Requirements and commands
+
+Use PostgreSQL 19 on a wholly disposable instance, with no other clients.
+The explicit connection variables, dedicated opt-in, witness and owned-schema
+guards described above still apply. The test role needs schema creation,
+`pg_read_all_stats` and `pg_checkpoint` privileges, or superuser privileges,
+plus access to the required statistics views and functions. The tool checks
+the statistics and durability prerequisites before creating its schema.
+This PostgreSQL 19 requirement
+belongs to the opt-in tool; it does not change library compatibility.
+
+**CHECKPOINT affects the PostgreSQL instance, beyond the benchmark schema.**
+Run these controls only on the disposable instance. The command forces data
+files to be flushed and is not intended for ordinary operation; see
+[PostgreSQL CHECKPOINT](https://www.postgresql.org/docs/19/sql-checkpoint.html).
+The experiment keeps `fsync`, `full_page_writes` and `synchronous_commit` on.
+Server settings and I/O timing flags are recorded, not tuned for production.
+CHECKPOINT also starts a new full-page-image epoch: subsequent first page
+modifications can produce additional full-page WAL. Its effect therefore
+includes more than flushing dirty buffers. Relation I/O, WAL and flush activity
+must be considered separately before attributing a rate change to dirty eviction.
+
+Use new output paths for the primary and counterbalanced confirmation runs:
+
+```sh
+uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs python scripts/benchmark_claim_ack.py --output /tmp/iddqueue-claim-ack-primary.json
+uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs python scripts/benchmark_claim_ack.py --reverse-order --output /tmp/iddqueue-claim-ack-confirmation.json
+```
+
+The default case is 10,000 rows with 16,384-byte bodies, using the startup
+benchmark's deterministic data and full/ID-only projections. Each sample
+resets, seeds and analyzes its owned table outside the child. Autovacuum is
+disabled only for that queue and its TOAST table. A `--smoke --pairs 1` run
+uses 1,000 rows with 256-byte bodies to check correctness and cleanup; it is
+not the full control series. Child timeouts remain bounded at 1–300 seconds.
+
+### Preparation and measurement windows
+
+The four default preparation conditions form a projection × checkpoint ×
+target-warm factorial:
+
+| Condition | Completed CHECKPOINT after seed | Target payload warmup after first ACK |
+| --- | --- | --- |
+| `raw` | No | No |
+| `raw-warm` | No | Yes |
+| `checkpoint` | Yes | No |
+| `warm` | Yes | Yes |
+
+Target warmup reads the next 999 pending payloads on the server and returns
+only count and byte totals to Python. It does not update rows. Each condition
+uses one excluded warmup per projection and five AB/BA pairs: 48 fresh consumer
+children per full run, containing 40 measured samples and eight warmups.
+`--reverse-order` reverses both condition order and pair polarity, balancing
+the ten pairs across the two runs. Ordered scan and claim traces must match;
+a comparison with different order is rejected while retaining its raw data.
+
+Each child claims and ACKs 1,000 distinct messages: the first separately,
+then blocks of 499 and 500. The block rates time only their real consumer,
+validation and ACK operations. The total rate covers the first `next` through
+the 1,000th ACK, including the initial scan, first ACK and explicit preparation.
+It excludes seed, CHECKPOINT before the child, imports and process launch.
+Preparation duration is also reported separately.
+
+By default, there are no intermediate statistics queries, flush requests or
+`ps` subprocesses inside this total window; target warmup is the explicit
+SQL intervention. Parent statistics snapshots occur outside it. Wall and
+monotonic phase clocks are recorded in nanoseconds, elapsed durations in
+seconds, first-claim latency in milliseconds and rates in messages/second.
+RSS remains a process high-water mark with the units described above.
+
+Use `--diagnostics` in a separate run and output file for intrusive snapshots
+after first ACK, preparation and each block, plus current RSS. These rates are
+diagnostic, not the primary result. Each own measurement connection must be
+idle before and after its local statistics-flush request; the observer clears
+its snapshot. Background counters may still lag, and cumulative checkpoint
+time is not exact busy time inside a short block. See
+[PostgreSQL cumulative statistics](https://www.postgresql.org/docs/19/monitoring-stats.html).
+
+The optional `--condition idle` control requests a one-second sleep after first
+ACK, without preparation SQL, before the blocks. It uses five pairs and a
+counterbalanced repeat as a coarse time-only intervention. The delay is fixed
+before measurement; it is not matched to measured preparation duration or to
+the different scan durations. Its result alone cannot rule out elapsed-time
+effects.
+
+### Interpretation fixed before measurement
+
+The primary comparison is the median of paired ID/FULL rates. The report also
+keeps every paired ratio, ranges and the earlier ratio-of-medians statistic;
+these statistics answer different questions. A pair/run is the statistical
+unit, not 499 or 1,000 independent observations. All samples and outliers are
+retained. Five pairs and two repeats do not establish universal equivalence
+or a narrow confidence interval.
+
+A runtime regression requires at least 5% median paired slowdown in both
+independent repeats after checkpoint and target-cache alignment, together
+with a concrete, reproducible difference in the executed path. Without that
+evidence, the result is "not confirmed under these conditions".
+
+A specific causal attribution additionally requires a reproduced raw penalty
+of at least 5%, an intervention changing the paired effect in the same
+direction by at least five percentage points in both repeats, and the expected
+phase change in direct counters. For example, dirty-eviction transfer predicts
+writes moving between scan/preparation and the first block; target-cache
+warming predicts changed read misses. Removing a penalty after preparation
+alone does not identify its cause. Further CPU/parser, buffer-residency or A/A
+controls must have their protocol stated before collecting another series.
+No throughput gain, actor performance or SLA follows from this control method.
+
+### Recorded main control results
+
+On 2027-01-01, all 200 measurement children completed: 152 new control children
+and 48 using the unchanged startup tool, plus its separate RSS calibration
+probe. The primary and counterbalanced confirmation each completed
+48 fresh children: 40 measured samples and eight excluded warmups. The separate
+diagnostic series completed 16 children, with eight measured samples and eight
+warmups. These 112 children passed the fixture and ordering checks; the complete
+ordered traces matched across projections and conditions.
+
+The table gives the median paired ID/FULL rate change, with the minimum and
+maximum of all five paired changes in brackets. Positive values mean a higher
+ID-only rate. These are sample ranges, not confidence intervals. The separate
+ratio-of-medians statistic, every paired value, ranges and SHA256 hashes are in
+the [public summary](benchmarks/claim-ack-2027-01-01-summary.json).
+
+| Run | Condition | Following 499 rate change | Following 500 rate change | Total 1,000 rate change |
+| --- | --- | ---: | ---: | ---: |
+| Primary | `raw` | −2.34% [−18.86%, +163.59%] | −0.24% [−8.06%, +258.59%] | +25.98% [+8.01%, +197.48%] |
+| Confirmation | `raw` | −16.14% [−57.52%, +11.92%] | −1.62% [−70.33%, +198.21%] | +2.84% [−56.60%, +126.48%] |
+| Primary | `raw-warm` | −16.13% [−53.66%, +24.24%] | +5.89% [−0.09%, +72.51%] | +14.19% [−18.85%, +49.16%] |
+| Confirmation | `raw-warm` | −7.63% [−64.25%, +60.55%] | −2.86% [−58.26%, +118.51%] | +17.87% [−49.87%, +104.96%] |
+| Primary | `checkpoint` | +16.21% [−35.87%, +118.05%] | +39.58% [−27.52%, +314.29%] | +43.19% [−16.16%, +218.48%] |
+| Confirmation | `checkpoint` | +9.86% [−64.65%, +70.28%] | +24.68% [−88.75%, +164.80%] | +40.04% [−78.81%, +132.74%] |
+| Primary | `warm` | −8.27% [−10.22%, +3.53%] | +5.17% [−7.94%, +319.29%] | +28.25% [+13.73%, +166.64%] |
+| Confirmation | `warm` | +2.04% [−45.72%, +16.02%] | −4.33% [−57.02%, +4.52%] | +19.53% [−40.37%, +33.15%] |
+| Primary | `idle` | +15.29% [−7.81%, +103.87%] | +32.59% [+9.63%, +722.78%] | +22.83% [+11.26%, +221.00%] |
+| Confirmation | `idle` | −1.96% [−25.07%, +66.12%] | −7.54% [−12.49%, +59.14%] | +7.94% [−0.09%, +42.21%] |
+
+The raw following-499 penalty did not reach 5% in both repeats, and neither
+did the penalty after checkpoint and target warming. The preregistered numeric
+runtime-regression and specific-cause criteria therefore were not met. The
+total-window paired medians were positive in every condition and repeat,
+including scan and preparation; individual pairs still included large negative
+and positive changes. Neither these medians nor the broad ranges establish
+universal equivalence or a general throughput gain.
+
+### What the separate diagnostics establish
+
+In the diagnostic `raw` samples, the listener backend's counters through first
+ACK recorded 8,497 relation writes (66.38 MiB) for FULL and 96 (0.75 MiB) for ID.
+This boundary includes listener setup and the scan, rather than isolating one
+SQL statement. In the following-499 block, own-backend relation writes were
+0 for FULL and 1,629 (12.73 MiB) for ID; in the following-500 block they were
+0 and 1,633 (12.76 MiB). The data establish a redistribution of relation write
+operations recorded by PostgreSQL across measurement phases in this synthetic
+dataset. They do not measure physical device latency or establish when data
+reached durable storage.
+
+Target warming removed almost all block read misses, but did not remove the
+dirty-write difference: `raw-warm` ID still recorded 756 and 857 relation writes
+in the two blocks. CHECKPOINT removed block relation writes for both
+projections, while changing another cost: following-499 WAL generation rose
+from about 9.079 MiB in `raw` FULL to 17.260 MiB after checkpoint, with 1,052
+full-page images. A completed checkpoint is therefore not a control that changes
+only dirty-buffer eviction. Relation writes, generated WAL and WAL-file I/O
+must be interpreted separately.
+
+These are intrusive diagnostic observations, not the primary timing samples.
+They demonstrate that phase boundaries can assign different database work to
+the following-499 timer. They do not quantify how much of the earlier 5–11%
+ratio-of-medians decrease came from that work, identify a single historical
+cause, or confirm a runtime defect. The original samples lack the required
+phase counters.
+
+### Completed follow-ups and limits of attribution
+
+The time-only series added 24 children, using five pairs and one excluded
+warmup per projection in each direction. Its following-499 paired change was
++15.29% in the primary and −1.96% in confirmation, with the full ranges above.
+The fixed sleep changes elapsed time but is not matched to either projection's
+scan or preparation duration; these outcomes do not isolate an elapsed-time
+cause.
+
+The unchanged startup tool repeated all four original cases in 48 fresh
+children. In the largest case, the following-499 ratio-of-medians change was
+−0.837%, while the median paired change was −9.392%. First-claim medians were
+213.410 → 17.337 ms and first-claim peak RSS was 465.750 → 48.938 MiB for
+FULL → ID. This is a concrete example of the two rate estimators answering
+different questions. The legacy tool records the sorted claimed-ID set, not
+the ordered trace; the new controls' order checks cannot be applied
+retroactively to it.
+
+After the main data, a separate 16-child, one-pair-per-condition diagnostic
+enabled `track_io_timing` and `track_wal_io_timing` for its sessions only.
+This additional measurement followed the design's protocol for unresolved
+mechanisms; it is intrusive, post-data evidence and does not change the
+acceptance criteria or replace the continuous timings. No server-wide setting
+was altered. The following values are FULL → ID milliseconds:
+
+| Condition and block | Block elapsed | WAL write time | Relation write time |
+| --- | ---: | ---: | ---: |
+| `raw`, 499 | 789.831 → 885.939 | 343.258 → 396.708 | 0 → 3.564 |
+| `raw`, 500 | 881.449 → 1,241.671 | 321.281 → 729.720 | 0 → 3.169 |
+| `warm`, 499 | 638.205 → 736.846 | 276.600 → 232.827 | 0 → 0 |
+
+The `raw` ID following-499 relation-write time was about 0.40% of its elapsed
+block time. The warmed block still differed with zero recorded relation writes
+in both projections. Write counts therefore do not quantify the historical
+rate difference. This server used `wal_sync_method=open_datasync`: with
+`O_DSYNC`, WAL write timing includes synchronization and a separate fsync timer
+does not capture that cost. See
+[PostgreSQL WAL sync methods](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-SYNC-METHOD).
+Backend and cumulative counters, timing overhead and residual background
+activity still limit attribution; these figures are not a decomposition of
+the old samples' elapsed time.
+
+The established result is a phase-allocation confound in this dataset and a
+material difference between paired and ratio-of-medians estimators. The
+quantitative cause of the historical 5–11% decrease was not identified. A
+runtime regression was not confirmed, and universal equivalence was not
+proved. These results justify no core fix; the engine's compatibility and
+execution contracts remain unchanged.
+
+### Reproducing and verifying the recorded data
+
+The compressed files preserve each original JSON byte for byte after
+decompression:
+
+- [Primary controls](benchmarks/claim-ack-2027-01-01-primary.json.gz)
+- [Counterbalanced controls](benchmarks/claim-ack-2027-01-01-confirmation.json.gz)
+- [Phase diagnostics](benchmarks/claim-ack-2027-01-01-diagnostics.json.gz)
+- [Primary idle controls](benchmarks/claim-ack-2027-01-01-idle-primary.json.gz)
+- [Counterbalanced idle controls](benchmarks/claim-ack-2027-01-01-idle-confirmation.json.gz)
+- [Unchanged startup-tool repeat](benchmarks/claim-ack-2027-01-01-original-repeat.json.gz)
+- [Session I/O timing diagnostics](benchmarks/claim-ack-2027-01-01-timing-diagnostics.json.gz)
+
+The [summary JSON](benchmarks/claim-ack-2027-01-01-summary.json) retains all
+paired values and ranges, the separate ratio-of-medians values, source hashes
+and measurement limits. To inspect an archive without changing it, use
+`gzip -dc FILE.json.gz` and compare the SHA256 of the decompressed bytes with
+the matching `artifacts[].raw_sha256` in the summary; `compressed_sha256`
+checks the archive itself. The commands above reproduce the continuous control
+protocol; `--condition idle --pairs 5` and its `--reverse-order` repeat select
+the time-only follow-up. Use a separate output with `--diagnostics --pairs 1`
+for intrusive phase counters. The timing diagnostic additionally used the
+session-only setting
+`PGOPTIONS='-c track_io_timing=on -c track_wal_io_timing=on'`. Re-running any of
+these commands still requires the wholly disposable instance and guards above.
