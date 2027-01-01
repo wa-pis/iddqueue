@@ -7,10 +7,10 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### В работе — контроль снижения claim/ACK
+### Завершённый шаг — контроль снижения claim/ACK
 
-**P2, контроль выполнен; remote CI — следующий gate:**
-[isolate-claim-ack-throughput](changes/isolate-claim-ack-throughput/proposal.md).
+**P2, ограниченный контроль выполнен:**
+[isolate-claim-ack-throughput](changes/archive/2027-01-01-isolate-claim-ack-throughput/proposal.md).
 Отдельный opt-in контроль сохраняет исходные A/B: четыре factorial условия
 разделяют dirty seed, завершённый CHECKPOINT и равный прогрев целевых payload.
 Непрерывная acceptance серия отделена от phase diagnostics. Измеряются реальные
@@ -22,12 +22,16 @@ warmups, двумя counterbalanced основными/idle сериями, ст
 Критерий подтверждения runtime regression: >=5% median paired slowdown в двух
 независимых повторениях после выравнивания checkpoint/target cache и конкретная
 разница выполняемого пути. Критерий не выполнен: settled paired499 −8.27%/+2.04%.
-Подтверждён перенос relation I/O между фазами; малая прямая write latency не
-объясняет исторические5–11%, точная количественная причина не установлена.
+Подтверждён перенос relation I/O между фазами. В отдельном профиле relation-write
+time мало; это не устанавливает количественную причину исторических5–11%.
 Сохранены оба estimands и все outliers; runtime/deps/DDL/API не менялись.
 29unit regressions закрепляют guards, paired расчёт и границы фаз.
 Local315/310 exact/full gates303/299tests,6wheel profiles и audit54+2 passed.
-Фактический CI отдельно проверяется после feature push. Стоимость сопровождения средняя для разового
+Feature3f7d594 подписан и отправлен в main; actualTests53167994273 —9/9success,
+Docs53167994225 build/deploy и manualaudit53168041958 —success. Полные9logs,
+29новых cases/32consumer/2native без skips, matching backup tools и27wheel
+profiles/sourcehashes проверены. Own PG удалён с guard/read-only reconciliation,
+published0.14.0/tag/assets/PyPI неизменны. Стоимость сопровождения средняя для разового
 diagnostic script/детерминированных unit tests; performance CI gate и production
 tuning не вводятся. Дальнейшие исследования latency требуют нового узкого
 измерительного вопроса; отрицательный результат не основание расширять архитектуру.

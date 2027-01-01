@@ -12,8 +12,8 @@
 ## 3. Проверки и завершение
 
 - [x] 3.1 Пройти точные AGENTS lock/Ruff/pytest и оба full release gates315/310 на своём PG19, build/LICENSE/шесть wheel profiles; recorded reports exit0, audit/OpenSpec strict passed.
-- [ ] 3.2 Создать отдельный signed feature commit и обычный push main; дождаться actual9/9CI/Docs/audit exact SHA с проверкой полных logs/counts/hashes.
-- [ ] 3.3 Guard-cleanup только собственного PG, проверить published0.14.0 unchanged, зафиксировать evidence и подготовить archive/docs closeout без нового release/tag/upload; выполнение подтверждено guard/report.
+- [x] 3.2 Создать отдельный signed feature commit и обычный push main; дождаться actual9/9CI/Docs/audit exact SHA с проверкой полных logs/counts/hashes.
+- [x] 3.3 Guard-cleanup только собственного PG, проверить published0.14.0 unchanged, зафиксировать evidence и подготовить archive/docs closeout без нового release/tag/upload; выполнение подтверждено guard/report.
 
 После восьми фактически выполненных tasks — archive и docs closeout с relevant
 checks; его final actualCI проверяется после push, не отмечается заранее.

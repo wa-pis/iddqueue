@@ -168,3 +168,54 @@ MkDocs strict и OpenSpec20/0 passed. Дополнительное незави�
 Все три P3 уточнения формулировок применены. Исходные10565bytes performance.md
 совпали с git baseline; не расширены исторические claims. CHANGELOG/README не
 менялись: runtime/release/API изменений в этой задаче нет.
+
+## Фактический feature CI
+
+Отдельный signed feature commit
+[3f7d594177768127ebd61f69acd5ac2ba490f65a](https://github.com/wa-pis/iddqueue/commit/3f7d594177768127ebd61f69acd5ac2ba490f65a)
+отправлен обычным push в main после fetch, без force. HEAD/origin/main совпали,
+working tree clean; подпись проверена.
+
+- [Tests53167994273](https://github.com/wa-pis/iddqueue/actions/runs/53167994273): actual9/9completed/success.
+- [Documentation53167994225](https://github.com/wa-pis/iddqueue/actions/runs/53167994225): build/deploysuccess.
+- [Dependency audit53168041958](https://github.com/wa-pis/iddqueue/actions/runs/53168041958): manualmain,54+2packages,0vulnerabilities/0adverse statuses.
+
+Независимо проверены полные девять logs: exact feature SHA/main/clean checkout,
+Python/PG runtime,299tests на3.10 и303на остальных, benchmark29/consumer32/
+native lifecycle2 без skips. Backup/restore1 в каждом job реально выполнен с
+matching container pg_dump/pg_restore14/18/19 и шестью таблицами.
+27clean wheel profiles, metadata/CLI0.14.0 и source wheel/sdist hashes совпали
+с локальными. Ни один запланированный или подготовленный workflow не принят
+за execution evidence. Отчёт feature-ci-ci-report.json сохранён локально.
+
+## Cleanup и публикация
+
+После feature CI fresh guard подтвердил0otherclients,0backup databases,
+0startup/claimcontrol schemas. Проверены exact owner/marker/роль/порт/PGDATA
+и command/PID собственного сервера; выполнен pg_ctl fast stop и удалён только
+этот PGDATA19. Исходный cleanup helper в последнем assert ошибочно ожидал
+сохранения transient Unix socket/lock. Остановка, проверка PID/port и удаление
+уже прошли до этого assert; повторно разрушительные действия не выполнялись.
+
+Private helper исправлен: ожидаемо исчезающие socket/lock исключены из
+preserved paths. Отдельная read-only reconciliation exit0 сопоставила исходный
+fresh guard/marker и stop log, проверила отсутствие PGDATA/socket/lock/PID,
+отказ подключения и возможность bind55453,0own orphans по ps commands без
+чтения process environments. Все expected logs/env/venvs и девять gate reports
+сохранены; семь private raw побайтово соответствуют public gzip/manifest,
+artifacts315/310 совпали с verified CI hashes. cleanup-report.json явно
+отличает pre-delete guard от проверки уже удалённого экземпляра; новых DB
+queries/нового PG/re-delete при reconciliation не было. Рабочие БД не трогались.
+
+Read-only GitHub/PyPI/tag check подтвердил неизменность published0.14.0:
+signed candidate/tag peeled ab5ed155d861f258390f5d63b4cda07cdbac25dd,
+wheel e65822b654d4c51843c2182bb83a98a48845abce1581b776beece50b205279e0,
+sdist4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb.
+GitHub assets digests и PyPI JSON совпали; файлы не yanked, latest0.14.0.
+Новый release/tag/upload не создавались.
+
+Все восемь tasks фактически выполнены. Change архивирован2027-01-01 без delta
+specs; активных changes0. Повторные docs links, MkDocs strict и OpenSpec19/0
+после archive passed. Closeout сохраняет source/tests/docs/benchmark bytes
+feature commit. Приведённый выше remote CI относится к точному feature SHA;
+каждый следующий main SHA требует отдельного actual CI, а не переноса результата.

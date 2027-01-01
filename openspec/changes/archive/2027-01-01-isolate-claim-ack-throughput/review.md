@@ -48,5 +48,6 @@ LISTEN/reconnect, session locks и API не менялись. Runtime, DDL, depe
 manifest/lock, matrix и лицензия побайтово совпадают с baseline. Общая
 эквивалентность любых реальных нагрузок этими синтетическими samples не доказана.
 
-Локальные full gates и actual CI подтверждаются в evidence.md после выполнения;
-подготовленный workflow не является результатом исполнения.
+Локальные full gates, actual9CI/Docs/audit и cleanup подтверждены в evidence.md;
+подготовленный workflow не является результатом исполнения. Все P3 уточнения
+применены; полные данные и исходный runtime сохранены.
