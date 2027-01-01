@@ -12,7 +12,8 @@ fix-consumer-notification-consistency, текущий consumer/FETCH_PENDING, с
 perf.py и benchmark_batch.py. Независимые discovery reviews подтвердили:
 FETCH_PENDING загружает весь JSONB payload в list[Notify], затем authoritative
 claim снова читает полное сообщение. Старые performance scripts не измеряли
-нынешние RSS/first-claim. Runtime SQL ещё не изменён; решение зависит от A/B.
+нынешние RSS/first-claim. В исходном checkout runtime SQL не был изменён;
+решение зависело от A/B.
 
 `skip_specs: true`: внутренние scan hints не меняют existing contracts,
 performance SLA не добавляется. Порог принятия и границы метрик записаны в
@@ -88,8 +89,8 @@ median; raw содержит сильные выбросы, в том числе
 
 Оба полных raw JSON с SQL diagnostics/units/median/min/max сохраняются в
 `docs/benchmarks/startup-2027-01-01-{primary,confirmation}.json`; фактические
-таблицы и воспроизведение — в `docs/performance.md`. Полные local проверки
-записаны ниже; remote CI пока pending.
+таблицы и воспроизведение — в `docs/performance.md`. Фактически завершённые
+local проверки и remote CI записаны в следующих разделах.
 
 ## Runtime и targeted regressions
 
@@ -183,10 +184,29 @@ sdist `4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb`.
 Все восемь tasks выполнены фактически. `skip_specs: true`, delta specs нет,
 main specs/runtime кроме одной projection, DDL, manifest/lock, версия,
 публичный API, матрица CI, LICENSE/credits и publisher сохранены.
-Archive/docs closeout не меняет source/tests/scripts/performance docs; его
-финальный CI проверяется после push отдельно и не объявляется заранее успешным.
+Archive/docs closeout не меняет source/tests/scripts/performance docs.
 
 `openspec archive measure-large-queue-startup --yes` выполнен штатно:
 Task status Complete, archive2027-01-01, delta specs отсутствуют. После переноса
 strict validation19/0, docs links/MkDocs strict и diff check exit0. Closeout
 содержит только openspec/ artifacts, actual evidence/config/roadmap.
+
+## CI документационного closeout
+
+Подписанный closeout
+[`5b70f9c0700cdfc88134a4ac71def8ffc199eb36`](https://github.com/wa-pis/iddqueue/commit/5b70f9c0700cdfc88134a4ac71def8ffc199eb36)
+отправлен обычным push main. Независимая проверка после его завершения:
+
+| Actual run exact 5b70f9c0/main | Результат |
+| --- | --- |
+| [Tests53126175735](https://github.com/wa-pis/iddqueue/actions/runs/53126175735) |completed/success9/9|
+| [Documentation53126175785](https://github.com/wa-pis/iddqueue/actions/runs/53126175785) |build/deploy success|
+| [Manual audit53126188741](https://github.com/wa-pis/iddqueue/actions/runs/53126188741) |54locked+2tools,0/0 findings|
+
+Все девять полных logs подтвердили прежние270/274tests,32consumer cases,
+TERM/HUP без skips, matching backup tools14/18/19 и6tables, clean exactSHA,
+27wheel profiles и source hashes, идентичные feature commit. Отдельный final
+repo check подтвердил GitHub signatures и чистый main/origin/main; собственный
+PGDATA отсутствует. Финальный read-only docs review нашёл только неоднозначную
+раннюю строку CI pending: она исправлена в этом уточнении, других findings нет.
+Его собственный CI проверяется после push, без предварительной отметки success.
