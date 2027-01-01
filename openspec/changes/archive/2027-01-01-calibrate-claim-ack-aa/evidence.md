@@ -110,4 +110,43 @@ benchmark дала максимум0.317ms на first-next→1000ACK и11.288ms 
 не менялся. Private aa-clock-continuity.json сохраняет фактические разности.
 
 Fresh fetch подтвердил HEAD=origin/main258854de перед feature commit.
-Actual CI и guarded cleanup ещё не выполнены.
+## Feature commit, cleanup и публикация
+
+[Signed feature5cf7b46](https://github.com/wa-pis/iddqueue/commit/5cf7b4667d02896b510dbdb28ce96afb0c1d8a2a)
+normal push main, без force. Actual
+[Tests53188100997](https://github.com/wa-pis/iddqueue/actions/runs/53188100997)
+completed success9/9;
+[Docs53188101002](https://github.com/wa-pis/iddqueue/actions/runs/53188101002)
+build/deploy и
+[manualaudit53188130383](https://github.com/wa-pis/iddqueue/actions/runs/53188130383)
+success exact SHA/main.
+
+Скачаны и проверены все9полных job logs: exact SHA/clean/runtime375на310,
+379наостальных,76AA/29oldbenchmark/32consumer/native2 без skips,
+backup smoke1/matching container tools14/18/19/six tables,27clean wheel
+profiles/importCLI/metadata и15ef…0074/39ea…5eee hashes. Docs build/deploy
+и native audit54+2/0vulns/0adverse statuses подтверждены логами.
+Private feature-ci-ci-report.json overall success, SHA256
+`9123e941cba748480246a4c8597cf2c260027d6e23c43a0b9c0fd035822c5832`.
+
+После всех локальных проверок guarded cleanup прошёл без исправлений helper:
+fresh path/task/owner/token/PG19/port55454,0otherclients,0backupDB,
+0startup/aa schemas,0owned orphans. Проверены exact postmaster argv/descendants;
+fast stop, PIDs/socket/lock отсутствуют, TCP порт доступен для bind.
+Удалён только собственный PGDATA19; logs/raw/venvs/artifacts сохранены.
+
+Read-only GitHub/PyPI/tag verification passed: latest stable0.14.0,
+peeled tag `ab5ed155d861f258390f5d63b4cda07cdbac25dd`, GitHub asset digests и
+PyPI hashes совпали с опубликованными. Новый release/tag/upload не создавался.
+Actual feature CI выполнен до архивного закрытия; каждый последующий main SHA
+также требует собственный Tests/Docs/audit перед итоговым ответом.
+
+## Архивный closeout
+
+После actual feature CI и cleanup все8tasks complete, artifacts done/skipped,
+specs existingOutputPaths=[]; sync main specs не требовался.
+`openspec archive calibrate-claim-ack-aa --yes` штатно создал этот архив.
+После переноса strict19/0, diff check, scripts/check_docs.py и MkDocs strict
+passed; archive links и context/roadmap актуализированы. Closeout ограничен
+OpenSpec. Финальная проверка его exact SHA/actual9CI/Docs/audit и clean
+HEAD=origin/main выполняется перед итоговым ответом без новой публикации.

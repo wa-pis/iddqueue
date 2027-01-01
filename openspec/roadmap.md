@@ -7,10 +7,10 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущий шаг — A/A-калибровка claim/ACK, завершение проверок
+### Завершённый шаг — A/A-калибровка claim/ACK
 
-**P2, измерения выполнены:**
-[calibrate-claim-ack-aa](changes/calibrate-claim-ack-aa/proposal.md).
+**P2, ограниченная проверка завершена:**
+[calibrate-claim-ack-aa](changes/archive/2027-01-01-calibrate-claim-ack-aa/proposal.md).
 Выполнены144 primary и72 diagnostic children на fresh dedicated PG19,
 168measured/48excluded warmups. Независимые пересчёты совпали; все traces,
 settings/state/source hashes проверены. A/B499:raw−2.09%/+5.97%,
@@ -23,7 +23,14 @@ Runtime/deps/DDL/API не меняются;76unit regressions passed315/310.
 Стоимость сопровождения средняя для opt-in tooling и детерминированных tests;
 performance CI gate и production tuning не вводятся. Новые серии нужны только
 для нового узкого вопроса, не для поиска удобного результата.
-Полные gates/actual CI и закрытие ещё в работе; нового релиза нет.
+Local315/PG19 exact/full379tests,310/PG19 exact/full375tests, оба полных gates,
+6wheel profiles и audit54+2 passed. Signed feature5cf7b46 отправлен main;
+actualTests53188100997 —9/9success, Docs53188101002 build/deploy и
+manualaudit53188130383 success. Все9полных logs/exactSHA/clean/runtime,
+76AA+29старыхbenchmark+32consumer+native2 без skips, matching backup tools
+и27wheel profiles проверены. Own PG удалён с fresh guard0clients/backupDB/
+schemas/orphans; logs/raw/artifacts сохранены. Published0.14.0/tag/assets/PyPI
+неизменны, нового релиза нет. Main-spec deltas отсутствуют.
 
 ### Завершённый шаг — контроль снижения claim/ACK
 

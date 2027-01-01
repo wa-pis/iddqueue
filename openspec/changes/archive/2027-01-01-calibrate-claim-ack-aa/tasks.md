@@ -11,9 +11,9 @@
 ## 3. Проверки и завершение
 
 - [x] 3.1 Выполнить штатные exact checks и полные release gates на Python315/310 с PG19, audit54+2, docs/LICENSE/build/чистые wheel profiles/OpenSpec; сохранить результаты и неизменность runtime/deps/старых scripts/raw.
-- [ ] 3.2 Создать отдельный signed feature commit и normal push main; дождаться actual9/9 Tests, Docs build/deploy и audit exact SHA, проверить полные логи и сохранить ссылки.
-- [ ] 3.3 Guarded cleanup собственного PG с proof0clients/backupDB/schemas/orphans; сохранить logs/raw/artifacts и проверить published0.14.0 без публикации.
-- [ ] 3.4 Подготовить фактический архивный closeout: обновить context/roadmap/evidence по feature CI и cleanup, проверить done/skipped artifacts и отсутствие main-spec deltas; strict validation и diff check проходят.
+- [x] 3.2 Создать отдельный signed feature commit и normal push main; дождаться actual9/9 Tests, Docs build/deploy и audit exact SHA, проверить полные логи и сохранить ссылки.
+- [x] 3.3 Guarded cleanup собственного PG с proof0clients/backupDB/schemas/orphans; сохранить logs/raw/artifacts и проверить published0.14.0 без публикации.
+- [x] 3.4 Подготовить фактический архивный closeout: обновить context/roadmap/evidence по feature CI и cleanup, проверить done/skipped artifacts и отсутствие main-spec deltas; strict validation и diff check проходят.
 
 После выполненных задач change архивируется; closeout отправляется в main.
 Его actual9/9 CI, Docs и audit проверяются отдельно до итогового ответа,
