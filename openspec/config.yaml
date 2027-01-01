@@ -27,6 +27,9 @@ context: |
   Надёжность после 0.14.0: исправлен listener-only reconnect gap, feature a20f765; local Python3.15/PG19 266 tests и3.10/PG19 262 tests, оба полных gates/6 wheel profiles и audit54+2 passed.
   Tests52911763451 9/9, Docs52911763500 build/deploy и audit52911817845 success; exact SHA/clean/runtime/counts/metadataCLI/новые source hashes проверены. Consumer consistency main spec synced, change rescan-queue-after-listener-reconnect архивирован2026-12-31.
   Собственный PG удалён с fresh guard; API/SQL/lock/matrix сохранены. Исправление Unreleased; publisher и published0.14.0/tag/assets неизменны, нового релиза нет.
+  Native worker lifecycle: feature b4c07e5; local Python3.15/PG19 268 tests и3.10/PG19 264 tests, оба full gates/6 wheel profiles и audit54+2 passed. Шесть targeted repeats green; negative control ResultMissing выявлен.
+  Tests53113963310 9/9, Docs53113963320 build/deploy и audit53113998317 success; оба TERM/HUP tests без skips во всех jobs, exact SHA/clean/runtime/counts/metadataCLI/source hashes проверены. Change guard-native-worker-lifecycle архивирован2027-01-01, skip_specs=true, main specs/runtime/API/SQL/lock/matrix сохранены; main-spec deltas отсутствуют.
+  Own PG удалён с fresh guard, orphan workers нет. Publisher и published0.14.0/tag/assets неизменны; нового релиза нет.
   Project maintenance practices completed, project-maintenance main spec synced; change archived 2026-10-04. uv migration completed; uv.lock, native uv_build and locked CI/release gate; change archived 2026-10-04.
   User authorized recording all discussed features in OpenSpec on 2026-10-02.
 rules:

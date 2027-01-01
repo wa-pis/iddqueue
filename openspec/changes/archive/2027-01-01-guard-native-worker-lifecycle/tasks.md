@@ -12,8 +12,8 @@
 ## 3. Полная приёмка и main
 
 - [x] 3.1 На новом own PG19 выполнить exact locked AGENTS Ruff/pytest/lock и full release gates обоих Python, build/license/SQL/6 clean wheel profiles/recipes/docs, native audit54+2; записать actual commands/counts/times/hashes.
-- [ ] 3.2 Создать отдельный signed feature commit и normal push main; дождаться exact SHA Tests9/9/Docs/audit success и проверить все полные CI logs, runtime/counts/metadataCLI/source hashes.
-- [ ] 3.3 Записать actual evidence, после fresh owned guard удалить только свой PGDATA и проверить отсутствие orphan workers; подготовить roadmap/config/tasks и все artifacts к архивированию без spec deltas, проверить docs/OpenSpec/неизменность published version/assets.
+- [x] 3.2 Создать отдельный signed feature commit и normal push main; дождаться exact SHA Tests9/9/Docs/audit success и проверить все полные CI logs, runtime/counts/metadataCLI/source hashes.
+- [x] 3.3 Записать actual evidence, после fresh owned guard удалить только свой PGDATA и проверить отсутствие orphan workers; подготовить roadmap/config/tasks и все artifacts к архивированию без spec deltas, проверить docs/OpenSpec/неизменность published version/assets.
 
 После выполненных задач change архивируется отдельным signed docs closeout
 commit и отправляется обычным push в main. Его actual CI проверяется после

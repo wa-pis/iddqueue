@@ -1,4 +1,4 @@
-# Native worker lifecycle — проверка 2026-12-31
+# Native worker lifecycle — проверка 2027-01-01
 
 ## Исходное состояние
 
@@ -107,7 +107,9 @@ scopes. Native warnings сохранены; ignores нет.
 initial/final tracked snapshots и lock SHA, а также одинаковые SHA256 всех
 трёх test files до/после проверок, включая новые untracked files. Copies
 artifacts315/310 побайтово совпадают. Fresh post-all guard: 0 других клиентов;
-собственный PostgreSQL пока оставлен для контролируемого cleanup.
+после отдельного fresh guard собственный PostgreSQL остановлен. PID/TCP/
+Unix socket/lock отсутствуют, удалён только own PGDATA; logs/venvs/artifacts
+сохранены. Отдельная проверка не нашла процессов этого taskroot.
 
 | Source artifact | SHA256 |
 | --- | --- |
@@ -121,6 +123,35 @@ GitHub/PyPI JSON и remote peeled tag отдельно подтвердили pu
 
 ## Remote CI и завершение
 
-Exact-SHA feature CI ещё не выполнен; фактические результаты будут записаны
-после push. Очередь или подготовленный workflow не считаются success.
+Signed feature [`b4c07e5`](https://github.com/wa-pis/iddqueue/commit/b4c07e5a21ac89730bb5fc005c30b4c9f6269d23)
+отправлен обычным push в main. Фактические completed/success runs:
+
+- [Tests53113963310](https://github.com/wa-pis/iddqueue/actions/runs/53113963310): 9/9 jobs.
+- [Documentation53113963320](https://github.com/wa-pis/iddqueue/actions/runs/53113963320): build/deploy.
+- [Audit53113998317](https://github.com/wa-pis/iddqueue/actions/runs/53113998317): один manual dispatch, 54+2, vulnerabilities/adverse statuses 0/0.
+
+Независимо проверены полные логи всех девяти jobs: exact feature SHA,
+main/clean tree, actual runtime versions, counts ниже, три installed profiles
+с metadata/CLI0.14.0 и оба source hashes совпадают с local. В каждом job явно
+проверен test_worker_lifecycle.py с двумя прошедшими tests без skips.
+Docs deploy соответствует тому же SHA. `feature-ci-report.json` сохраняет
+machine-readable подтверждения в taskroot.
+
+| Python | PostgreSQL | Tests | Job |
+| --- | --- | --- | --- |
+| 3.10 | 14 | 264 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895264) |
+| 3.10 | 18 | 264 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895222) |
+| 3.10 | 19 | 264 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895272) |
+| 3.13 | 14 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895249) |
+| 3.13 | 18 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895197) |
+| 3.14 | 14 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895291) |
+| 3.14 | 18 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473894991) |
+| 3.15 | 14 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895235) |
+| 3.15 | 19 | 268 passed | [success](https://github.com/wa-pis/iddqueue/actions/runs/53113963310/job/164473895418) |
+
+API/runtime/SQL/dependencies/lock/version/LICENSE/publisher/матрица сохранены;
+main specs не менялись, новых deltas нет. Own PGDATA удалён после fresh guard,
+TCP/socket/lock/PID отсутствуют; отдельная проверка не нашла процессов taskroot.
+Docs closeout сохраняет actual feature CI и архив. Его собственный CI проверяется
+после push и сообщается в итоговом ответе; будущий run не объявляется success.
 Новый tag, GitHub Release, PyPI upload и publisher dispatch не выполняются.

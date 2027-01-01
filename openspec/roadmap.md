@@ -7,16 +7,23 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущее изменение — native worker lifecycle
+### Завершённый шаг — native worker lifecycle
 
-**P2:** [guard-native-worker-lifecycle](changes/guard-native-worker-lifecycle/proposal.md).
-В работе два небольших subprocess tests для уже принятого поведения
+**P2:** [guard-native-worker-lifecycle](changes/archive/2027-01-01-guard-native-worker-lifecycle/proposal.md).
+Добавлены два небольших subprocess tests для уже принятого поведения
 SIGTERM/SIGHUP. Это закрепление прежнего native lifecycle, а не исправление
 подтверждённого runtime-дефекта; `skip_specs: true`, новые main-spec требования
 не нужны. Реализация и локальная приёмка завершены: шесть повторных targeted
 runs, содержательный negative control, exact/full gates Python3.15/PG19
 268 tests и3.10/PG19 264 tests, шесть clean wheel profiles и audit54+2 без
-findings. Отправка feature и фактическая проверка всей CI matrix ещё впереди.
+findings. Signed feature
+[b4c07e5](https://github.com/wa-pis/iddqueue/commit/b4c07e5a21ac89730bb5fc005c30b4c9f6269d23)
+отправлен в main: [Tests53113963310](https://github.com/wa-pis/iddqueue/actions/runs/53113963310)
+9/9, [Docs53113963320](https://github.com/wa-pis/iddqueue/actions/runs/53113963320)
+build/deploy и [audit53113998317](https://github.com/wa-pis/iddqueue/actions/runs/53113998317)
+54+2 success. Оба lifecycle tests без skips выполнены во всех девяти jobs;
+полные logs/SHA/runtime/counts/metadataCLI/source hashes проверены. Own PG
+удалён с fresh guard, orphan workers нет. Change архивирован2027-01-01; новый релиз не опубликован.
 
 Критерий пользы: committed started marker доказывает начало активной задачи;
 после сигнала advisory gate открывается только при shutdown marker старого
