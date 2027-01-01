@@ -5,6 +5,10 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
+### Added
+
+- Add opt-in A/A and fresh A/B claim/ACK controls, with separate WAL/I/O diagnostics and a fixed observed-noise criterion. Preserve all samples and distinguish measurement variability from a confirmed runtime regression. See the [protocol and results](docs/performance.md#claim-and-ack-aa-controls).
+
 ### Changed
 
 - Scan pending consumer work as UUID-only hints and read the complete current message when claiming it. This reduces startup memory and first-claim latency on measured large queues without changing queue storage or returned messages. See the [reproducible A/B results and limitations](docs/performance.md), including slower subsequent claim/ACK rates in the largest case.

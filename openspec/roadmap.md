@@ -7,6 +7,24 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
+### Текущий шаг — A/A-калибровка claim/ACK, завершение проверок
+
+**P2, измерения выполнены:**
+[calibrate-claim-ack-aa](changes/calibrate-claim-ack-aa/proposal.md).
+Выполнены144 primary и72 diagnostic children на fresh dedicated PG19,
+168measured/48excluded warmups. Независимые пересчёты совпали; все traces,
+settings/state/source hashes проверены. A/B499:raw−2.09%/+5.97%,
+warm−3.76%/−23.59%. Только warm confirmation отдельно выходит за свой A/A
+envelope; критерий обоих повторов не выполнен. A/A показывает широкий
+разброс одинаковой projection и variable WAL latency при одинаковом WAL work,
+но количественная причина исторических5–11% остаётся неустановленной.
+Все raw/ranges/secondary windows — в [performance docs](../docs/performance.md#claim-and-ack-aa-controls).
+Runtime/deps/DDL/API не меняются;76unit regressions passed315/310.
+Стоимость сопровождения средняя для opt-in tooling и детерминированных tests;
+performance CI gate и production tuning не вводятся. Новые серии нужны только
+для нового узкого вопроса, не для поиска удобного результата.
+Полные gates/actual CI и закрытие ещё в работе; нового релиза нет.
+
 ### Завершённый шаг — контроль снижения claim/ACK
 
 **P2, ограниченный контроль выполнен:**

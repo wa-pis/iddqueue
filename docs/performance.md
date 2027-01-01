@@ -427,3 +427,148 @@ for intrusive phase counters. The timing diagnostic additionally used the
 session-only setting
 `PGOPTIONS='-c track_io_timing=on -c track_wal_io_timing=on'`. Re-running any of
 these commands still requires the wholly disposable instance and guards above.
+
+## A/A calibration of claim and ACK {#claim-and-ack-aa-controls}
+
+This follow-up compares contemporaneous UUID/UUID (`aa-id`), full/full
+(`aa-full`) and full/UUID (`ab`). Arm labels are separate from the actual SQL
+projection: A/B means full/id only for `ab`; reversing execution never changes
+the B/A orientation. It calibrates variability of the same path, including
+WAL/I/O, ordering and background activity. It does not isolate WAL as the only
+source of noise or derive a causal UUID effect by subtracting WAL time.
+
+The protocol was recorded before measurement. Each fresh child follows a new
+seed of 10,000 rows with a 16,384-byte body, scans the complete queue, records its order and
+performs 1,000 real claims and ACKs. `raw` starts after dirty seed; `warm` uses
+a completed parent CHECKPOINT and warms the next 999 payloads after the first
+ACK. Both retain durable commits and warm OS caches. This is not a cold-start
+or whole-worker benchmark.
+
+Matching recorded traces are an experimental comparability check, not a FIFO
+delivery guarantee; the scan has no ORDER BY contract.
+
+Each primary run has five measured blocks per condition. Every block contains
+all three comparison pairs, with adjacent arms; comparison positions rotate.
+The confirmation changes condition order, rotation and the first arm. Each
+comparison/condition also has one excluded warmup pair. The two primary runs
+therefore contain 144 children, including 24 warmups. Two separate diagnostics
+have two blocks and warmups, totalling 72 children, including 24 warmups.
+The complete fixed protocol has 216 children: 168 measured and 48 warmups.
+The analysis unit is a pair/run, not 216 independent observations.
+
+The primary endpoint is the following block of 499 claim/ACK operations.
+The next 500 and total first-next-to-1,000th-ACK remain separate secondary
+windows. For each run, condition and window, let `r = rate_B / rate_A`,
+`L = median(log(r_ab))`, and `N` be the largest absolute log ratio of either
+A/A comparison. A projection difference exceeds the **observed** A/A spread
+only if `abs(L) > N`, `abs(expm1(L)) >= 0.05` and the sign agrees in both
+primary runs. The finite envelope is not a confidence interval, significance
+test or population bound. Not meeting the criterion does not prove equivalence.
+All paired values/ranges and the separate ratio of medians are retained.
+
+Primary sessions keep both timing flags off and reuse the unchanged
+claim/ACK child, without intermediate snapshots or `ps` subprocesses. HWM probes
+using `resource.getrusage` remain the same. Separate
+diagnostic sessions turn timing on and record wall, generated WAL/FPI,
+WAL-object write time and relation read/write/extend independently. Flush
+windows are wider than statement timers and include observation overhead;
+these counters cannot be added or subtracted as a causal decomposition.
+See [PG19 statistics](https://www.postgresql.org/docs/19/monitoring-stats.html).
+The recorded WAL sync method must be used to interpret synchronization cost;
+with `open_datasync` it is included in write time. See
+[PG19 WAL settings](https://www.postgresql.org/docs/19/runtime-config-wal.html#GUC-WAL-SYNC-METHOD).
+
+### Reproducing the A/A protocol
+
+Use a completely disposable PG19 instance with `functest.witness`, the
+explicit dedicated opt-in above, the required statistics/checkpoint privileges
+and no other clients. Keep fsync, full_page_writes and synchronous_commit on.
+Use new output paths; existing files are refused. No statistics reset or
+server-wide timing configuration is needed.
+
+```sh
+uv run --locked --extra binary python scripts/benchmark_claim_ack_aa.py --output /tmp/aa-primary.json
+uv run --locked --extra binary python scripts/benchmark_claim_ack_aa.py --output /tmp/aa-confirmation.json --reverse-order
+PGOPTIONS='-c track_io_timing=on -c track_wal_io_timing=on' \
+  uv run --locked --extra binary python scripts/benchmark_claim_ack_aa.py --output /tmp/aa-diagnostics.json --diagnostics
+PGOPTIONS='-c track_io_timing=on -c track_wal_io_timing=on' \
+  uv run --locked --extra binary python scripts/benchmark_claim_ack_aa.py --output /tmp/aa-diagnostics-confirmation.json --diagnostics --reverse-order
+uv run --locked --extra binary python scripts/benchmark_claim_ack_aa.py \
+  --calibrate /tmp/aa-primary.json /tmp/aa-confirmation.json --output /tmp/aa-calibration.json
+```
+
+`--smoke --pairs 1` is a bounded preflight using 1,000 small rows, not acceptance
+data. `--calibrate` is offline and revalidates the full primary protocol,
+settings, source hashes and traces before recomputing its criterion. Diagnostic
+raw reports retain per-pair profiles and original snapshots. Their per-backend
+deltas use the same PID and object/context row identities, reject resets and
+keep relation and WAL objects separate; they are descriptive observations.
+
+### Recorded A/A results, 2027-01-01
+
+All 216 full-size children completed. Independent recomputation verified the
+schedule, actual projections, source hashes, settings, phase timestamps,
+identical recorded scan/claim order and 1,000 done/9,000 queued rows after
+every sample. The host used Python 3.15.3/PostgreSQL 19.0, shared_buffers 128MB,
+wal_buffers 4MB, max_wal_size 1GB and `wal_sync_method=open_datasync`, with all
+durability settings on. The 72 additional small preflight children are separate
+from these acceptance data.
+
+The following values are **median paired percent [minimum, maximum]** for the
+primary block499, five measured pairs per cell. Positive means B is faster.
+Only A/B compares different projections; both A/A cells compare identical SQL.
+
+| Condition / run | A/B, UUID/full | A/A-id, UUID/UUID | A/A-full, full/full |
+| --- | ---: | ---: | ---: |
+| raw / primary | −2.09 [−6.13, +5.51] | +2.78 [−33.34, +26.57] | −4.03 [−38.07, +8.12] |
+| raw / confirmation | +5.97 [−4.94, +76.51] | +7.19 [−1.17, +69.81] | −0.23 [−5.60, +7.57] |
+| warm / primary | −3.76 [−9.96, +4.34] | −4.14 [−31.02, +0.36] | −2.14 [−18.84, +20.79] |
+| warm / confirmation | −23.59 [−63.11, +3.13] | −0.54 [−12.31, +6.05] | +0.18 [−16.67, +2.44] |
+
+The predeclared two-run criterion is **not met** for either condition. Raw
+changes sign. Warm confirmation individually exceeds its observed A/A envelope
+and the 5% threshold; warm primary does neither. That −23.59% observation is
+retained, not dismissed as automatically explained by A/A. The data do not
+resolve a repeatable UUID penalty, prove equivalence or quantitatively explain
+the historical 5–11% figures. No runtime correction follows from this control.
+
+Secondary windows, median paired rate changes (%), remain separate:
+
+| Condition | block500 primary / confirmation | total1000 primary / confirmation |
+| --- | ---: | ---: |
+| raw | −1.55 / +2.85 | +25.48 / +33.25 |
+| warm | +0.52 / +1.33 | +21.08 / −0.81 |
+
+The diagnostic A/A data directly show variable WAL latency without changing
+projection. Two illustrative equal-work pairs from diagnostics-confirmation
+are below. WAL time and work sum the distinct consume and ACK backends;
+relation writes are zero for both arms in these windows. These intrusive
+timings do not replace the primary criterion.
+
+| Same-projection pair | wall A / B (ms) | WAL write A / B (ms) | generated WAL A = B | FPI A = B |
+| --- | ---: | ---: | ---: | ---: |
+| warm, full/full, block0, 499 | 566.745 / 356.517 | 233.872 / 32.183 | 18,098,624 bytes | 1,052 |
+| raw, full/full, block1, 500 | 657.886 / 998.926 | 230.264 / 472.536 | 9,539,564 bytes | 0 |
+
+Other A/A pairs also change WAL volume/FPI, so not every latency difference is
+fixed-work noise. All 32 measured A/A pair/window observations are retained,
+including counterexamples. These records establish WAL latency variability
+without a projection change; they do not assign a causal fraction of wall time
+or identify the cause of the old rate difference. Scheduler, background I/O,
+checkpoint state and observation overhead remain limitations.
+
+The lossless archives preserve all samples, warmups and outliers:
+
+- [Primary A/A and A/B](benchmarks/claim-ack-aa-2027-01-01-primary.json.gz)
+- [Counterbalanced confirmation](benchmarks/claim-ack-aa-2027-01-01-confirmation.json.gz)
+- [Timing diagnostics](benchmarks/claim-ack-aa-2027-01-01-diagnostics.json.gz)
+- [Counterbalanced timing diagnostics](benchmarks/claim-ack-aa-2027-01-01-diagnostics-confirmation.json.gz)
+
+The [independent summary and manifest](benchmarks/claim-ack-aa-2027-01-01-summary.json)
+contains every paired value/range, ratio of medians, observed log envelope,
+criterion and diagnostic pair. Its `artifacts` record raw/compressed SHA256:
+decompress with `gzip -dc FILE.json.gz` and hash those bytes to verify the raw.
+32,211,757 raw bytes are preserved in 1,945,127 gzip bytes (`mtime=0`); the plain
+summary is 1,321,673 bytes. Previous scripts, raw datasets and documented results
+remain unchanged. This bounded study introduces no performance CI gate or
+dependency; its regression tests check protocol correctness rather than rates.
