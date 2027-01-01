@@ -29,6 +29,12 @@ local `pg_dump`/`pg_restore` on `PATH` must match the server major. It fails on
 missing prerequisites rather than skipping coverage. Use these test credentials
 only with the disposable instance.
 
+The opt-in [startup scan benchmark](docs/performance.md) uses the same explicit
+connection variables, dedicated-instance opt-in and witness. It creates its own
+marked schema and requires schema creation privileges, Linux or macOS, Python's
+`resource` module and `ps` on `PATH`. Run it separately from tests/release checks;
+its measurements and timing thresholds are not CI requirements.
+
 ```sh
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs iddqueue init
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs python tests/pypsql < tests/func/schema.sql

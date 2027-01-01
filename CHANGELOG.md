@@ -5,6 +5,10 @@ remain preserved with upstream credits. Unreleased entries are not publication.
 
 ## Unreleased
 
+### Changed
+
+- Scan pending consumer work as UUID-only hints and read the complete current message when claiming it. This reduces startup memory and first-claim latency on measured large queues without changing queue storage or returned messages. See the [reproducible A/B results and limitations](docs/performance.md), including slower subsequent claim/ACK rates in the largest case.
+
 ### Fixed
 
 - Scan the durable queue after reconnecting an enqueue listener, so messages published during the disconnect can be claimed without another notification or a random recovery scan. Preserve the separate active processing session and its locks.

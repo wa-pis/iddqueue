@@ -739,7 +739,7 @@ QUERIES = QueryManager(
         ),  # noqa
         FETCH_PENDING=dedent(
             """\
-        SELECT message::text
+        SELECT jsonb_build_object('message_id', message_id)::text
             FROM {schema}.{tablename}
             WHERE state IN ('queued', 'consumed')
             AND queue_name = %s;

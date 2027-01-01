@@ -20,6 +20,12 @@ Transactional enqueue uses the caller's Psycopg connection; it makes the task an
 
 No current IDDQueue throughput or latency advantage over other brokers has been established. Historical dramatiq-pg laptop figures are not benchmarks of this Psycopg 3 implementation. Measure your own payload sizes, actor duration, concurrency, database topology and retention policy before sizing deployment.
 
+The opt-in [startup scan benchmark](performance.md) compares full-message and
+ID-only hints using fresh consumer processes, process RSS and real claim/ACK
+operations. Two recorded runs support UUID-only scans in Unreleased, with the
+observed subsequent claim/ACK slowdown documented alongside the startup gains.
+It measures the first consumer claim, not actor startup or overall worker throughput.
+
 The inherited [perf.py](https://github.com/wa-pis/iddqueue/blob/main/tests/perf.py) and [perfagg.py](https://github.com/wa-pis/iddqueue/blob/main/tests/perfagg.py) scripts are exploratory tools, outside the current acceptance suite. They are not a validated performance guarantee or a required development check; review their setup before running them on a separate test database.
 
 0.13.0 also provides explicit awaitable transactional publication on Psycopg AsyncConnection. See [async recipes](recipes.md#async-transactional-publishing).

@@ -1,5 +1,5 @@
 import json
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import psycopg
 import pytest
@@ -39,6 +39,89 @@ def hint(message, full=True):
 
 def task(queue="jobs"):
     return Message(queue, "unused", (), {"value": "old"}, {})
+
+
+@pytest.mark.parametrize("queue", ["jobs", "jobs.DQ"])
+def test_actual_pending_scan_is_minimal_and_isolated(area, queue):
+    broker, _ = area
+    schema, prefix = broker.queries.schema, "scan_"
+    with psycopg.connect("", autocommit=True) as conn:
+        conn.execute(generate_init_sql(schema, prefix))
+    scoped = PostgresBroker(schema=schema, prefix=prefix, results=False, middleware=[])
+    owner = scoped.consume(queue, timeout=10)
+    reader = scoped.consume(queue, prefetch=10, timeout=10)
+    try:
+        delay = 60000 if queue.endswith(".DQ") else None
+        queued = scoped.enqueue(task().copy(message_id=str(uuid4()).upper(),
+                                            kwargs={"value": "ж" * 10000}), delay=delay)
+        abandoned = scoped.enqueue(task().copy(args=("abandoned",)), delay=delay)
+        assert owner.consume_one(abandoned).message_id == abandoned.message_id
+        owner.close()
+        # Identical ID in another prefix and a different queue must stay outside the scan.
+        broker.enqueue(queued.copy(kwargs={"value": "other namespace"}))
+        scoped.enqueue(task("other"))
+
+        pending = reader.fetch_pending_notifies()
+
+        assert len(pending) == 2
+        payloads = [json.loads(notify.payload) for notify in pending]
+        assert all(set(payload) == {"message_id"} for payload in payloads)
+        assert {payload["message_id"] for payload in payloads} == {
+            str(UUID(message.message_id))
+            for message in (queued, abandoned)
+        }
+        assert all(n.pid == 0 and n.channel == scoped.queries.channel(queue, "enqueue") for n in pending)
+        reader.notifies = pending
+        claimed = [next(reader), next(reader)]
+        assert {message.message_id for message in claimed} == {queued.message_id, abandoned.message_id}
+        expected = {message.message_id: message for message in (queued, abandoned)}
+        for message in claimed:
+            assert message.args == expected[message.message_id].args
+            assert message.kwargs == expected[message.message_id].kwargs
+            assert message.options == expected[message.message_id].options
+            reader.ack(message)
+        reader.purge_locks()
+    finally:
+        owner.close()
+        reader.close()
+        scoped.close()
+
+
+def test_actual_pending_scan_claims_updated_payload(area):
+    broker, consumer = area
+    c = consumer()
+    old = broker.enqueue(task().copy(args=("old",)))
+    c.notifies = c.fetch_pending_notifies()
+    updated = old.copy(actor_name="updated", args=("new",), kwargs={"value": "ж" * 10000},
+                       options={"retries": 2, "custom": {"fresh": True}})
+    broker.enqueue(updated)
+
+    claimed = next(c)
+
+    assert claimed.message_id == updated.message_id and claimed.actor_name == updated.actor_name
+    assert claimed.args == updated.args and claimed.kwargs == updated.kwargs
+    assert claimed.options == updated.options
+
+
+@pytest.mark.parametrize("deleted", [False, True])
+def test_actual_pending_scan_skips_invalidated_rows(area, deleted):
+    broker, consumer = area
+    c = consumer()
+    obsolete, valid = broker.enqueue(task()), broker.enqueue(task())
+    pending = c.fetch_pending_notifies()
+    c.notifies = sorted(pending, key=lambda n: json.loads(n.payload)["message_id"] != obsolete.message_id)
+    if deleted:
+        with psycopg.connect("", autocommit=True) as conn:
+            conn.execute(sql.SQL("DELETE FROM {} WHERE message_id = %s").format(
+                sql.Identifier(broker.queries.schema, "queue")), (obsolete.message_id,))
+    else:
+        assert broker.cancel(obsolete.message_id)["status"] == "cancelled"
+
+    assert next(c).message_id == valid.message_id
+
+    with psycopg.connect("", autocommit=True) as observer:
+        assert observer.execute("SELECT pg_try_advisory_lock(%s)",
+                                (message_lock(obsolete, schema=broker.queries.schema),)).fetchone()[0]
 
 
 @pytest.mark.parametrize("queue", ["jobs", "jobs.DQ"])

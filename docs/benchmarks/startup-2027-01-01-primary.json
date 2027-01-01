@@ -1,0 +1,2479 @@
+{
+  "cases": [
+    {
+      "rows": 1000,
+      "body_bytes": 256,
+      "samples": [
+        {
+          "pid": 33751,
+          "mode": "full",
+          "first_claim_ms": 10.267915989970788,
+          "peak_before": {
+            "raw": 48578560,
+            "unit": "bytes",
+            "mib": 46.328125
+          },
+          "peak_after_first": {
+            "raw": 49987584,
+            "unit": "bytes",
+            "mib": 47.671875
+          },
+          "current_after_first": {
+            "raw": 48848,
+            "unit": "KiB",
+            "mib": 47.703125
+          },
+          "peak_after_drain": {
+            "raw": 50249728,
+            "unit": "bytes",
+            "mib": 47.921875
+          },
+          "current_after_drain": {
+            "raw": 49072,
+            "unit": "KiB",
+            "mib": 47.921875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2999275410256814,
+          "subsequent_per_second": 1663.7351751477631,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 33758,
+          "mode": "id",
+          "first_claim_ms": 8.68879200424999,
+          "peak_before": {
+            "raw": 48103424,
+            "unit": "bytes",
+            "mib": 45.875
+          },
+          "peak_after_first": {
+            "raw": 48660480,
+            "unit": "bytes",
+            "mib": 46.40625
+          },
+          "current_after_first": {
+            "raw": 47552,
+            "unit": "KiB",
+            "mib": 46.4375
+          },
+          "peak_after_drain": {
+            "raw": 49102848,
+            "unit": "bytes",
+            "mib": 46.828125
+          },
+          "current_after_drain": {
+            "raw": 47952,
+            "unit": "KiB",
+            "mib": 46.828125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.27175400001578964,
+          "subsequent_per_second": 1836.219521961063,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 33765,
+          "mode": "full",
+          "first_claim_ms": 7.621333003044128,
+          "peak_before": {
+            "raw": 48463872,
+            "unit": "bytes",
+            "mib": 46.21875
+          },
+          "peak_after_first": {
+            "raw": 49840128,
+            "unit": "bytes",
+            "mib": 47.53125
+          },
+          "current_after_first": {
+            "raw": 48704,
+            "unit": "KiB",
+            "mib": 47.5625
+          },
+          "peak_after_drain": {
+            "raw": 50135040,
+            "unit": "bytes",
+            "mib": 47.8125
+          },
+          "current_after_drain": {
+            "raw": 48960,
+            "unit": "KiB",
+            "mib": 47.8125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.27045404200907797,
+          "subsequent_per_second": 1845.045451320157,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 33773,
+          "mode": "id",
+          "first_claim_ms": 7.3046670004259795,
+          "peak_before": {
+            "raw": 48365568,
+            "unit": "bytes",
+            "mib": 46.125
+          },
+          "peak_after_first": {
+            "raw": 48939008,
+            "unit": "bytes",
+            "mib": 46.671875
+          },
+          "current_after_first": {
+            "raw": 47824,
+            "unit": "KiB",
+            "mib": 46.703125
+          },
+          "peak_after_drain": {
+            "raw": 49315840,
+            "unit": "bytes",
+            "mib": 47.03125
+          },
+          "current_after_drain": {
+            "raw": 48160,
+            "unit": "KiB",
+            "mib": 47.03125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2677080410066992,
+          "subsequent_per_second": 1863.9709069759053,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 33781,
+          "mode": "id",
+          "first_claim_ms": 7.318916992517188,
+          "peak_before": {
+            "raw": 48513024,
+            "unit": "bytes",
+            "mib": 46.265625
+          },
+          "peak_after_first": {
+            "raw": 49070080,
+            "unit": "bytes",
+            "mib": 46.796875
+          },
+          "current_after_first": {
+            "raw": 47952,
+            "unit": "KiB",
+            "mib": 46.828125
+          },
+          "peak_after_drain": {
+            "raw": 49496064,
+            "unit": "bytes",
+            "mib": 47.203125
+          },
+          "current_after_drain": {
+            "raw": 48336,
+            "unit": "KiB",
+            "mib": 47.203125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2727531669952441,
+          "subsequent_per_second": 1829.4929642694153,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 33789,
+          "mode": "full",
+          "first_claim_ms": 7.916041009593755,
+          "peak_before": {
+            "raw": 48660480,
+            "unit": "bytes",
+            "mib": 46.40625
+          },
+          "peak_after_first": {
+            "raw": 50053120,
+            "unit": "bytes",
+            "mib": 47.734375
+          },
+          "current_after_first": {
+            "raw": 48912,
+            "unit": "KiB",
+            "mib": 47.765625
+          },
+          "peak_after_drain": {
+            "raw": 50348032,
+            "unit": "bytes",
+            "mib": 48.015625
+          },
+          "current_after_drain": {
+            "raw": 49168,
+            "unit": "KiB",
+            "mib": 48.015625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2726544170000125,
+          "subsequent_per_second": 1830.1555701552313,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 33796,
+          "mode": "full",
+          "first_claim_ms": 8.034917002078146,
+          "peak_before": {
+            "raw": 48431104,
+            "unit": "bytes",
+            "mib": 46.1875
+          },
+          "peak_after_first": {
+            "raw": 49790976,
+            "unit": "bytes",
+            "mib": 47.484375
+          },
+          "current_after_first": {
+            "raw": 48656,
+            "unit": "KiB",
+            "mib": 47.515625
+          },
+          "peak_after_drain": {
+            "raw": 50102272,
+            "unit": "bytes",
+            "mib": 47.78125
+          },
+          "current_after_drain": {
+            "raw": 48960,
+            "unit": "KiB",
+            "mib": 47.8125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2569405419926625,
+          "subsequent_per_second": 1942.0835502645202,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 33804,
+          "mode": "id",
+          "first_claim_ms": 8.02633399143815,
+          "peak_before": {
+            "raw": 48250880,
+            "unit": "bytes",
+            "mib": 46.015625
+          },
+          "peak_after_first": {
+            "raw": 48791552,
+            "unit": "bytes",
+            "mib": 46.53125
+          },
+          "current_after_first": {
+            "raw": 47680,
+            "unit": "KiB",
+            "mib": 46.5625
+          },
+          "peak_after_drain": {
+            "raw": 49250304,
+            "unit": "bytes",
+            "mib": 46.96875
+          },
+          "current_after_drain": {
+            "raw": 48096,
+            "unit": "KiB",
+            "mib": 46.96875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2721200000087265,
+          "subsequent_per_second": 1833.7498161987278,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 33817,
+          "mode": "id",
+          "first_claim_ms": 7.429041026625782,
+          "peak_before": {
+            "raw": 48594944,
+            "unit": "bytes",
+            "mib": 46.34375
+          },
+          "peak_after_first": {
+            "raw": 49217536,
+            "unit": "bytes",
+            "mib": 46.9375
+          },
+          "current_after_first": {
+            "raw": 48096,
+            "unit": "KiB",
+            "mib": 46.96875
+          },
+          "peak_after_drain": {
+            "raw": 49610752,
+            "unit": "bytes",
+            "mib": 47.3125
+          },
+          "current_after_drain": {
+            "raw": 48448,
+            "unit": "KiB",
+            "mib": 47.3125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2628527079941705,
+          "subsequent_per_second": 1898.401594595962,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 33824,
+          "mode": "full",
+          "first_claim_ms": 8.3042909973301,
+          "peak_before": {
+            "raw": 48218112,
+            "unit": "bytes",
+            "mib": 45.984375
+          },
+          "peak_after_first": {
+            "raw": 49577984,
+            "unit": "bytes",
+            "mib": 47.28125
+          },
+          "current_after_first": {
+            "raw": 48448,
+            "unit": "KiB",
+            "mib": 47.3125
+          },
+          "peak_after_drain": {
+            "raw": 49872896,
+            "unit": "bytes",
+            "mib": 47.5625
+          },
+          "current_after_drain": {
+            "raw": 48704,
+            "unit": "KiB",
+            "mib": 47.5625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26808541698846966,
+          "subsequent_per_second": 1861.3470497780263,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 33831,
+          "mode": "full",
+          "first_claim_ms": 9.339957992779091,
+          "peak_before": {
+            "raw": 48529408,
+            "unit": "bytes",
+            "mib": 46.28125
+          },
+          "peak_after_first": {
+            "raw": 49889280,
+            "unit": "bytes",
+            "mib": 47.578125
+          },
+          "current_after_first": {
+            "raw": 48752,
+            "unit": "KiB",
+            "mib": 47.609375
+          },
+          "peak_after_drain": {
+            "raw": 50184192,
+            "unit": "bytes",
+            "mib": 47.859375
+          },
+          "current_after_drain": {
+            "raw": 49008,
+            "unit": "KiB",
+            "mib": 47.859375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2703162920079194,
+          "subsequent_per_second": 1845.9856647685183,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        },
+        {
+          "pid": 33843,
+          "mode": "id",
+          "first_claim_ms": 7.543000014265999,
+          "peak_before": {
+            "raw": 48611328,
+            "unit": "bytes",
+            "mib": 46.359375
+          },
+          "peak_after_first": {
+            "raw": 49152000,
+            "unit": "bytes",
+            "mib": 46.875
+          },
+          "current_after_first": {
+            "raw": 48032,
+            "unit": "KiB",
+            "mib": 46.90625
+          },
+          "peak_after_drain": {
+            "raw": 49594368,
+            "unit": "bytes",
+            "mib": 47.296875
+          },
+          "current_after_drain": {
+            "raw": 48432,
+            "unit": "KiB",
+            "mib": 47.296875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2694729999930132,
+          "subsequent_per_second": 1851.7625142887705,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        }
+      ],
+      "data": {
+        "rows": 1000,
+        "body_bytes": 256,
+        "json_utf8_min": 434,
+        "json_utf8_max": 434,
+        "average_stored_message_bytes": 466.0
+      },
+      "summary": {
+        "full": {
+          "first_claim_ms": {
+            "median": 8.034917002078146,
+            "minimum": 7.621333003044128,
+            "maximum": 9.339957992779091
+          },
+          "peak_after_first": {
+            "median": 47.53125,
+            "minimum": 47.28125,
+            "maximum": 47.734375
+          },
+          "current_after_first": {
+            "median": 47.5625,
+            "minimum": 47.3125,
+            "maximum": 47.765625
+          },
+          "subsequent_per_second": {
+            "median": 1845.9856647685183,
+            "minimum": 1830.1555701552313,
+            "maximum": 1942.0835502645202
+          }
+        },
+        "id": {
+          "first_claim_ms": {
+            "median": 7.429041026625782,
+            "minimum": 7.3046670004259795,
+            "maximum": 8.02633399143815
+          },
+          "peak_after_first": {
+            "median": 46.796875,
+            "minimum": 46.53125,
+            "maximum": 46.9375
+          },
+          "current_after_first": {
+            "median": 46.828125,
+            "minimum": 46.5625,
+            "maximum": 46.96875
+          },
+          "subsequent_per_second": {
+            "median": 1851.7625142887705,
+            "minimum": 1829.4929642694153,
+            "maximum": 1898.401594595962
+          }
+        }
+      },
+      "sql_diagnostics": {
+        "full": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 92.0,
+              "Plan Rows": 1000,
+              "Plan Width": 32,
+              "Actual Rows": 1000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 72,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 7,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.066,
+            "Triggers": [],
+            "Execution Time": 0.476
+          }
+        ],
+        "id": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 94.5,
+              "Plan Rows": 1000,
+              "Plan Width": 32,
+              "Actual Rows": 1000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 72,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.06,
+            "Triggers": [],
+            "Execution Time": 0.361
+          }
+        ]
+      }
+    },
+    {
+      "rows": 1000,
+      "body_bytes": 16384,
+      "samples": [
+        {
+          "pid": 33873,
+          "mode": "full",
+          "first_claim_ms": 24.42012500250712,
+          "peak_before": {
+            "raw": 48644096,
+            "unit": "bytes",
+            "mib": 46.390625
+          },
+          "peak_after_first": {
+            "raw": 92946432,
+            "unit": "bytes",
+            "mib": 88.640625
+          },
+          "current_after_first": {
+            "raw": 90800,
+            "unit": "KiB",
+            "mib": 88.671875
+          },
+          "peak_after_drain": {
+            "raw": 93405184,
+            "unit": "bytes",
+            "mib": 89.078125
+          },
+          "current_after_drain": {
+            "raw": 91216,
+            "unit": "KiB",
+            "mib": 89.078125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4113527910085395,
+          "subsequent_per_second": 1213.0706559120952,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 33880,
+          "mode": "id",
+          "first_claim_ms": 7.613541005412117,
+          "peak_before": {
+            "raw": 48480256,
+            "unit": "bytes",
+            "mib": 46.234375
+          },
+          "peak_after_first": {
+            "raw": 49102848,
+            "unit": "bytes",
+            "mib": 46.828125
+          },
+          "current_after_first": {
+            "raw": 47984,
+            "unit": "KiB",
+            "mib": 46.859375
+          },
+          "peak_after_drain": {
+            "raw": 49627136,
+            "unit": "bytes",
+            "mib": 47.328125
+          },
+          "current_after_drain": {
+            "raw": 48464,
+            "unit": "KiB",
+            "mib": 47.328125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4080474590009544,
+          "subsequent_per_second": 1222.8969669894032,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 33894,
+          "mode": "full",
+          "first_claim_ms": 22.321875003399327,
+          "peak_before": {
+            "raw": 48381952,
+            "unit": "bytes",
+            "mib": 46.140625
+          },
+          "peak_after_first": {
+            "raw": 92700672,
+            "unit": "bytes",
+            "mib": 88.40625
+          },
+          "current_after_first": {
+            "raw": 90560,
+            "unit": "KiB",
+            "mib": 88.4375
+          },
+          "peak_after_drain": {
+            "raw": 93126656,
+            "unit": "bytes",
+            "mib": 88.8125
+          },
+          "current_after_drain": {
+            "raw": 90944,
+            "unit": "KiB",
+            "mib": 88.8125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.40849783399607986,
+          "subsequent_per_second": 1221.548704722847,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 33911,
+          "mode": "id",
+          "first_claim_ms": 8.80724997841753,
+          "peak_before": {
+            "raw": 48513024,
+            "unit": "bytes",
+            "mib": 46.265625
+          },
+          "peak_after_first": {
+            "raw": 49119232,
+            "unit": "bytes",
+            "mib": 46.84375
+          },
+          "current_after_first": {
+            "raw": 48000,
+            "unit": "KiB",
+            "mib": 46.875
+          },
+          "peak_after_drain": {
+            "raw": 49627136,
+            "unit": "bytes",
+            "mib": 47.328125
+          },
+          "current_after_drain": {
+            "raw": 48464,
+            "unit": "KiB",
+            "mib": 47.328125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.41914250000263564,
+          "subsequent_per_second": 1190.5258951236447,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 33946,
+          "mode": "id",
+          "first_claim_ms": 9.009166999021545,
+          "peak_before": {
+            "raw": 48627712,
+            "unit": "bytes",
+            "mib": 46.375
+          },
+          "peak_after_first": {
+            "raw": 49266688,
+            "unit": "bytes",
+            "mib": 46.984375
+          },
+          "current_after_first": {
+            "raw": 48144,
+            "unit": "KiB",
+            "mib": 47.015625
+          },
+          "peak_after_drain": {
+            "raw": 49790976,
+            "unit": "bytes",
+            "mib": 47.484375
+          },
+          "current_after_drain": {
+            "raw": 48624,
+            "unit": "KiB",
+            "mib": 47.484375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.40374291699845344,
+          "subsequent_per_second": 1235.9349947479361,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 33978,
+          "mode": "full",
+          "first_claim_ms": 24.46316697751172,
+          "peak_before": {
+            "raw": 48545792,
+            "unit": "bytes",
+            "mib": 46.296875
+          },
+          "peak_after_first": {
+            "raw": 92831744,
+            "unit": "bytes",
+            "mib": 88.53125
+          },
+          "current_after_first": {
+            "raw": 90688,
+            "unit": "KiB",
+            "mib": 88.5625
+          },
+          "peak_after_drain": {
+            "raw": 93372416,
+            "unit": "bytes",
+            "mib": 89.046875
+          },
+          "current_after_drain": {
+            "raw": 91184,
+            "unit": "KiB",
+            "mib": 89.046875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4085747080098372,
+          "subsequent_per_second": 1221.318868293692,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 33986,
+          "mode": "full",
+          "first_claim_ms": 24.803459004033357,
+          "peak_before": {
+            "raw": 48496640,
+            "unit": "bytes",
+            "mib": 46.25
+          },
+          "peak_after_first": {
+            "raw": 92880896,
+            "unit": "bytes",
+            "mib": 88.578125
+          },
+          "current_after_first": {
+            "raw": 90736,
+            "unit": "KiB",
+            "mib": 88.609375
+          },
+          "peak_after_drain": {
+            "raw": 93306880,
+            "unit": "bytes",
+            "mib": 88.984375
+          },
+          "current_after_drain": {
+            "raw": 91120,
+            "unit": "KiB",
+            "mib": 88.984375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.42912262500612997,
+          "subsequent_per_second": 1162.8377785787263,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 33994,
+          "mode": "id",
+          "first_claim_ms": 7.528582995291799,
+          "peak_before": {
+            "raw": 48431104,
+            "unit": "bytes",
+            "mib": 46.1875
+          },
+          "peak_after_first": {
+            "raw": 49102848,
+            "unit": "bytes",
+            "mib": 46.828125
+          },
+          "current_after_first": {
+            "raw": 47984,
+            "unit": "KiB",
+            "mib": 46.859375
+          },
+          "peak_after_drain": {
+            "raw": 49659904,
+            "unit": "bytes",
+            "mib": 47.359375
+          },
+          "current_after_drain": {
+            "raw": 48496,
+            "unit": "KiB",
+            "mib": 47.359375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4013518340070732,
+          "subsequent_per_second": 1243.2981681384465,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 34003,
+          "mode": "id",
+          "first_claim_ms": 8.03045800421387,
+          "peak_before": {
+            "raw": 48349184,
+            "unit": "bytes",
+            "mib": 46.109375
+          },
+          "peak_after_first": {
+            "raw": 48939008,
+            "unit": "bytes",
+            "mib": 46.671875
+          },
+          "current_after_first": {
+            "raw": 47824,
+            "unit": "KiB",
+            "mib": 46.703125
+          },
+          "peak_after_drain": {
+            "raw": 49479680,
+            "unit": "bytes",
+            "mib": 47.1875
+          },
+          "current_after_drain": {
+            "raw": 48320,
+            "unit": "KiB",
+            "mib": 47.1875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4285940830013715,
+          "subsequent_per_second": 1164.271789534722,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 34010,
+          "mode": "full",
+          "first_claim_ms": 27.36400000867434,
+          "peak_before": {
+            "raw": 48578560,
+            "unit": "bytes",
+            "mib": 46.328125
+          },
+          "peak_after_first": {
+            "raw": 92913664,
+            "unit": "bytes",
+            "mib": 88.609375
+          },
+          "current_after_first": {
+            "raw": 90768,
+            "unit": "KiB",
+            "mib": 88.640625
+          },
+          "peak_after_drain": {
+            "raw": 93339648,
+            "unit": "bytes",
+            "mib": 89.015625
+          },
+          "current_after_drain": {
+            "raw": 91152,
+            "unit": "KiB",
+            "mib": 89.015625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.46447437498136424,
+          "subsequent_per_second": 1074.3326798599405,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 34019,
+          "mode": "full",
+          "first_claim_ms": 26.126832992304116,
+          "peak_before": {
+            "raw": 48529408,
+            "unit": "bytes",
+            "mib": 46.28125
+          },
+          "peak_after_first": {
+            "raw": 92864512,
+            "unit": "bytes",
+            "mib": 88.5625
+          },
+          "current_after_first": {
+            "raw": 90784,
+            "unit": "KiB",
+            "mib": 88.65625
+          },
+          "peak_after_drain": {
+            "raw": 93388800,
+            "unit": "bytes",
+            "mib": 89.0625
+          },
+          "current_after_drain": {
+            "raw": 91200,
+            "unit": "KiB",
+            "mib": 89.0625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4480359169829171,
+          "subsequent_per_second": 1113.7499943314278,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        },
+        {
+          "pid": 34026,
+          "mode": "id",
+          "first_claim_ms": 8.309750002808869,
+          "peak_before": {
+            "raw": 48381952,
+            "unit": "bytes",
+            "mib": 46.140625
+          },
+          "peak_after_first": {
+            "raw": 49004544,
+            "unit": "bytes",
+            "mib": 46.734375
+          },
+          "current_after_first": {
+            "raw": 47888,
+            "unit": "KiB",
+            "mib": 46.765625
+          },
+          "peak_after_drain": {
+            "raw": 49577984,
+            "unit": "bytes",
+            "mib": 47.28125
+          },
+          "current_after_drain": {
+            "raw": 48416,
+            "unit": "KiB",
+            "mib": 47.28125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.42715320899151266,
+          "subsequent_per_second": 1168.1991133301187,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        }
+      ],
+      "data": {
+        "rows": 1000,
+        "body_bytes": 16384,
+        "json_utf8_min": 16562,
+        "json_utf8_max": 16562,
+        "average_stored_message_bytes": 16590.0
+      },
+      "summary": {
+        "full": {
+          "first_claim_ms": {
+            "median": 24.803459004033357,
+            "minimum": 22.321875003399327,
+            "maximum": 27.36400000867434
+          },
+          "peak_after_first": {
+            "median": 88.5625,
+            "minimum": 88.40625,
+            "maximum": 88.609375
+          },
+          "current_after_first": {
+            "median": 88.609375,
+            "minimum": 88.4375,
+            "maximum": 88.65625
+          },
+          "subsequent_per_second": {
+            "median": 1162.8377785787263,
+            "minimum": 1074.3326798599405,
+            "maximum": 1221.548704722847
+          }
+        },
+        "id": {
+          "first_claim_ms": {
+            "median": 8.309750002808869,
+            "minimum": 7.528582995291799,
+            "maximum": 9.009166999021545
+          },
+          "peak_after_first": {
+            "median": 46.828125,
+            "minimum": 46.671875,
+            "maximum": 46.984375
+          },
+          "current_after_first": {
+            "median": 46.859375,
+            "minimum": 46.703125,
+            "maximum": 47.015625
+          },
+          "subsequent_per_second": {
+            "median": 1190.5258951236447,
+            "minimum": 1164.271789534722,
+            "maximum": 1243.2981681384465
+          }
+        }
+      },
+      "sql_diagnostics": {
+        "full": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 33.0,
+              "Plan Rows": 1000,
+              "Plan Width": 32,
+              "Actual Rows": 1000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 5013,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 6,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.101,
+            "Triggers": [],
+            "Execution Time": 4.679
+          }
+        ],
+        "id": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 35.5,
+              "Plan Rows": 1000,
+              "Plan Width": 32,
+              "Actual Rows": 1000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 13,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.07,
+            "Triggers": [],
+            "Execution Time": 0.305
+          }
+        ]
+      }
+    },
+    {
+      "rows": 10000,
+      "body_bytes": 256,
+      "samples": [
+        {
+          "pid": 34094,
+          "mode": "full",
+          "first_claim_ms": 20.612916006939486,
+          "peak_before": {
+            "raw": 48431104,
+            "unit": "bytes",
+            "mib": 46.1875
+          },
+          "peak_after_first": {
+            "raw": 59490304,
+            "unit": "bytes",
+            "mib": 56.734375
+          },
+          "current_after_first": {
+            "raw": 58112,
+            "unit": "KiB",
+            "mib": 56.75
+          },
+          "peak_after_drain": {
+            "raw": 59850752,
+            "unit": "bytes",
+            "mib": 57.078125
+          },
+          "current_after_drain": {
+            "raw": 58448,
+            "unit": "KiB",
+            "mib": 57.078125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.274027917010244,
+          "subsequent_per_second": 1820.982348967554,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 34101,
+          "mode": "id",
+          "first_claim_ms": 16.590208979323506,
+          "peak_before": {
+            "raw": 48562176,
+            "unit": "bytes",
+            "mib": 46.3125
+          },
+          "peak_after_first": {
+            "raw": 51347456,
+            "unit": "bytes",
+            "mib": 48.96875
+          },
+          "current_after_first": {
+            "raw": 50160,
+            "unit": "KiB",
+            "mib": 48.984375
+          },
+          "peak_after_drain": {
+            "raw": 51757056,
+            "unit": "bytes",
+            "mib": 49.359375
+          },
+          "current_after_drain": {
+            "raw": 50560,
+            "unit": "KiB",
+            "mib": 49.375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2567358329833951,
+          "subsequent_per_second": 1943.6320758243119,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 34108,
+          "mode": "full",
+          "first_claim_ms": 19.362791994353756,
+          "peak_before": {
+            "raw": 47972352,
+            "unit": "bytes",
+            "mib": 45.75
+          },
+          "peak_after_first": {
+            "raw": 59244544,
+            "unit": "bytes",
+            "mib": 56.5
+          },
+          "current_after_first": {
+            "raw": 57872,
+            "unit": "KiB",
+            "mib": 56.515625
+          },
+          "peak_after_drain": {
+            "raw": 59621376,
+            "unit": "bytes",
+            "mib": 56.859375
+          },
+          "current_after_drain": {
+            "raw": 58224,
+            "unit": "KiB",
+            "mib": 56.859375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26499416699516587,
+          "subsequent_per_second": 1883.0603166035082,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 34115,
+          "mode": "id",
+          "first_claim_ms": 17.949166998732835,
+          "peak_before": {
+            "raw": 48414720,
+            "unit": "bytes",
+            "mib": 46.171875
+          },
+          "peak_after_first": {
+            "raw": 51363840,
+            "unit": "bytes",
+            "mib": 48.984375
+          },
+          "current_after_first": {
+            "raw": 50176,
+            "unit": "KiB",
+            "mib": 49.0
+          },
+          "peak_after_drain": {
+            "raw": 51740672,
+            "unit": "bytes",
+            "mib": 49.34375
+          },
+          "current_after_drain": {
+            "raw": 50528,
+            "unit": "KiB",
+            "mib": 49.34375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.3922937499883119,
+          "subsequent_per_second": 1272.0059904468712,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 34142,
+          "mode": "id",
+          "first_claim_ms": 17.195125023135915,
+          "peak_before": {
+            "raw": 48594944,
+            "unit": "bytes",
+            "mib": 46.34375
+          },
+          "peak_after_first": {
+            "raw": 51412992,
+            "unit": "bytes",
+            "mib": 49.03125
+          },
+          "current_after_first": {
+            "raw": 50224,
+            "unit": "KiB",
+            "mib": 49.046875
+          },
+          "peak_after_drain": {
+            "raw": 51789824,
+            "unit": "bytes",
+            "mib": 49.390625
+          },
+          "current_after_drain": {
+            "raw": 50576,
+            "unit": "KiB",
+            "mib": 49.390625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.269361790997209,
+          "subsequent_per_second": 1852.5270349318785,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 34150,
+          "mode": "full",
+          "first_claim_ms": 20.992083998862654,
+          "peak_before": {
+            "raw": 48644096,
+            "unit": "bytes",
+            "mib": 46.390625
+          },
+          "peak_after_first": {
+            "raw": 59752448,
+            "unit": "bytes",
+            "mib": 56.984375
+          },
+          "current_after_first": {
+            "raw": 58368,
+            "unit": "KiB",
+            "mib": 57.0
+          },
+          "peak_after_drain": {
+            "raw": 60129280,
+            "unit": "bytes",
+            "mib": 57.34375
+          },
+          "current_after_drain": {
+            "raw": 58720,
+            "unit": "KiB",
+            "mib": 57.34375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2755208750022575,
+          "subsequent_per_second": 1811.1150380017898,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 34157,
+          "mode": "full",
+          "first_claim_ms": 19.94095797999762,
+          "peak_before": {
+            "raw": 48578560,
+            "unit": "bytes",
+            "mib": 46.328125
+          },
+          "peak_after_first": {
+            "raw": 59703296,
+            "unit": "bytes",
+            "mib": 56.9375
+          },
+          "current_after_first": {
+            "raw": 58320,
+            "unit": "KiB",
+            "mib": 56.953125
+          },
+          "peak_after_drain": {
+            "raw": 60047360,
+            "unit": "bytes",
+            "mib": 57.265625
+          },
+          "current_after_drain": {
+            "raw": 58640,
+            "unit": "KiB",
+            "mib": 57.265625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2868894589773845,
+          "subsequent_per_second": 1739.3458852712195,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 34164,
+          "mode": "id",
+          "first_claim_ms": 16.695250000339,
+          "peak_before": {
+            "raw": 48381952,
+            "unit": "bytes",
+            "mib": 46.140625
+          },
+          "peak_after_first": {
+            "raw": 51331072,
+            "unit": "bytes",
+            "mib": 48.953125
+          },
+          "current_after_first": {
+            "raw": 50144,
+            "unit": "KiB",
+            "mib": 48.96875
+          },
+          "peak_after_drain": {
+            "raw": 51724288,
+            "unit": "bytes",
+            "mib": 49.328125
+          },
+          "current_after_drain": {
+            "raw": 50512,
+            "unit": "KiB",
+            "mib": 49.328125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26210454100510105,
+          "subsequent_per_second": 1903.8205064531428,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 34172,
+          "mode": "id",
+          "first_claim_ms": 16.31854200968519,
+          "peak_before": {
+            "raw": 48398336,
+            "unit": "bytes",
+            "mib": 46.15625
+          },
+          "peak_after_first": {
+            "raw": 51347456,
+            "unit": "bytes",
+            "mib": 48.96875
+          },
+          "current_after_first": {
+            "raw": 50160,
+            "unit": "KiB",
+            "mib": 48.984375
+          },
+          "peak_after_drain": {
+            "raw": 51740672,
+            "unit": "bytes",
+            "mib": 49.34375
+          },
+          "current_after_drain": {
+            "raw": 50528,
+            "unit": "KiB",
+            "mib": 49.34375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26474975000019185,
+          "subsequent_per_second": 1884.7987580711158,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 34180,
+          "mode": "full",
+          "first_claim_ms": 20.075790991540998,
+          "peak_before": {
+            "raw": 48431104,
+            "unit": "bytes",
+            "mib": 46.1875
+          },
+          "peak_after_first": {
+            "raw": 59621376,
+            "unit": "bytes",
+            "mib": 56.859375
+          },
+          "current_after_first": {
+            "raw": 58240,
+            "unit": "KiB",
+            "mib": 56.875
+          },
+          "peak_after_drain": {
+            "raw": 59998208,
+            "unit": "bytes",
+            "mib": 57.21875
+          },
+          "current_after_drain": {
+            "raw": 58592,
+            "unit": "KiB",
+            "mib": 57.21875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26818975000060163,
+          "subsequent_per_second": 1860.6229358089956,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 34194,
+          "mode": "full",
+          "first_claim_ms": 19.227915996452793,
+          "peak_before": {
+            "raw": 48234496,
+            "unit": "bytes",
+            "mib": 46.0
+          },
+          "peak_after_first": {
+            "raw": 59424768,
+            "unit": "bytes",
+            "mib": 56.671875
+          },
+          "current_after_first": {
+            "raw": 58048,
+            "unit": "KiB",
+            "mib": 56.6875
+          },
+          "peak_after_drain": {
+            "raw": 59834368,
+            "unit": "bytes",
+            "mib": 57.0625
+          },
+          "current_after_drain": {
+            "raw": 58432,
+            "unit": "KiB",
+            "mib": 57.0625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.2641819170094095,
+          "subsequent_per_second": 1888.8499472211295,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        },
+        {
+          "pid": 34201,
+          "mode": "id",
+          "first_claim_ms": 16.48366599692963,
+          "peak_before": {
+            "raw": 48398336,
+            "unit": "bytes",
+            "mib": 46.15625
+          },
+          "peak_after_first": {
+            "raw": 51380224,
+            "unit": "bytes",
+            "mib": 49.0
+          },
+          "current_after_first": {
+            "raw": 50224,
+            "unit": "KiB",
+            "mib": 49.046875
+          },
+          "peak_after_drain": {
+            "raw": 51822592,
+            "unit": "bytes",
+            "mib": 49.421875
+          },
+          "current_after_drain": {
+            "raw": 50608,
+            "unit": "KiB",
+            "mib": 49.421875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.26085295900702477,
+          "subsequent_per_second": 1912.9551065838664,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        }
+      ],
+      "data": {
+        "rows": 10000,
+        "body_bytes": 256,
+        "json_utf8_min": 434,
+        "json_utf8_max": 434,
+        "average_stored_message_bytes": 466.0
+      },
+      "summary": {
+        "full": {
+          "first_claim_ms": {
+            "median": 19.94095797999762,
+            "minimum": 19.227915996452793,
+            "maximum": 20.992083998862654
+          },
+          "peak_after_first": {
+            "median": 56.859375,
+            "minimum": 56.5,
+            "maximum": 56.984375
+          },
+          "current_after_first": {
+            "median": 56.875,
+            "minimum": 56.515625,
+            "maximum": 57.0
+          },
+          "subsequent_per_second": {
+            "median": 1860.6229358089956,
+            "minimum": 1739.3458852712195,
+            "maximum": 1888.8499472211295
+          }
+        },
+        "id": {
+          "first_claim_ms": {
+            "median": 16.695250000339,
+            "minimum": 16.31854200968519,
+            "maximum": 17.949166998732835
+          },
+          "peak_after_first": {
+            "median": 48.984375,
+            "minimum": 48.953125,
+            "maximum": 49.03125
+          },
+          "current_after_first": {
+            "median": 49.0,
+            "minimum": 48.96875,
+            "maximum": 49.046875
+          },
+          "subsequent_per_second": {
+            "median": 1884.7987580711158,
+            "minimum": 1272.0059904468712,
+            "maximum": 1912.9551065838664
+          }
+        }
+      },
+      "sql_diagnostics": {
+        "full": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 915.0,
+              "Plan Rows": 10000,
+              "Plan Width": 32,
+              "Actual Rows": 10000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 715,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 6,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.095,
+            "Triggers": [],
+            "Execution Time": 4.939
+          }
+        ],
+        "id": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 940.0,
+              "Plan Rows": 10000,
+              "Plan Width": 32,
+              "Actual Rows": 10000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 715,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.054,
+            "Triggers": [],
+            "Execution Time": 4.137
+          }
+        ]
+      }
+    },
+    {
+      "rows": 10000,
+      "body_bytes": 16384,
+      "samples": [
+        {
+          "pid": 34234,
+          "mode": "full",
+          "first_claim_ms": 223.17291601211764,
+          "peak_before": {
+            "raw": 48431104,
+            "unit": "bytes",
+            "mib": 46.1875
+          },
+          "peak_after_first": {
+            "raw": 488472576,
+            "unit": "bytes",
+            "mib": 465.84375
+          },
+          "current_after_first": {
+            "raw": 477040,
+            "unit": "KiB",
+            "mib": 465.859375
+          },
+          "peak_after_drain": {
+            "raw": 488849408,
+            "unit": "bytes",
+            "mib": 466.203125
+          },
+          "current_after_drain": {
+            "raw": 477392,
+            "unit": "KiB",
+            "mib": 466.203125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4132161249872297,
+          "subsequent_per_second": 1207.6005020748437,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 34435,
+          "mode": "id",
+          "first_claim_ms": 16.871208004886284,
+          "peak_before": {
+            "raw": 48447488,
+            "unit": "bytes",
+            "mib": 46.203125
+          },
+          "peak_after_first": {
+            "raw": 51412992,
+            "unit": "bytes",
+            "mib": 49.03125
+          },
+          "current_after_first": {
+            "raw": 50224,
+            "unit": "KiB",
+            "mib": 49.046875
+          },
+          "peak_after_drain": {
+            "raw": 51970048,
+            "unit": "bytes",
+            "mib": 49.5625
+          },
+          "current_after_drain": {
+            "raw": 50752,
+            "unit": "KiB",
+            "mib": 49.5625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.44347912500961684,
+          "subsequent_per_second": 1125.193885933592,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": true,
+          "pair": -1,
+          "done_count": 500
+        },
+        {
+          "pid": 34480,
+          "mode": "full",
+          "first_claim_ms": 224.30912498384714,
+          "peak_before": {
+            "raw": 48562176,
+            "unit": "bytes",
+            "mib": 46.3125
+          },
+          "peak_after_first": {
+            "raw": 488587264,
+            "unit": "bytes",
+            "mib": 465.953125
+          },
+          "current_after_first": {
+            "raw": 477152,
+            "unit": "KiB",
+            "mib": 465.96875
+          },
+          "peak_after_drain": {
+            "raw": 488964096,
+            "unit": "bytes",
+            "mib": 466.3125
+          },
+          "current_after_drain": {
+            "raw": 477504,
+            "unit": "KiB",
+            "mib": 466.3125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.45085570798255503,
+          "subsequent_per_second": 1106.7842575019763,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 34521,
+          "mode": "id",
+          "first_claim_ms": 19.807624979875982,
+          "peak_before": {
+            "raw": 48463872,
+            "unit": "bytes",
+            "mib": 46.21875
+          },
+          "peak_after_first": {
+            "raw": 51429376,
+            "unit": "bytes",
+            "mib": 49.046875
+          },
+          "current_after_first": {
+            "raw": 50240,
+            "unit": "KiB",
+            "mib": 49.0625
+          },
+          "peak_after_drain": {
+            "raw": 51920896,
+            "unit": "bytes",
+            "mib": 49.515625
+          },
+          "current_after_drain": {
+            "raw": 50704,
+            "unit": "KiB",
+            "mib": 49.515625
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.5119490000070073,
+          "subsequent_per_second": 974.7064648884361,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 0,
+          "done_count": 500
+        },
+        {
+          "pid": 34591,
+          "mode": "id",
+          "first_claim_ms": 21.85712501523085,
+          "peak_before": {
+            "raw": 48332800,
+            "unit": "bytes",
+            "mib": 46.09375
+          },
+          "peak_after_first": {
+            "raw": 51314688,
+            "unit": "bytes",
+            "mib": 48.9375
+          },
+          "current_after_first": {
+            "raw": 50128,
+            "unit": "KiB",
+            "mib": 48.953125
+          },
+          "peak_after_drain": {
+            "raw": 51822592,
+            "unit": "bytes",
+            "mib": 49.421875
+          },
+          "current_after_drain": {
+            "raw": 50608,
+            "unit": "KiB",
+            "mib": 49.421875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.5074943329964299,
+          "subsequent_per_second": 983.2622111339131,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 34624,
+          "mode": "full",
+          "first_claim_ms": 234.03729201527312,
+          "peak_before": {
+            "raw": 48414720,
+            "unit": "bytes",
+            "mib": 46.171875
+          },
+          "peak_after_first": {
+            "raw": 488505344,
+            "unit": "bytes",
+            "mib": 465.875
+          },
+          "current_after_first": {
+            "raw": 477072,
+            "unit": "KiB",
+            "mib": 465.890625
+          },
+          "peak_after_drain": {
+            "raw": 488882176,
+            "unit": "bytes",
+            "mib": 466.234375
+          },
+          "current_after_drain": {
+            "raw": 477424,
+            "unit": "KiB",
+            "mib": 466.234375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.48648333398159593,
+          "subsequent_per_second": 1025.7288690980677,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 1,
+          "done_count": 500
+        },
+        {
+          "pid": 34937,
+          "mode": "full",
+          "first_claim_ms": 238.24400000739843,
+          "peak_before": {
+            "raw": 48267264,
+            "unit": "bytes",
+            "mib": 46.03125
+          },
+          "peak_after_first": {
+            "raw": 488341504,
+            "unit": "bytes",
+            "mib": 465.71875
+          },
+          "current_after_first": {
+            "raw": 476912,
+            "unit": "KiB",
+            "mib": 465.734375
+          },
+          "peak_after_drain": {
+            "raw": 488751104,
+            "unit": "bytes",
+            "mib": 466.109375
+          },
+          "current_after_drain": {
+            "raw": 477296,
+            "unit": "KiB",
+            "mib": 466.109375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.5008877920045052,
+          "subsequent_per_second": 996.2311079754003,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 35076,
+          "mode": "id",
+          "first_claim_ms": 37.057084002299234,
+          "peak_before": {
+            "raw": 48693248,
+            "unit": "bytes",
+            "mib": 46.4375
+          },
+          "peak_after_first": {
+            "raw": 51757056,
+            "unit": "bytes",
+            "mib": 49.359375
+          },
+          "current_after_first": {
+            "raw": 50560,
+            "unit": "KiB",
+            "mib": 49.375
+          },
+          "peak_after_drain": {
+            "raw": 52264960,
+            "unit": "bytes",
+            "mib": 49.84375
+          },
+          "current_after_drain": {
+            "raw": 51040,
+            "unit": "KiB",
+            "mib": 49.84375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.5193650410219561,
+          "subsequent_per_second": 960.7885794895171,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 2,
+          "done_count": 500
+        },
+        {
+          "pid": 35145,
+          "mode": "id",
+          "first_claim_ms": 17.5892080005724,
+          "peak_before": {
+            "raw": 48529408,
+            "unit": "bytes",
+            "mib": 46.28125
+          },
+          "peak_after_first": {
+            "raw": 51412992,
+            "unit": "bytes",
+            "mib": 49.03125
+          },
+          "current_after_first": {
+            "raw": 50224,
+            "unit": "KiB",
+            "mib": 49.046875
+          },
+          "peak_after_drain": {
+            "raw": 51871744,
+            "unit": "bytes",
+            "mib": 49.46875
+          },
+          "current_after_drain": {
+            "raw": 50656,
+            "unit": "KiB",
+            "mib": 49.46875
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.49884008400840685,
+          "subsequent_per_second": 1000.3205756648667,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 35176,
+          "mode": "full",
+          "first_claim_ms": 238.3389999740757,
+          "peak_before": {
+            "raw": 48496640,
+            "unit": "bytes",
+            "mib": 46.25
+          },
+          "peak_after_first": {
+            "raw": 488538112,
+            "unit": "bytes",
+            "mib": 465.90625
+          },
+          "current_after_first": {
+            "raw": 477120,
+            "unit": "KiB",
+            "mib": 465.9375
+          },
+          "peak_after_drain": {
+            "raw": 488964096,
+            "unit": "bytes",
+            "mib": 466.3125
+          },
+          "current_after_drain": {
+            "raw": 477504,
+            "unit": "KiB",
+            "mib": 466.3125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.39664466699468903,
+          "subsequent_per_second": 1258.0529666031825,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 3,
+          "done_count": 500
+        },
+        {
+          "pid": 35186,
+          "mode": "full",
+          "first_claim_ms": 222.42129099322483,
+          "peak_before": {
+            "raw": 48578560,
+            "unit": "bytes",
+            "mib": 46.328125
+          },
+          "peak_after_first": {
+            "raw": 488570880,
+            "unit": "bytes",
+            "mib": 465.9375
+          },
+          "current_after_first": {
+            "raw": 477136,
+            "unit": "KiB",
+            "mib": 465.953125
+          },
+          "peak_after_drain": {
+            "raw": 489013248,
+            "unit": "bytes",
+            "mib": 466.359375
+          },
+          "current_after_drain": {
+            "raw": 477552,
+            "unit": "KiB",
+            "mib": 466.359375
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.3958097919821739,
+          "subsequent_per_second": 1260.7065568061375,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        },
+        {
+          "pid": 35211,
+          "mode": "id",
+          "first_claim_ms": 17.49287499114871,
+          "peak_before": {
+            "raw": 48562176,
+            "unit": "bytes",
+            "mib": 46.3125
+          },
+          "peak_after_first": {
+            "raw": 51544064,
+            "unit": "bytes",
+            "mib": 49.15625
+          },
+          "current_after_first": {
+            "raw": 50352,
+            "unit": "KiB",
+            "mib": 49.171875
+          },
+          "peak_after_drain": {
+            "raw": 52117504,
+            "unit": "bytes",
+            "mib": 49.703125
+          },
+          "current_after_drain": {
+            "raw": 50896,
+            "unit": "KiB",
+            "mib": 49.703125
+          },
+          "subsequent_claim_ack_count": 499,
+          "subsequent_seconds": 0.4203257500194013,
+          "subsequent_per_second": 1187.1744711737676,
+          "verified_ids": 500,
+          "ids_sha256": "ade394ba169334578731be1e8848f1f10d5514c40fe23cc24e06bfcc75a5a97c",
+          "warmup": false,
+          "pair": 4,
+          "done_count": 500
+        }
+      ],
+      "data": {
+        "rows": 10000,
+        "body_bytes": 16384,
+        "json_utf8_min": 16562,
+        "json_utf8_max": 16562,
+        "average_stored_message_bytes": 16590.0
+      },
+      "summary": {
+        "full": {
+          "first_claim_ms": {
+            "median": 234.03729201527312,
+            "minimum": 222.42129099322483,
+            "maximum": 238.3389999740757
+          },
+          "peak_after_first": {
+            "median": 465.90625,
+            "minimum": 465.71875,
+            "maximum": 465.953125
+          },
+          "current_after_first": {
+            "median": 465.9375,
+            "minimum": 465.734375,
+            "maximum": 465.96875
+          },
+          "subsequent_per_second": {
+            "median": 1106.7842575019763,
+            "minimum": 996.2311079754003,
+            "maximum": 1260.7065568061375
+          }
+        },
+        "id": {
+          "first_claim_ms": {
+            "median": 19.807624979875982,
+            "minimum": 17.49287499114871,
+            "maximum": 37.057084002299234
+          },
+          "peak_after_first": {
+            "median": 49.046875,
+            "minimum": 48.9375,
+            "maximum": 49.359375
+          },
+          "current_after_first": {
+            "median": 49.0625,
+            "minimum": 48.953125,
+            "maximum": 49.375
+          },
+          "subsequent_per_second": {
+            "median": 983.2622111339131,
+            "minimum": 960.7885794895171,
+            "maximum": 1187.1744711737676
+          }
+        }
+      },
+      "sql_diagnostics": {
+        "full": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 324.0,
+              "Plan Rows": 10000,
+              "Plan Width": 32,
+              "Actual Rows": 10000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 36607,
+              "Shared Read Blocks": 13517,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 8685,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 4,
+              "Shared Dirtied Blocks": 1,
+              "Shared Written Blocks": 4,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.1,
+            "Triggers": [],
+            "Execution Time": 101.243
+          }
+        ],
+        "id": [
+          {
+            "Plan": {
+              "Node Type": "Seq Scan",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "queue",
+              "Alias": "queue",
+              "Startup Cost": 0.0,
+              "Total Cost": 349.0,
+              "Plan Rows": 10000,
+              "Plan Width": 32,
+              "Actual Rows": 10000.0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Filter": "((state = ANY ('{queued,consumed}'::iddqueue_startup_16b8acab811a4be9b326511bdad8832c.state[])) AND (queue_name = 'startup'::text))",
+              "Rows Removed by Filter": 0,
+              "Shared Hit Blocks": 77,
+              "Shared Read Blocks": 47,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 3,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.062,
+            "Triggers": [],
+            "Execution Time": 3.087
+          }
+        ]
+      }
+    }
+  ],
+  "conditions": "warm cache; no producers; isolated schema; fresh exec per sample",
+  "metrics": "First complete consumer MessageProxy, not actor startup; subsequent 499 claim+ACK",
+  "autovacuum": "disabled only on owned queue and its TOAST; manual ANALYZE each trial",
+  "script_sha256": "041765389d42e53ebc0919bee06f789bd3463e66a6bde6cebcefe88e3f02039b",
+  "pairs": 5,
+  "runtime": {
+    "python": "3.15.3 (main, Dec 15 2026, 20:33:47) [Clang 23.1.3 ]",
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "cpus": 14,
+    "packages": {
+      "iddqueue": "0.14.0",
+      "dramatiq": "2.2.1",
+      "psycopg": "3.3.11"
+    }
+  },
+  "rss_unit_probe": {
+    "allocation_mib": 64,
+    "before": {
+      "raw": 48054272,
+      "unit": "bytes",
+      "mib": 45.828125
+    },
+    "after": {
+      "raw": 115228672,
+      "unit": "bytes",
+      "mib": 109.890625
+    },
+    "observed_peak_delta_mib": 64.0625,
+    "current_before": {
+      "raw": 46960,
+      "unit": "KiB",
+      "mib": 45.859375
+    },
+    "current_after": {
+      "raw": 112528,
+      "unit": "KiB",
+      "mib": 109.890625
+    }
+  },
+  "postgres": [
+    "PostgreSQL 19.0 on aarch64-apple-darwin27.2.0, compiled by Apple clang version 21.0.0 (clang-2100.5.3.3), 64-bit",
+    "128MB",
+    "pglz"
+  ],
+  "cleanup": "owned schema dropped after owner/marker/zero-other-clients guard"
+}

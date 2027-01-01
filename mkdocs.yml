@@ -42,6 +42,7 @@ nav:
       - Deployment and retention: deployment-guide.md
       - Backup and restore: backup-restore.md
       - Why PostgreSQL: why.md
+      - Startup scan benchmark: performance.md
   - Reference:
       - API and CLI: api.md
       - 0.14.0 release notes: release-0.14.0.md
