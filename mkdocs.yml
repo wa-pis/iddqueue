@@ -40,6 +40,7 @@ nav:
       - Domain actors: domains.md
       - FastAPI: fastapi.md
       - Deployment and retention: deployment-guide.md
+      - Backup and restore: backup-restore.md
       - Why PostgreSQL: why.md
   - Reference:
       - API and CLI: api.md

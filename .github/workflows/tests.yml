@@ -82,3 +82,6 @@ jobs:
       - run: uv run --no-sync iddqueue init
       - run: uv run --no-sync python tests/pypsql < tests/func/schema.sql
       - run: uv run --no-sync sh scripts/check_release.sh
+        env:
+          # Match pg_dump/pg_restore to each service, including PostgreSQL 19.
+          IDDQUEUE_TEST_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}

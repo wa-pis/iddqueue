@@ -23,6 +23,12 @@ for it. Verify the destination before preparing a fresh database. Both commands
 require explicit `PGHOST`, `PGDATABASE`, `IDDQUEUE_TEST_DATABASE=dedicated` and
 the `functest.witness` table created below. Keep this opt-in local to the test shell.
 
+The [backup/restore smoke](docs/backup-restore.md#repository-smoke) also creates
+two temporary databases on that instance. Its test role needs `CREATEDB`, and
+local `pg_dump`/`pg_restore` on `PATH` must match the server major. It fails on
+missing prerequisites rather than skipping coverage. Use these test credentials
+only with the disposable instance.
+
 ```sh
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs iddqueue init
 uv run --locked --extra binary --extra monitoring --group fastapi-example --group docs python tests/pypsql < tests/func/schema.sql

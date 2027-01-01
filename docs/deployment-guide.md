@@ -79,6 +79,9 @@ of every container or service manager's termination policy.
 
 ## Upgrades
 
+Use the [backup and restore runbook](backup-restore.md) to rehearse recovery into
+a new database and check ownership, TTL and optional storage before an upgrade.
+
 Back up storage, stop producers, gracefully stop workers, result waiters and schedulers, then run the matching namespace upgrade:
 
     iddqueue --schemaname myapp --prefix jobs_ upgrade
@@ -110,6 +113,9 @@ this catch-up fix; consult the [changelog](https://github.com/wa-pis/iddqueue/bl
 before choosing a version.
 
 ## Retention and maintenance
+
+The [backup and restore runbook](backup-restore.md) describes the data retained
+by each storage surface and the limits of restoring an older snapshot.
 
 `iddqueue purge --maxage '30 days'` removes old terminal queue rows, including Results and cancellation markers. Consumers occasionally purge with a 30-day policy when idle; there is no deterministic daily cleanup guarantee. Queue purge does not remove live dedup keys, schedules or attempt history. Schedule explicit maintenance for predictable retention:
 

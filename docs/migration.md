@@ -29,6 +29,8 @@ integration was archived on September 3, 2024 and is read-only. Compatibility
 with IDDQueue is unverified; this migration guide does not establish Django support.
 
 Make a database backup and retain the complete old environment/configuration.
+Use the [backup and restore runbook](backup-restore.md) for explicit source/target
+selection, a new restore database, ownership prerequisites and retention limits.
 For example, using libpq environment variables for the intended database:
 
 ```console

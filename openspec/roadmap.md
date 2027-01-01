@@ -7,6 +7,31 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
+### Текущее изменение — backup/restore текущей схемы
+
+**P2:** [verify-current-schema-backup-restore](changes/verify-current-schema-backup-restore/proposal.md).
+Добавлен небольшой full-database logical rehearsal и
+[runbook](../docs/backup-restore.md) на существующих PostgreSQL tools.
+Это проверка прежних контрактов хранения и доставки, а не новый backup API
+или подтверждённый runtime-дефект; `skip_specs: true`. Локальные проверки
+завершены; фактический remote CI ещё предстоит.
+
+Критерий пользы: две новые UUID БД из template0 на dedicated instance,
+настоящие custom dump/restore без `--create`/`--clean`, точное восстановление
+шести таблиц с непустым prefix и посторонним namespace до target mutations.
+Затем — чтение Results/cancellation, проверка optional storage и реальная
+обработка/ACK queued и оставленной consumed задачи. TTL не продлеваются,
+retention не меняется; scheduler автоматически не запускается. Smoke с
+`--no-owner --no-privileges` не доказывает восстановление production roles/ACL,
+tablespaces/extensions, external side effects или большой БД.
+
+Стоимость сопровождения низкая–средняя: один guarded smoke с matching client
+tools и CREATEDB, короткий runbook; CI использует tools уже существующего
+PostgreSQL service. Локально Python3.15/PG19:269 tests, Python3.10/PG19:265 tests,
+оба full gates/6 wheel profiles и audit54+2 passed. Фактический smoke во всех
+девяти CI jobs ещё предстоит. Runtime, публичный API, DDL, зависимости, версия и лицензия
+сохраняются; новая публикация не выполняется.
+
 ### Завершённый шаг — native worker lifecycle
 
 **P2:** [guard-native-worker-lifecycle](changes/archive/2027-01-01-guard-native-worker-lifecycle/proposal.md).
@@ -72,7 +97,6 @@ scan. Живая consume-сессия и её active lock сохраняются
 
 | Приоритет | Работа и польза | Критерий готовности | Стоимость сопровождения |
 | --- | --- | --- | --- |
-| P2 | Сверить retention/backup/restore и короткий runbook для текущей схемы, чтобы восстановление было воспроизводимым. Использовать существующие CLI и PostgreSQL. | Восстановление копии сохраняет queue/Results, dedup, schedules, queue control и включённую history; smoke подтверждает обработку queued/оставленной задачи и чтение результата. Границы retention явно описаны. | Низкая: документация и небольшой отдельный smoke check, без автоматического удаления данных. |
 | P2 | Измерить память и время до первого задания при старте с большой очередью; сравнить полные сообщения с выборкой UUID. | Воспроизводимые размер очереди и payload, RSS/latency/throughput до и после. Менять запрос только при измеримой пользе; crash/retry/DQ/notification regressions сохраняются. | Средняя для разового измерения; низкая для одного локального SQL-упрощения. |
 
 ### Границы и отложенные решения
