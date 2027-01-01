@@ -82,11 +82,14 @@ def listener():
 
 
 class WorkerManager(object):
-    def __init__(self, name="workers", env=None, module="tests.func.actors", queues=None):
+    def __init__(self, name="workers", env=None, module="tests.func.actors", queues=None,
+                 *, processes=4, threads=2, logfilename=None):
         self.module = module
         self.queues = queues
         self.env = env
-        self.logfilename = f"my-{name}.log"
+        self.processes = processes
+        self.threads = threads
+        self.logfilename = str(logfilename) if logfilename is not None else f"my-{name}.log"
 
     def start(self):
         self.logfo = self.open_log("w+")
@@ -96,8 +99,8 @@ class WorkerManager(object):
                 "--verbose",
                 "--log-file",
                 self.logfilename,
-                "--processes=4",
-                "--threads=2",
+                f"--processes={self.processes}",
+                f"--threads={self.threads}",
                 "--use-spawn",
                 self.module,
                 *(["--queues", *self.queues] if self.queues else []),

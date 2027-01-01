@@ -60,11 +60,22 @@ remain responsible for pools they supply, and for stopping their own producers,
 exporters and schedulers. Native Prometheus multiprocess files need a replica
 lifecycle policy after a hard kill; see [debugging](debugging.md).
 
-An installed development-wheel acceptance check on PostgreSQL 14 verifies eight
-tasks spanning SIGHUP and an active three-second task spanning SIGTERM, with
-results preserved and no remaining application database sessions. This is a
-bounded lifecycle check, not an exactly-once guarantee or a test of every service
-manager's termination policy.
+A historical, one-off installed development-wheel acceptance check on PostgreSQL
+14 verified eight tasks spanning SIGHUP and an active three-second task spanning
+SIGTERM, with results preserved and no remaining application database sessions.
+Its [archived evidence](https://github.com/wa-pis/iddqueue/blob/main/openspec/changes/archive/2026-10-07-document-graceful-worker-lifecycle/evidence.md)
+records that run; it was not a regular regression test.
+
+Regular
+[native worker regressions](https://github.com/wa-pis/iddqueue/blob/main/tests/func/test_worker_lifecycle.py)
+run as part of the functional suite. They use a committed actor-start marker
+and an advisory-lock gate, released only after the
+old worker has logged shutdown following TERM or HUP. They check
+the active task's result and `done` state, supervisor exit 0, replacement worker
+PID and preserved backlog after HUP, and release of the test worker's database
+sessions and locks. SIGKILL is reserved for cleanup after a failed test.
+These are bounded native CLI checks, not an exactly-once guarantee or validation
+of every container or service manager's termination policy.
 
 ## Upgrades
 
