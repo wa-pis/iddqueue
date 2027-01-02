@@ -7,10 +7,10 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущий шаг — idle scan оставленной задачи
+### Завершённый шаг — idle scan оставленной задачи
 
-**P2, защита существующей доставки от регрессий:**
-[guard-abandoned-consumer-scan](changes/guard-abandoned-consumer-scan/proposal.md).
+**P2, защита существующей доставки от регрессий выполнена:**
+[guard-abandoned-consumer-scan](changes/archive/2027-01-02-guard-abandoned-consumer-scan/proposal.md).
 Работающий reader сначала пропускает настоящий hint при живом lock владельца.
 После потери только claim-сессии владельца повторный claim должен пройти
 через существующий периодический scan без нового NOTIFY и перезапуска reader.
@@ -22,8 +22,16 @@ ACK и освобождение lock. Новый runtime-дефект не по�
 прошли; пропущенный fallback snapshot даёт два ожидаемых смысловых падения,
 восстановленный прогон зелёный. Штатные проверки и оба полных release gate
 прошли: Python 3.15 — 384 теста, Python 3.10 — 380, шесть чистых wheel profiles
-и audit 54+2 без findings. 165 baseline-файлов неизменны. Коммит и фактический
-CI ещё предстоят.
+и audit 54+2 без findings. 165 baseline-файлов неизменны. Подписанный feature
+416ffbe отправлен в main:
+[Tests 53298951856](https://github.com/wa-pis/iddqueue/actions/runs/53298951856)
+— 9/9 success, [Docs 53298951846](https://github.com/wa-pis/iddqueue/actions/runs/53298951846)
+build/deploy и [audit 53298960267](https://github.com/wa-pis/iddqueue/actions/runs/53298960267)
+54+2 success. Все полные логи, 18 новых и 27 прежних terminal proof records,
+прежние группы без skips, matching backup tools и 27 wheel profiles проверены.
+Собственный PostgreSQL удалён с fresh guard: ноль клиентов, временных БД/схем
+и orphan processes; артефакты сохранены. Published 0.14.0/tag/assets/PyPI
+неизменны, нового релиза нет. Main-spec deltas отсутствуют.
 
 ### Завершённый шаг — конечные результаты после потери LISTEN
 

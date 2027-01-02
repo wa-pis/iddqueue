@@ -19,13 +19,13 @@
 
 ## 3. Завершение
 
-- [ ] 3.1 Подписанный feature-коммит отправлен обычным push в main; фактические
+- [x] 3.1 Подписанный feature-коммит отправлен обычным push в main; фактические
   девять Tests jobs, Docs build/deploy и audit успешны для exact SHA, что
   подтверждено полными логами и новыми двумя случаями без skips в каждом job.
-- [ ] 3.2 Удалить только собственный PostgreSQL после fresh ownership guard и
+- [x] 3.2 Удалить только собственный PostgreSQL после fresh ownership guard и
   проверки нуля клиентов, временных БД/схем и orphan processes; сохранить
   артефакты и подтвердить чтением неизменность published 0.14.0/tag/assets/PyPI.
-- [ ] 3.3 Записать фактическое закрытие/context/roadmap, проверить done/skipped,
+- [x] 3.3 Записать фактическое закрытие/context/roadmap, проверить done/skipped,
   пустые spec deltas и strict/docs/diff для штатного архивирования.
 
 После выполнения восьми задач архивировать change штатной командой без

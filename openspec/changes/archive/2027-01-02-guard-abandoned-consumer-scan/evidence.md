@@ -105,5 +105,56 @@ PASS. Проверены 22 новых scan proof records, 12 прежних ter
 
 Read-only проверка published 0.14.0: GitHub assets/PyPI digests и peeled tag
 неизменны; tag указывает на `ab5ed155d861f258390f5d63b4cda07cdbac25dd`.
-Signed feature commit и фактический CI ещё предстоят. Prepared workflow
-не считается исполнением. Нового release/tag/PyPI upload нет.
+Нового release/tag/PyPI upload нет.
+
+## Feature commit и фактический CI
+
+Подписанный [416ffbe](https://github.com/wa-pis/iddqueue/commit/416ffbe73cc824315055e4fd121ca82ade3e7ce6)
+отправлен обычным push в main, без force. Фактически завершены:
+
+- [Tests 53298951856](https://github.com/wa-pis/iddqueue/actions/runs/53298951856):
+  все девять сочетаний success;
+- [Documentation 53298951846](https://github.com/wa-pis/iddqueue/actions/runs/53298951846):
+  build и deploy success;
+- [Dependency audit 53298960267](https://github.com/wa-pis/iddqueue/actions/runs/53298960267):
+  ручной запуск установленного audit workflow, 54+2, ноль findings.
+
+Независимый verifier скачал все девять полных логов: exact SHA/main/clean,
+реальные Python/PostgreSQL, 380 тестов во всех Python 3.10 jobs и 384 в
+остальных. Новые два случая выполнились без skips в каждом job: 18 полных
+15-key proof records. Проверены 27 прежних terminal proof records, группы
+AA76/benchmark29/consumer32/native2 без skips и 27 чистых установок wheel.
+Backup/restore использует matching server/pg_dump/pg_restore 14/18/19 и шесть
+таблиц. Совпадают оба artifact hashes с локальными сборками; metadata/CLI
+проверены, точные SHA256 нового и прежнего terminal исходников сверены через
+GitHub contents API. Поправок частного parser не потребовалось.
+
+Частный отчёт `feature-ci-ci-report.json`, SHA256
+`08149840196c31b5db6d0cb3a8deee6d40e2d7e1c1930cfe28f1d3a430888c5f`.
+
+## Удаление тестовой среды
+
+После CI собственный PostgreSQL остановлен и его PGDATA удалён. Перед этим
+заново проверены exact path/role/task/token/application/queue/witness и ноль
+других клиентов, backup-БД, startup/AA/result-terminal/abandoned-scan схем и
+осиротевших процессов. Postmaster и дочерние PID отсутствуют, TCP-порт свободен
+и bindable, Unix socket/lock отсутствуют. Все логи, отчёты, venv/cache и build
+artifacts сохранены. Другие базы не затронуты. Cleanup-report.json: PASS.
+
+## Закрытие
+
+Feature CI относится к указанному exact SHA. Штатное архивирование выполняется
+после done/skipped, пустых spec deltas и strict/docs/diff checks. Закрывающий
+коммит содержит только OpenSpec; его собственный фактический CI проверяется
+перед итоговым ответом без рекурсивных коммитов ради записи своего SHA.
+
+Фактический preflight: docs links, MkDocs strict, OpenSpec strict (20/0) и
+diff check прошли. Прочитаны актуальные archive context/instructions;
+operationGuidance отсутствует. Proposal/design/tasks — done, specs — skipped,
+existing spec output paths пусты. Все восемь задач подтверждены, archive
+target до переноса отсутствует; синхронизация main specs не нужна.
+Штатная `openspec archive guard-abandoned-consumer-scan --yes` после
+apply=all_done (8/8) успешно перенесла change в
+`archive/2027-01-02-guard-abandoned-consumer-scan/` без validation bypass.
+После переноса docs links, MkDocs strict, OpenSpec strict (19/0) и diff check
+также прошли. Active changes пуст; 165 защищённых файлов совпали повторно.
