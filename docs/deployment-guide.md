@@ -6,6 +6,12 @@ Use a writable PostgreSQL primary. LISTEN/NOTIFY and session advisory locks requ
 
 Each consumer retains two connections (listener and claim/locks). Count normal and delayed consumers. Add concurrent ACK/result/producer operations and any scheduler/exporter connections. Sum all per-process pool limits and business connections when setting PostgreSQL max_connections. URL maxconn defaults to 16; measure actual workload and keep capacity headroom. Close broker-created pools on shutdown; callers close supplied pools.
 
+When managing consumers directly, close each consumer before closing its broker
+or the caller-owned pool. Consumer close releases its LISTEN session and message
+locks, including after a lost listener, and returns both connection slots. It
+does not ACK or requeue unfinished tasks: a new consumer can claim the abandoned
+`consumed` rows. Closing a broker leaves a supplied pool open for its caller.
+
 ## Graceful restart and shutdown
 
 Use the standard Dramatiq supervisor. On Unix, send **SIGTERM** (or Ctrl+C /
