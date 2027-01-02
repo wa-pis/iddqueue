@@ -19,13 +19,13 @@
 
 ## 3. Завершение
 
-- [ ] 3.1 Подписанный feature-коммит отправлен обычным push в main;
+- [x] 3.1 Подписанный feature-коммит отправлен обычным push в main;
   фактические девять Tests jobs, Docs build/deploy и audit успешны для exact
   SHA; полные логи подтверждают новые два случая без skips во всех jobs.
-- [ ] 3.2 Удалить только собственный PG после fresh ownership guard и нуля
+- [x] 3.2 Удалить только собственный PG после fresh ownership guard и нуля
   клиентов/временных БД/схем/orphan processes; сохранить artifacts и проверить
   чтением неизменность published 0.14.0/tag/assets/PyPI.
-- [ ] 3.3 Записать фактическое закрытие/context/roadmap, проверить done/skipped,
+- [x] 3.3 Записать фактическое закрытие/context/roadmap, проверить done/skipped,
   отсутствие spec deltas и strict/docs/diff для штатного архивирования.
 
 После восьми задач архивировать change штатно без validation bypass.

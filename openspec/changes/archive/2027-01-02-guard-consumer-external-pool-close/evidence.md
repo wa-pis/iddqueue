@@ -93,8 +93,38 @@ SHA256 локального отчёта:
 
 ## Удалённая приёмка и закрытие
 
-CI, удаление собственного PostgreSQL и проверка published 0.14.0 пока не
-завершены. Фактические результаты будут записаны после выполнения.
+Подписанный feature
+[`0462826dfed6d21a926deb11daa95973d91ac2bc`](https://github.com/wa-pis/iddqueue/commit/0462826dfed6d21a926deb11daa95973d91ac2bc)
+отправлен обычным push в main. Фактические runs:
+
+- [Tests 53310762035](https://github.com/wa-pis/iddqueue/actions/runs/53310762035):
+  9/9 success, прежняя матрица Python 3.10/3.13/3.14 × PG14/18 и
+  3.15/14, 3.10/19, 3.15/19, 386 tests (382 на Python 3.10).
+- [Documentation 53310762027](https://github.com/wa-pis/iddqueue/actions/runs/53310762027):
+  build/deploy success.
+- [Dependency audit 53310780043](https://github.com/wa-pis/iddqueue/actions/runs/53310780043):
+  manual workflow для exact main SHA, 54+2, 0 findings.
+
+Проверены все девять полных job logs: exact SHA/main/clean, реальные
+Python/PG версии, 18 новых close proofs, 18 scan и 27 terminal proofs;
+прежние AA76/benchmark29/consumer32/native2 и matching PG14/18/19 backup
+smoke без skips. Все 27 wheel profiles и artifact hashes совпадают с local.
+SHA256 отчёта remote verification:
+`0862b8cb5e0779ae0d5923338ec85637ecc93861bdf21d97ad4ef536ab7b4563`.
+
+Собственный PostgreSQL остановлен и PGDATA удалён после fresh guard:
+0 сторонних клиентов, backup БД, startup/AA/terminal/scan/pool-close schemas
+и orphan processes. PID descendants, TCP/Unix sockets и lock отсутствуют,
+порт снова доступен; логи, venv/cache и artifacts сохранены. Чужие БД не
+затрагивались. Чтение GitHub/PyPI/tag подтвердило прежние 0.14.0 candidate
+`ab5ed155d861f258390f5d63b4cda07cdbac25dd` и опубликованные SHA256:
+wheel `e65822b654d4c51843c2182bb83a98a48845abce1581b776beece50b205279e0`,
+sdist `4a1965086df995d641ffb90414a1723031bd09aa8aadc298848c7bfa53d1eceb`.
+Новый release/tag/upload не выполнялся. Main-spec deltas отсутствуют.
+
+После штатного архивирования закрывающий OpenSpec-only коммит также требует
+собственных фактических девяти Tests jobs, Documentation и audit перед
+итоговым ответом; предыдущие CI не заменяют его проверку.
 
 ## Границы
 

@@ -7,11 +7,11 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущий шаг — закрытие consumer с внешним пулом
+### Завершённый шаг — закрытие consumer с внешним пулом
 
-**P2, небольшой guard существующего lifecycle:**
-[guard-consumer-external-pool-close](changes/guard-consumer-external-pool-close/proposal.md).
-Два bounded real-PG случая проверят прямой close с живым и потерянным LISTEN,
+**P2, небольшой guard существующего lifecycle выполнен:**
+[guard-consumer-external-pool-close](changes/archive/2027-01-02-guard-consumer-external-pool-close/proposal.md).
+Два bounded real-PG случая проверили прямой close с живым и потерянным LISTEN,
 три удерживаемых message locks, одновременный возврат всех трёх слотов внешнего
 пула и последующий reclaim/ACK новым consumer. Существующий close-test
 покрывает один lock после requeue без LISTEN; native shutdown и Results
@@ -22,7 +22,15 @@
 любой из двух сессий дал по два смысловых падения, восстановленный прогон
 зелёный. Штатные проверки и оба полных gates прошли: 386/382 tests,
 шесть чистых wheel profiles и audit 54+2 без findings. 166 baseline-файлов
-неизменны. Удалённый CI и guarded cleanup ещё не завершены.
+неизменны. Подписанный feature 0462826 отправлен в main:
+[Tests 53310762035](https://github.com/wa-pis/iddqueue/actions/runs/53310762035)
+— 9/9 success, [Docs 53310762027](https://github.com/wa-pis/iddqueue/actions/runs/53310762027)
+build/deploy и [audit 53310780043](https://github.com/wa-pis/iddqueue/actions/runs/53310780043)
+54+2 success. Все полные логи, 18 close/18 scan/27 terminal proofs,
+прежние nonskip groups, matching backup tools и 27 wheel profiles проверены.
+Собственный PostgreSQL удалён с fresh guard: ноль клиентов, временных БД/схем
+и orphan processes; артефакты сохранены. Published 0.14.0/tag/assets/PyPI
+неизменны, нового релиза нет. Main-spec deltas отсутствуют.
 
 ### Завершённый шаг — idle scan оставленной задачи
 
@@ -256,6 +264,13 @@ scan. Живая consume-сессия и её active lock сохраняются
 Другие небольшие работы пока не выбраны. Следующий change выбирать по
 конкретному operational case и новым измерениям; отсутствие выбранной задачи не означает наличие
 нового дефекта или необходимость расширять API.
+
+Кандидат **P2** — сохранение `cancel_requested` после потери стартовавшего
+worker и ручного `recover`: request→retry и recovery покрыты отдельно, их
+стык пока нет. Два bounded случая с запросом/без запроса должны проверить
+запрет/разрешение нового старта, terminal result и ACK/lock cleanup. Стоимость
+низкая: один функциональный модуль без нового API/DDL/deps. Дефект не
+подтверждён, выполнение потребует отдельного change и фактической приёмки.
 
 ### Границы и отложенные решения
 
