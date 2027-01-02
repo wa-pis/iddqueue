@@ -82,6 +82,14 @@ previous snapshot behavior; its connection retry policy and `ResultMissing` /
 `ResultCancelled` behavior are unchanged. Connections and LISTEN subscriptions
 are released after timeout and reconnect.
 
+After reconnecting a result listener, the backend reads durable result state
+before waiting for another notification. A value, cancellation or stored failure
+committed during the disconnect can therefore complete the call without a later
+notification. After terminal exceptions, usable connections are returned with
+their subscription cleared and original autocommit setting restored;
+disconnected connections are discarded. The backend does not close a
+caller-owned pool.
+
 ## Transactional publishing
 
 `broker.enqueue_in_transaction(message, *, connection, delay=None)` requires a synchronous Psycopg 3 connection with an active transaction. It returns the enqueued message, including the delayed queue and eta when `delay` is supplied in milliseconds. An idle connection raises `ValueError`; database errors propagate without automatic retries.
