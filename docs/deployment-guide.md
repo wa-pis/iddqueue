@@ -103,6 +103,10 @@ Monitor ready/scheduled counts, oldest_ready_seconds, rejected/cancelled rows, D
 
 Crash recovery is at least once. Session loss releases locks, restart scans queued/abandoned messages, and idle consumers occasionally scan storage. The idle recovery scan is probabilistic, not a five-minute SLA. Notifications may be stale or absent; claims read authoritative rows and enforce consumer queue. Make actor side effects idempotent and choose a service manager restart policy.
 
+An idle consumer may recover a consumed row it previously skipped because
+another session held its lock. After that session disappears, a later idle
+recovery scan can claim the row without a new notification or consumer restart.
+
 In **Unreleased main after 0.14.0**, restoring an enqueue listener first
 resubscribes, then checks the durable queue before waiting for new hints.
 Messages published during the gap do not need another notification or a random
