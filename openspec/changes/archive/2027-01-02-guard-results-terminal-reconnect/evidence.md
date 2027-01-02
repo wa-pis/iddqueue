@@ -104,7 +104,68 @@ PASS. Проверены 33 terminal proof records (повторы, восста
 
 Публичное поведение не меняется: CHANGELOG и версия сохранены. Изменение
 покрытия и внутренний журнал проверок записаны здесь, а не в пользовательском
-журнале изменений. Signed feature commit, actual CI и удаление собственной
-тестовой среды ещё предстоят; подготовленный workflow не считается исполнением.
-Read-only проверка published 0.14.0 подтвердила исходные tag/assets/PyPI hashes.
-Нового release/tag/PyPI upload нет.
+журнале изменений. Read-only проверка published 0.14.0 подтвердила исходные
+tag/assets/PyPI hashes. Нового release/tag/PyPI upload нет.
+
+## Feature commit и фактический CI
+
+Подписанный [cdd9ce0](https://github.com/wa-pis/iddqueue/commit/cdd9ce0cf1be154ac2c1cd7ba632106b583a11e5)
+отправлен обычным push в main, без force. Фактически завершены:
+
+- [Tests 53294170713](https://github.com/wa-pis/iddqueue/actions/runs/53294170713):
+  все девять сочетаний success;
+- [Documentation 53294170771](https://github.com/wa-pis/iddqueue/actions/runs/53294170771):
+  build и deploy success;
+- [Dependency audit 53294194638](https://github.com/wa-pis/iddqueue/actions/runs/53294194638):
+  ручной запуск установленного audit workflow, 54+2, ноль findings.
+
+Независимый verifier скачал все девять полных логов: exact SHA/main/clean,
+реальные Python/PostgreSQL, 378 тестов во всех Python 3.10 jobs и 382 в
+остальных. Новые три случая выполнились без skips в каждом job: 27 proof
+records с новым/reuse PID и всеми cleanup assertions. Прежние AA76,
+benchmark29, consumer32 и native2 также без skips. Backup/restore использует
+matching server/pg_dump/pg_restore 14/18/19 и шесть таблиц. Проверены 27 чистых
+установок wheel, metadata/CLI, совпадение обоих artifact hashes с локальными
+сборками и точный SHA256 нового исходника через GitHub contents API.
+
+Частный отчёт: `feature-ci-ci-report.json`, SHA256
+`6ea620b98fa81a34f80acbd466299c6325ccc2090f83895bfa76fdd96de8f23f`.
+В одном native progress section была обычная строка Psycopg о discarded
+closed BAD connection. Исправлен только частный parser этой точной строки;
+исходный stderr сохранён в полном логе, тесты и проверки числа кейсов/skips
+не ослаблены. Второй reviewer независимо подтвердил parser и все девять
+логов: ровно два native и три terminal cases, без пропущенных failure/skip
+markers. Одна диагностическая строка есть только в 3.14/18; в остальных ноль.
+
+## Удаление тестовой среды
+
+После CI собственный PostgreSQL остановлен и его PGDATA удалён. Перед этим
+заново проверены exact path/role/task/token/queue/witness и ноль других
+клиентов, backup-БД, startup/AA/result-terminal схем и осиротевших процессов.
+Postmaster и дочерние PID отсутствуют, TCP-порт свободен и bindable,
+Unix socket/lock отсутствуют. Все логи, отчёты, venv/cache и build artifacts
+сохранены. Другие базы не затронуты. Фактический `cleanup-report.json`: PASS.
+
+Опубликованная версия 0.14.0 проверена только чтением: GitHub release assets,
+PyPI JSON/digests и peeled tag остались прежними, tag указывает на
+`ab5ed155d861f258390f5d63b4cda07cdbac25dd`. Package publication, release и новый
+tag не выполнялись. API, DDL, runtime, зависимости, матрица и версия сохранены.
+
+## Закрытие
+
+Все результаты feature CI относятся к указанному точному SHA. Архивирование
+выполняется штатной командой после проверки done/skipped, пустого списка
+spec deltas и успешных strict/docs/diff checks. Закрывающий коммит содержит
+только OpenSpec; его собственный фактический CI проверяется перед итоговым
+ответом без рекурсивных коммитов ради записи своего SHA.
+
+Фактический preflight: docs links, MkDocs strict, OpenSpec strict (20/0) и
+diff check прошли. Прочитаны актуальные archive context/instructions;
+operationGuidance отсутствует. Proposal/design/tasks имеют status=done,
+specs=skipped, existing spec output paths пусты. Все восемь задач подтверждены,
+archive target до переноса отсутствует; синхронизация main specs не нужна.
+Штатная `openspec archive guard-results-terminal-reconnect --yes` после
+apply=all_done (8/8) успешно перенесла change в
+`archive/2027-01-02-guard-results-terminal-reconnect/` без validation bypass.
+После переноса docs links, MkDocs strict, OpenSpec strict (19/0) и diff check
+также прошли. Active changes пуст; 137 защищённых файлов совпали повторно.

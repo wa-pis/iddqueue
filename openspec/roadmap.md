@@ -7,10 +7,10 @@
 синхронный Psycopg 3 и at-least-once. Для текущей работы новые API, зависимости
 и DDL не нужны; новая публикация требует отдельного запроса.
 
-### Текущий шаг — конечные результаты после потери LISTEN
+### Завершённый шаг — конечные результаты после потери LISTEN
 
-**P2, защита от регрессий:**
-[guard-results-terminal-reconnect](changes/guard-results-terminal-reconnect/proposal.md).
+**P2, защита от регрессий выполнена:**
+[guard-results-terminal-reconnect](changes/archive/2027-01-02-guard-results-terminal-reconnect/proposal.md).
 Сохранённое значение, отмена и сохранённая ошибка фиксируются во время разрыва,
 до повторной подписки. Читатель получает сохранённое состояние без нового
 уведомления. Проверяются внешний пул с одним соединением, UNLISTEN,
@@ -23,8 +23,15 @@
 ошибками дали ожидаемые смысловые падения; обычный прогон снова зелёный.
 Локальные штатные проверки и оба release gate прошли: Python 3.15 — 382 теста,
 Python 3.10 — 378; шесть чистых установок wheel и аудит 54+2 без findings.
-137 защищённых baseline-файлов неизменны. Отправка feature-коммита и проверка
-фактического CI ещё предстоят.
+137 защищённых baseline-файлов неизменны. Подписанный feature cdd9ce0 отправлен
+в main: [Tests 53294170713](https://github.com/wa-pis/iddqueue/actions/runs/53294170713)
+— 9/9 success, [Docs 53294170771](https://github.com/wa-pis/iddqueue/actions/runs/53294170771)
+build/deploy и [audit 53294194638](https://github.com/wa-pis/iddqueue/actions/runs/53294194638)
+54+2 success. Все полные логи, 27 новых proof records, прежние группы без skips,
+matching backup tools и 27 wheel profiles проверены. Собственный PostgreSQL
+удалён с fresh guard: ноль клиентов, временных БД/схем и осиротевших процессов;
+артефакты сохранены. Published 0.14.0/tag/assets/PyPI неизменны. Новый релиз
+не публиковался; main-spec deltas отсутствуют.
 
 ### Завершённый шаг — A/A-калибровка claim/ACK
 
